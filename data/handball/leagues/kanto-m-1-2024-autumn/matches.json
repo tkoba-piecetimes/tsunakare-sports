@@ -1,0 +1,992 @@
+[
+ {
+  "no": "1-2",
+  "id": "1-2",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "中央大学",
+  "away": "国士舘大学",
+  "quarters": [],
+  "halves": [],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 31
+ },
+ {
+  "no": "1-3",
+  "id": "1-3",
+  "date": "2024-09-21",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "中央大学",
+  "away": "筑波大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    10
+   ],
+   [
+    15,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 24
+ },
+ {
+  "no": "1-4",
+  "id": "1-4",
+  "date": "2024-09-14",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "中央大学",
+  "away": "日本体育大学",
+  "quarters": [],
+  "halves": [
+   [
+    21,
+    14
+   ],
+   [
+    23,
+    19
+   ]
+  ],
+  "status": "played",
+  "home_score": 44,
+  "away_score": 33
+ },
+ {
+  "no": "1-5",
+  "id": "1-5",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "中央大学",
+  "away": "順天堂大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    9
+   ],
+   [
+    19,
+    21
+   ]
+  ],
+  "status": "played",
+  "home_score": 34,
+  "away_score": 30
+ },
+ {
+  "no": "1-6",
+  "id": "1-6",
+  "date": "2024-09-07",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "中央大学",
+  "away": "日本大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    15
+   ],
+   [
+    16,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 29
+ },
+ {
+  "no": "1-7",
+  "id": "1-7",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "中央大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    13
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 31
+ },
+ {
+  "no": "1-8",
+  "id": "1-8",
+  "date": "2024-09-22",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "中央大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    16
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 35
+ },
+ {
+  "no": "1-9",
+  "id": "1-9",
+  "date": "2024-09-16",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "中央大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    11
+   ],
+   [
+    18,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 23
+ },
+ {
+  "no": "1-10",
+  "id": "1-10",
+  "date": "2024-09-15",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "中央大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    15
+   ],
+   [
+    16,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 29
+ },
+ {
+  "no": "2-3",
+  "id": "2-3",
+  "date": "2024-09-16",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "国士舘大学",
+  "away": "筑波大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    12
+   ],
+   [
+    8,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 24,
+  "away_score": 22
+ },
+ {
+  "no": "2-4",
+  "id": "2-4",
+  "date": "2024-09-21",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "国士舘大学",
+  "away": "日本体育大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    16
+   ],
+   [
+    22,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 38,
+  "away_score": 29
+ },
+ {
+  "no": "2-5",
+  "id": "2-5",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "国士舘大学",
+  "away": "順天堂大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 29,
+  "away_score": 27
+ },
+ {
+  "no": "2-6",
+  "id": "2-6",
+  "date": "2024-09-22",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "国士舘大学",
+  "away": "日本大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    17
+   ],
+   [
+    11,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 25,
+  "away_score": 30
+ },
+ {
+  "no": "2-7",
+  "id": "2-7",
+  "date": "2024-09-07",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "国士舘大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [
+   [
+    19,
+    16
+   ],
+   [
+    19,
+    17
+   ]
+  ],
+  "status": "played",
+  "home_score": 38,
+  "away_score": 33
+ },
+ {
+  "no": "2-8",
+  "id": "2-8",
+  "date": "2024-09-15",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "国士舘大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    11
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 27
+ },
+ {
+  "no": "2-9",
+  "id": "2-9",
+  "date": "2024-09-14",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "国士舘大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    8
+   ],
+   [
+    22,
+    18
+   ]
+  ],
+  "status": "played",
+  "home_score": 38,
+  "away_score": 26
+ },
+ {
+  "no": "2-10",
+  "id": "2-10",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "国士舘大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    9
+   ],
+   [
+    13,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 27,
+  "away_score": 19
+ },
+ {
+  "no": "3-4",
+  "id": "3-4",
+  "date": "2024-09-07",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "筑波大学",
+  "away": "日本体育大学",
+  "quarters": [],
+  "halves": [
+   [
+    24,
+    11
+   ],
+   [
+    15,
+    23
+   ]
+  ],
+  "status": "played",
+  "home_score": 39,
+  "away_score": 34
+ },
+ {
+  "no": "3-5",
+  "id": "3-5",
+  "date": "2024-09-15",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "筑波大学",
+  "away": "順天堂大学",
+  "quarters": [],
+  "halves": [
+   [
+    20,
+    14
+   ],
+   [
+    13,
+    21
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 35
+ },
+ {
+  "no": "3-6",
+  "id": "3-6",
+  "date": "2024-09-14",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "筑波大学",
+  "away": "日本大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    8
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 24
+ },
+ {
+  "no": "3-7",
+  "id": "3-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "筑波大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 22
+ },
+ {
+  "no": "3-8",
+  "id": "3-8",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "筑波大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    10
+   ],
+   [
+    13,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 27,
+  "away_score": 25
+ },
+ {
+  "no": "3-9",
+  "id": "3-9",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "筑波大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    12
+   ],
+   [
+    13,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 28,
+  "away_score": 24
+ },
+ {
+  "no": "3-10",
+  "id": "3-10",
+  "date": "2024-09-22",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "筑波大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    10,
+    9
+   ],
+   [
+    22,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 22
+ },
+ {
+  "no": "4-5",
+  "id": "4-5",
+  "date": "2024-09-22",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "日本体育大学",
+  "away": "順天堂大学",
+  "quarters": [],
+  "halves": [
+   [
+    20,
+    16
+   ],
+   [
+    20,
+    19
+   ]
+  ],
+  "status": "played",
+  "home_score": 40,
+  "away_score": 35
+ },
+ {
+  "no": "4-6",
+  "id": "4-6",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "日本体育大学",
+  "away": "日本大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    14
+   ],
+   [
+    25,
+    21
+   ]
+  ],
+  "status": "played",
+  "home_score": 40,
+  "away_score": 35
+ },
+ {
+  "no": "4-7",
+  "id": "4-7",
+  "date": "2024-09-15",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "日本体育大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [
+   [
+    27,
+    20
+   ],
+   [
+    19,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 46,
+  "away_score": 34
+ },
+ {
+  "no": "4-8",
+  "id": "4-8",
+  "date": "2024-09-16",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "日本体育大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    21
+   ],
+   [
+    20,
+    17
+   ]
+  ],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 38
+ },
+ {
+  "no": "4-9",
+  "id": "4-9",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "日本体育大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    24,
+    12
+   ],
+   [
+    14,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 38,
+  "away_score": 26
+ },
+ {
+  "no": "4-10",
+  "id": "4-10",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "日本体育大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 23
+ },
+ {
+  "no": "5-6",
+  "id": "5-6",
+  "date": "2024-09-21",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "順天堂大学",
+  "away": "日本大学",
+  "quarters": [],
+  "halves": [
+   [
+    11,
+    14
+   ],
+   [
+    13,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 24,
+  "away_score": 30
+ },
+ {
+  "no": "5-7",
+  "id": "5-7",
+  "date": "2024-09-16",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "順天堂大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [
+   [
+    17,
+    13
+   ],
+   [
+    20,
+    22
+   ]
+  ],
+  "status": "played",
+  "home_score": 37,
+  "away_score": 35
+ },
+ {
+  "no": "5-8",
+  "id": "5-8",
+  "date": "2024-09-14",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "順天堂大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    19
+   ],
+   [
+    23,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 39,
+  "away_score": 31
+ },
+ {
+  "no": "5-9",
+  "id": "5-9",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "順天堂大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [],
+  "status": "played",
+  "home_score": 38,
+  "away_score": 27
+ },
+ {
+  "no": "5-10",
+  "id": "5-10",
+  "date": "2024-09-07",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "順天堂大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    13
+   ],
+   [
+    18,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 34,
+  "away_score": 28
+ },
+ {
+  "no": "6-7",
+  "id": "6-7",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "日本大学",
+  "away": "早稲田大学",
+  "quarters": [],
+  "halves": [
+   [
+    11,
+    17
+   ],
+   [
+    13,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 24,
+  "away_score": 27
+ },
+ {
+  "no": "6-8",
+  "id": "6-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "日本大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 30
+ },
+ {
+  "no": "6-9",
+  "id": "6-9",
+  "date": "2024-09-15",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "日本大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    18,
+    14
+   ],
+   [
+    17,
+    17
+   ]
+  ],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 31
+ },
+ {
+  "no": "6-10",
+  "id": "6-10",
+  "date": "2024-09-16",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "日本大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    13
+   ],
+   [
+    13,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 27,
+  "away_score": 25
+ },
+ {
+  "no": "7-8",
+  "id": "7-8",
+  "date": "2024-09-21",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "早稲田大学",
+  "away": "明治大学",
+  "quarters": [],
+  "halves": [
+   [
+    19,
+    17
+   ],
+   [
+    16,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 31
+ },
+ {
+  "no": "7-9",
+  "id": "7-9",
+  "date": "2024-09-22",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "早稲田大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    12
+   ],
+   [
+    17,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 26
+ },
+ {
+  "no": "7-10",
+  "id": "7-10",
+  "date": "2024-09-14",
+  "time": null,
+  "venue": "水海道総合体育館",
+  "home": "早稲田大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    18,
+    14
+   ],
+   [
+    12,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 28
+ },
+ {
+  "no": "8-9",
+  "id": "8-9",
+  "date": "2024-09-07",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "明治大学",
+  "away": "東海大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    19
+   ],
+   [
+    19,
+    21
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 40
+ },
+ {
+  "no": "8-10",
+  "id": "8-10",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "明治大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    18,
+    15
+   ],
+   [
+    13,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 30
+ },
+ {
+  "no": "9-10",
+  "id": "9-10",
+  "date": "2024-09-21",
+  "time": null,
+  "venue": "日本大学八幡山体育館",
+  "home": "東海大学",
+  "away": "立教大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    13
+   ],
+   [
+    15,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 28,
+  "away_score": 27
+ }
+]

@@ -1,0 +1,21 @@
+{
+ "label": "2部（2026春季）",
+ "name": "関西男子リーグ 2026年度春季 2部",
+ "group": "関西男子リーグ 2026年度春季",
+ "gender": "男子",
+ "kind": "league",
+ "order": 504,
+ "season_year": 2026,
+ "season": "春季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_746df484c47c4a72801b0abf8d8296e0.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": false,
+ "parse_warnings": [],
+ "code": "kansai-m-2-2026-spring",
+ "draws_excluded": 0,
+ "fetched_at": "2026-12-15T11:13:53+09:00"
+}

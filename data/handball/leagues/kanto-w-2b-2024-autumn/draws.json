@@ -1,0 +1,48 @@
+[
+ {
+  "no": "5-6",
+  "id": "b5-6",
+  "date": "2024-09-29",
+  "time": null,
+  "venue": "開智望小中学校体育館",
+  "home": "千葉大学",
+  "away": "国際基督教大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    11
+   ],
+   [
+    10,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 23,
+  "away_score": 23
+ },
+ {
+  "no": "6-8",
+  "id": "b6-8",
+  "date": "2024-09-08",
+  "time": null,
+  "venue": "国際武道大学体育館・開智望小中学校体育館",
+  "home": "国際基督教大学",
+  "away": "防衛大学校",
+  "quarters": [],
+  "halves": [
+   [
+    10,
+    12
+   ],
+   [
+    15,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 25,
+  "away_score": 25
+ }
+]

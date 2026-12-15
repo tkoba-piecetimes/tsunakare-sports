@@ -1,0 +1,20 @@
+{
+ "label": "3部（2024秋季）",
+ "name": "関東男子リーグ 2024年度秋季 3部",
+ "group": "関東男子リーグ 2024年度秋季",
+ "gender": "男子",
+ "kind": "league",
+ "order": 706,
+ "season_year": 2024,
+ "season": "秋季",
+ "federation": "関東学生ハンドボール連盟",
+ "federation_url": "https://www.asahi-net.or.jp/~zb3m-knk/",
+ "source_urls": [
+  "https://www.asahi-net.or.jp/~zb3m-knk/2024Am3.html"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [],
+ "code": "kanto-m-3-2024-autumn",
+ "draws_excluded": 2,
+ "fetched_at": "2026-12-15T11:14:31+09:00"
+}

@@ -1,0 +1,23 @@
+{
+ "label": "1部（2026春季）",
+ "name": "関西男子リーグ 2026年度春季 1部",
+ "group": "関西男子リーグ 2026年度春季",
+ "gender": "男子",
+ "kind": "league",
+ "order": 502,
+ "season_year": 2026,
+ "season": "春季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_80ec1ea1df36439c9ba75101d69c6fd0.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [
+  "関西福祉科学大学-同志社大学: 公式の○×はスコアと食い違うが、公式の勝敗数はスコア(19-29)どおり。スコアを採用"
+ ],
+ "code": "kansai-m-1-2026-spring",
+ "draws_excluded": 2,
+ "fetched_at": "2026-12-15T11:13:52+09:00"
+}

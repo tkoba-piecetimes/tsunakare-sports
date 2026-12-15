@@ -1,0 +1,20 @@
+{
+ "label": "2部B組（2024春季）",
+ "name": "関東女子リーグ 2024年度春季 2部B組",
+ "group": "関東女子リーグ 2024年度春季",
+ "gender": "女子",
+ "kind": "league",
+ "order": 855,
+ "season_year": 2024,
+ "season": "春季",
+ "federation": "関東学生ハンドボール連盟",
+ "federation_url": "https://www.asahi-net.or.jp/~zb3m-knk/",
+ "source_urls": [
+  "https://www.asahi-net.or.jp/~zb3m-knk/2024Sw2.html"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [],
+ "code": "kanto-w-2b-2024-spring",
+ "draws_excluded": 1,
+ "fetched_at": "2026-12-15T11:15:09+09:00"
+}

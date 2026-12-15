@@ -1,0 +1,34 @@
+{
+ "label": "2部（2026秋季）",
+ "name": "関西男子リーグ 2026年度秋季 2部",
+ "group": "関西男子リーグ 2026年度秋季",
+ "gender": "男子",
+ "kind": "league",
+ "order": 404,
+ "season_year": 2026,
+ "season": "秋季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_a39d3271c79748c7a53dc4492abc6abc.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [
+  "びわこ成蹊スポーツ大学-神戸国際大学: スコアを読み取れず除外",
+  "びわこ成蹊スポーツ大学-甲南大学: スコアを読み取れず除外",
+  "びわこ成蹊スポーツ大学-京都大学: スコアを読み取れず除外",
+  "神戸国際大学-甲南大学: スコアを読み取れず除外",
+  "神戸国際大学-京都大学: スコアを読み取れず除外",
+  "甲南大学-京都大学: スコアを読み取れず除外",
+  "びわこ成蹊スポーツ大学 勝: 公式5 / 試合から計算4",
+  "びわこ成蹊スポーツ大学 敗: 公式2 / 試合から計算0",
+  "神戸国際大学 敗: 公式3 / 試合から計算0",
+  "甲南大学 勝: 公式7 / 試合から計算4",
+  "京都大学 勝: 公式4 / 試合から計算2",
+  "京都大学 敗: 公式3 / 試合から計算2"
+ ],
+ "code": "kansai-m-2-2026-autumn",
+ "draws_excluded": 1,
+ "fetched_at": "2026-12-15T11:14:03+09:00"
+}

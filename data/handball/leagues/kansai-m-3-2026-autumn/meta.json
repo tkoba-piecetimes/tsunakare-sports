@@ -1,0 +1,23 @@
+{
+ "label": "3部（2026秋季）",
+ "name": "関西男子リーグ 2026年度秋季 3部",
+ "group": "関西男子リーグ 2026年度秋季",
+ "gender": "男子",
+ "kind": "league",
+ "order": 406,
+ "season_year": 2026,
+ "season": "秋季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_a22e2b0c4f2143c59b87b7b5a7b5649e.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [
+  "神戸大学-京都大学医学部: 自校得点を行の得点合計から補った(38)"
+ ],
+ "code": "kansai-m-3-2026-autumn",
+ "draws_excluded": 0,
+ "fetched_at": "2026-12-15T11:14:04+09:00"
+}

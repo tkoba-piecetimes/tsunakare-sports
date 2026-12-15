@@ -1,0 +1,48 @@
+[
+ {
+  "no": "1-7",
+  "id": "1-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸大学医学部",
+  "away": "奈良教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    10
+   ],
+   [
+    9,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 25,
+  "away_score": 25
+ },
+ {
+  "no": "3-8",
+  "id": "3-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "京都外国語大学",
+  "away": "兵庫教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    17,
+    18
+   ],
+   [
+    16,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 33
+ }
+]
