@@ -50,3 +50,25 @@ SPORTS = {
     },
     # "volleyball": {...}  ← 追加はここ
 }
+
+
+# ---- 競技ごとの定義を各競技のフォルダから読み込む ----
+# pipeline/sports/<sport>/sport_config.py に SPORT = {...}（上の項目と同じ形）を置くと、
+# このファイルを直さずに競技を足せる。ORDER（数値）が小さい順に上の定義の後ろへ並ぶ。
+def _load_sport_configs():
+    import importlib.util
+    from pathlib import Path
+    found = []
+    for f in sorted((Path(__file__).resolve().parent / "sports").glob("*/sport_config.py")):
+        key = f.parent.name
+        if key in SPORTS:
+            continue
+        spec = importlib.util.spec_from_file_location(f"sport_config_{key}", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        found.append((getattr(mod, "ORDER", 100), key, mod.SPORT))
+    for _, key, sp in sorted(found, key=lambda x: (x[0], x[1])):
+        SPORTS[key] = sp
+
+
+_load_sport_configs()
