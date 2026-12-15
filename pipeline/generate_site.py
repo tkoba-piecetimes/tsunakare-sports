@@ -572,15 +572,17 @@ def build_teams(sport, leagues, reg):
         for lg, m in all_matches:
             opp = m["away"] if m["home"] == name else m["home"]
             mk = result_for(m, name)
-            sc = (f'{m["home_score"]} - {m["away_score"]}' if m["status"] == "played" else "—")
+            own, other = ((m["home_score"], m["away_score"]) if m["home"] == name
+                          else (m["away_score"], m["home_score"]))
+            sc = (f'{own} - {other}' if m["status"] == "played" else "—")
             rows += ("<tr>" f'<td>{escape(date_jp(m["date"], False))}</td>'
                      f'<td><a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["label"])}</a></td>'
                      f'<td>{mark_html(mk) if mk else "—"}</td>'
                      f'<td>{team_link(reg, "../../../", g, opp)}</td>'
                      f'<td class="score"><a href="../../../{lg["code"]}/matches/{m["id"]}/index.html">{sc}</a></td></tr>')
-        body += ('<section><h2>全試合の結果</h2><p class="note">スコアは、先に表記されているチームの得点から順に、'
-                 'リンク先の試合ページで確認できます。</p><div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
-                 '<th>勝敗</th><th>対戦校</th><th>スコア（先に表記のチーム-後）</th></tr></thead><tbody>'
+        body += (f'<section><h2>全試合の結果</h2><p class="note">スコアは{escape(name)}の得点を先に表記しています。'
+                 '試合の詳細はスコアのリンク先で確認できます。</p><div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
+                 '<th>勝敗</th><th>対戦校</th><th>スコア</th></tr></thead><tbody>'
                  + rows + '</tbody></table></div></section>')
         body += source_block(home)
         body += shukatsu_band(sport)  # 大学ページの末尾にだけ置く
