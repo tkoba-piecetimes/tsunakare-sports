@@ -1,0 +1,725 @@
+[
+ {
+  "id": "mA",
+  "gender": "男子",
+  "division": "Aブロック",
+  "label": "男子Aブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "東北福祉大学",
+    "raw_team": "東北福祉大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "中央学院大学",
+    "raw_team": "中央学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "mB",
+  "gender": "男子",
+  "division": "Bブロック",
+  "label": "男子Bブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "駒澤大学",
+    "raw_team": "駒澤大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "専修大学",
+    "raw_team": "専修大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "東京国際大学",
+    "raw_team": "東京国際大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "日本ウェルネススポーツ大学",
+    "raw_team": "日本ウェルネススポーツ大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "mC",
+  "gender": "男子",
+  "division": "Cブロック",
+  "label": "男子Cブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "東京大学",
+    "raw_team": "東京大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "東海大学",
+    "raw_team": "東海大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "成蹊大学",
+    "raw_team": "成蹊大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "獨協大学",
+    "raw_team": "獨協大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "玉川大学",
+    "raw_team": "玉川大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "山梨学院大学",
+    "raw_team": "山梨学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "八戸学院大学",
+    "raw_team": "八戸学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "mD",
+  "gender": "男子",
+  "division": "Dブロック",
+  "label": "男子Dブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "東京農業大学",
+    "raw_team": "東京農業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "東北学院大学",
+    "raw_team": "東北学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "帝京大学",
+    "raw_team": "帝京大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "上智大学",
+    "raw_team": "上智大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "一橋大学",
+    "raw_team": "一橋大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "明治学院大学",
+    "raw_team": "明治学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "大東文化大学",
+    "raw_team": "大東文化大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "mE",
+  "gender": "男子",
+  "division": "Eブロック",
+  "label": "男子Eブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "学習院大学",
+    "raw_team": "学習院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "神奈川大学",
+    "raw_team": "神奈川大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "芝浦工業大学",
+    "raw_team": "芝浦工業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "成城大学",
+    "raw_team": "成城大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "東洋大学",
+    "raw_team": "東洋大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "拓殖大学",
+    "raw_team": "拓殖大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "武蔵大学",
+    "raw_team": "武蔵大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "mF",
+  "gender": "男子",
+  "division": "Fブロック",
+  "label": "男子Fブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "国際基督教大学",
+    "raw_team": "国際基督教大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "亜細亜大学",
+    "raw_team": "亜細亜大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "明星大学",
+    "raw_team": "明星大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "東京理科大学",
+    "raw_team": "東京理科大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "千葉大学",
+    "raw_team": "千葉大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "東京経済大学",
+    "raw_team": "東京経済大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "wA",
+  "gender": "女子",
+  "division": "Aブロック",
+  "label": "女子Aブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "東北福祉大学",
+    "raw_team": "東北福祉大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "駒澤大学",
+    "raw_team": "駒澤大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "中央学院大学",
+    "raw_team": "中央学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "専修大学",
+    "raw_team": "専修大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "wB",
+  "gender": "女子",
+  "division": "Bブロック",
+  "label": "女子Bブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "東京国際大学",
+    "raw_team": "東京国際大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "玉川大学",
+    "raw_team": "玉川大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "日本ウェルネススポーツ大学",
+    "raw_team": "日本ウェルネススポーツ大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "wC",
+  "gender": "女子",
+  "division": "Cブロック",
+  "label": "女子Cブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "東海大学",
+    "raw_team": "東海大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "成蹊大学",
+    "raw_team": "成蹊大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "山梨学院大学",
+    "raw_team": "山梨学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "wD",
+  "gender": "女子",
+  "division": "Dブロック",
+  "label": "女子Dブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "明治学院大学",
+    "raw_team": "明治学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "学習院大学",
+    "raw_team": "学習院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "上智大学",
+    "raw_team": "上智大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "東北学院大学",
+    "raw_team": "東北学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "聖心女子大学",
+    "raw_team": "聖心女子大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "獨協大学",
+    "raw_team": "獨協大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "東京大学",
+    "raw_team": "東京大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "wE",
+  "gender": "女子",
+  "division": "Eブロック",
+  "label": "女子Eブロック",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "国際基督教大学",
+    "raw_team": "国際基督教大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "帝京大学",
+    "raw_team": "帝京大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "成城大学",
+    "raw_team": "成城大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "東洋英和女学院大学",
+    "raw_team": "東洋英和女学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "東洋大学",
+    "raw_team": "東洋大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "東京経済大学",
+    "raw_team": "東京経済大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "日本女子大学",
+    "raw_team": "日本女子大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

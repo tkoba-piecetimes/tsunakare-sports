@@ -1,0 +1,73 @@
+[
+ {
+  "id": "m1",
+  "gender": "男子",
+  "division": "1部",
+  "label": "男子1部",
+  "part_kinds": [
+   "ポイント数"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "近畿大学",
+    "raw_team": "近畿大学",
+    "points": 15,
+    "events": {},
+    "parts": {
+     "ポイント数": 52
+    }
+   },
+   {
+    "rank": 2,
+    "team": "大阪学院大学",
+    "raw_team": "大阪学院大学",
+    "points": 12,
+    "events": {},
+    "parts": {
+     "ポイント数": 59.5
+    }
+   },
+   {
+    "rank": 3,
+    "team": "大手前大学",
+    "raw_team": "大手前大学",
+    "points": 9,
+    "events": {},
+    "parts": {
+     "ポイント数": 40.5
+    }
+   },
+   {
+    "rank": 4,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": 6,
+    "events": {},
+    "parts": {
+     "ポイント数": 38
+    }
+   },
+   {
+    "rank": 5,
+    "team": "関西大学",
+    "raw_team": "関西大学",
+    "points": 3,
+    "events": {},
+    "parts": {
+     "ポイント数": 26
+    }
+   },
+   {
+    "rank": 6,
+    "team": "関西学院大学",
+    "raw_team": "関西学院大学",
+    "points": 0,
+    "events": {},
+    "parts": {
+     "ポイント数": 24
+    }
+   }
+  ]
+ }
+]

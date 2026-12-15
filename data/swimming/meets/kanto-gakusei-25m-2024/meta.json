@@ -1,0 +1,26 @@
+{
+ "label": "関東学生選手権(25m)2024",
+ "short": "関東学生選手権(25m)",
+ "series": "kanto-gakusei-25m",
+ "name": "第2回関東学生選手権(25m)水泳競技大会",
+ "group": "関東",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2024,
+ "edition": 2,
+ "order": 112,
+ "date_start": "2024-12-21",
+ "date_end": "2024-12-22",
+ "venue": "東京アクアティクスセンター",
+ "federation": "日本水泳連盟 学生委員会",
+ "federation_url": "https://www.swim-g.net/",
+ "source_urls": [
+  "https://www.swim-g.net/intercollege/points/4824425/2024_kanto_25m_point.pdf",
+  "https://www.swim-g.net/intercollege/points/index.html"
+ ],
+ "grad_divisions": [],
+ "note": "公式の表で順位欄が「-」の大学（部の対象外の大学など）は掲載していません。",
+ "skipped_unranked_rows": 13,
+ "code": "kanto-gakusei-25m-2024",
+ "fetched_at": "2026-12-15T11:12:27+09:00"
+}

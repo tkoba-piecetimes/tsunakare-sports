@@ -1,0 +1,26 @@
+{
+ "label": "関東学生選手権2024",
+ "short": "関東学生選手権",
+ "series": "kanto-gakusei",
+ "name": "第97回関東学生選手権水泳競技大会",
+ "group": "関東",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2024,
+ "edition": 97,
+ "order": 102,
+ "date_start": "2024-08-01",
+ "date_end": "2024-08-04",
+ "venue": "東京アクアティクスセンター",
+ "federation": "日本水泳連盟 学生委員会",
+ "federation_url": "https://www.swim-g.net/",
+ "source_urls": [
+  "https://www.swim-g.net/intercollege/points/4824412/2024-total.pdf",
+  "https://www.swim-g.net/intercollege/points/index.html"
+ ],
+ "grad_divisions": [],
+ "note": "公式の表で順位欄が「-」の大学（部の対象外の大学など）は掲載していません。",
+ "skipped_unranked_rows": 21,
+ "code": "kanto-gakusei-2024",
+ "fetched_at": "2026-12-15T11:12:31+09:00"
+}

@@ -1,0 +1,789 @@
+[
+ {
+  "id": "m",
+  "gender": "男子",
+  "division": "",
+  "label": "男子",
+  "part_kinds": [
+   "入賞数"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "明治大学",
+    "raw_team": "明治大",
+    "points": 384.5,
+    "events": {},
+    "parts": {
+     "入賞数": 20
+    }
+   },
+   {
+    "rank": 2,
+    "team": "中央大学",
+    "raw_team": "中央大",
+    "points": 377,
+    "events": {},
+    "parts": {
+     "入賞数": 19
+    }
+   },
+   {
+    "rank": 3,
+    "team": "日本大学",
+    "raw_team": "日本大",
+    "points": 321,
+    "events": {},
+    "parts": {
+     "入賞数": 19
+    }
+   },
+   {
+    "rank": 4,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大",
+    "points": 298,
+    "events": {},
+    "parts": {
+     "入賞数": 14
+    }
+   },
+   {
+    "rank": 5,
+    "team": "法政大学",
+    "raw_team": "法政大",
+    "points": 239.5,
+    "events": {},
+    "parts": {
+     "入賞数": 14
+    }
+   },
+   {
+    "rank": 6,
+    "team": "東洋大学",
+    "raw_team": "東洋大",
+    "points": 193,
+    "events": {},
+    "parts": {
+     "入賞数": 10
+    }
+   },
+   {
+    "rank": 7,
+    "team": "山梨学院大学",
+    "raw_team": "山梨学院大",
+    "points": 181,
+    "events": {},
+    "parts": {
+     "入賞数": 10
+    }
+   },
+   {
+    "rank": 8,
+    "team": "立教大学",
+    "raw_team": "立教大",
+    "points": 104,
+    "events": {},
+    "parts": {
+     "入賞数": 4
+    }
+   },
+   {
+    "rank": 9,
+    "team": "専修大学",
+    "raw_team": "専修大",
+    "points": 93.5,
+    "events": {},
+    "parts": {
+     "入賞数": 4
+    }
+   },
+   {
+    "rank": 10,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大",
+    "points": 88,
+    "events": {},
+    "parts": {
+     "入賞数": 5
+    }
+   },
+   {
+    "rank": 11,
+    "team": "国士舘大学",
+    "raw_team": "国士舘大",
+    "points": 79.5,
+    "events": {},
+    "parts": {
+     "入賞数": 3
+    }
+   },
+   {
+    "rank": 12,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大",
+    "points": 62,
+    "events": {},
+    "parts": {
+     "入賞数": 3
+    }
+   },
+   {
+    "rank": 13,
+    "team": "順天堂大学",
+    "raw_team": "順天堂大",
+    "points": 60,
+    "events": {},
+    "parts": {
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 14,
+    "team": "筑波大学",
+    "raw_team": "筑波大",
+    "points": 58,
+    "events": {},
+    "parts": {
+     "入賞数": 3
+    }
+   },
+   {
+    "rank": 15,
+    "team": "東京大学",
+    "raw_team": "東京大",
+    "points": 32,
+    "events": {},
+    "parts": {
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 16,
+    "team": "拓殖大学",
+    "raw_team": "拓殖大",
+    "points": 20,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 17,
+    "team": "群馬大学",
+    "raw_team": "群馬大",
+    "points": 19,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 18,
+    "team": "上智大学",
+    "raw_team": "上智大",
+    "points": 14,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 19,
+    "team": "千葉大学",
+    "raw_team": "千葉大",
+    "points": 2,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 20,
+    "team": "東京理科大学",
+    "raw_team": "東京理科大",
+    "points": 1,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "w",
+  "gender": "女子",
+  "division": "",
+  "label": "女子",
+  "part_kinds": [
+   "入賞数"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "法政大学",
+    "raw_team": "法政大",
+    "points": 435,
+    "events": {},
+    "parts": {
+     "入賞数": 22
+    }
+   },
+   {
+    "rank": 2,
+    "team": "日本大学",
+    "raw_team": "日本大",
+    "points": 247,
+    "events": {},
+    "parts": {
+     "入賞数": 13
+    }
+   },
+   {
+    "rank": 3,
+    "team": "東洋大学",
+    "raw_team": "東洋大",
+    "points": 234,
+    "events": {},
+    "parts": {
+     "入賞数": 13
+    }
+   },
+   {
+    "rank": 4,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大",
+    "points": 219,
+    "events": {},
+    "parts": {
+     "入賞数": 13
+    }
+   },
+   {
+    "rank": 5,
+    "team": "山梨学院大学",
+    "raw_team": "山梨学院大",
+    "points": 210,
+    "events": {},
+    "parts": {
+     "入賞数": 11
+    }
+   },
+   {
+    "rank": 6,
+    "team": "中央大学",
+    "raw_team": "中央大",
+    "points": 185,
+    "events": {},
+    "parts": {
+     "入賞数": 11
+    }
+   },
+   {
+    "rank": 7,
+    "team": "筑波大学",
+    "raw_team": "筑波大",
+    "points": 173,
+    "events": {},
+    "parts": {
+     "入賞数": 9
+    }
+   },
+   {
+    "rank": 8,
+    "team": "順天堂大学",
+    "raw_team": "順天堂大",
+    "points": 130,
+    "events": {},
+    "parts": {
+     "入賞数": 7
+    }
+   },
+   {
+    "rank": 9,
+    "team": "専修大学",
+    "raw_team": "専修大",
+    "points": 113,
+    "events": {},
+    "parts": {
+     "入賞数": 7
+    }
+   },
+   {
+    "rank": 10,
+    "team": "明治大学",
+    "raw_team": "明治大",
+    "points": 101,
+    "events": {},
+    "parts": {
+     "入賞数": 6
+    }
+   },
+   {
+    "rank": 11,
+    "team": "拓殖大学",
+    "raw_team": "拓殖大",
+    "points": 99,
+    "events": {},
+    "parts": {
+     "入賞数": 6
+    }
+   },
+   {
+    "rank": 12,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大",
+    "points": 97,
+    "events": {},
+    "parts": {
+     "入賞数": 4
+    }
+   },
+   {
+    "rank": 13,
+    "team": "立教大学",
+    "raw_team": "立教大",
+    "points": 64,
+    "events": {},
+    "parts": {
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 14,
+    "team": "国士舘大学",
+    "raw_team": "国士舘大",
+    "points": 62,
+    "events": {},
+    "parts": {
+     "入賞数": 5
+    }
+   },
+   {
+    "rank": 15,
+    "team": "日本女子体育大学",
+    "raw_team": "日本女子体大",
+    "points": 42,
+    "events": {},
+    "parts": {
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 16,
+    "team": "学習院大学",
+    "raw_team": "学習院大",
+    "points": 29,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 17,
+    "team": "上智大学",
+    "raw_team": "上智大",
+    "points": 19,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 18,
+    "team": "城西大学",
+    "raw_team": "城西大",
+    "points": 18,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 19,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大",
+    "points": 17,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 20,
+    "team": "群馬大学",
+    "raw_team": "群馬大",
+    "points": 13,
+    "events": {},
+    "parts": {
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 21,
+    "team": "明治学院大学",
+    "raw_team": "明治学院大",
+    "points": 10,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 22,
+    "team": "一橋大学",
+    "raw_team": "一橋大",
+    "points": 7,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 22,
+    "team": "立正大学",
+    "raw_team": "立正大",
+    "points": 7,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 24,
+    "team": "東京大学",
+    "raw_team": "東京大",
+    "points": 6,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 25,
+    "team": "東京学芸大学",
+    "raw_team": "東京学芸大",
+    "points": 5,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 26,
+    "team": "横浜国立大学",
+    "raw_team": "横浜国立大",
+    "points": 4,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 27,
+    "team": "日本女子大学",
+    "raw_team": "日本女子大",
+    "points": 3,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 28,
+    "team": "千葉大学",
+    "raw_team": "千葉大",
+    "points": 2,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 28,
+    "team": "防衛大学校",
+    "raw_team": "防衛大",
+    "points": 2,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 30,
+    "team": "武蔵大学",
+    "raw_team": "武蔵大",
+    "points": 1,
+    "events": {},
+    "parts": {
+     "入賞数": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "a",
+  "gender": "男女総合",
+  "division": "",
+  "label": "男女総合",
+  "part_kinds": [
+   "リレー得点",
+   "入賞数"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "法政大学",
+    "raw_team": "法政大",
+    "points": 728.5,
+    "events": {},
+    "parts": {
+     "リレー得点": 54,
+     "入賞数": 44
+    }
+   },
+   {
+    "rank": 2,
+    "team": "中央大学",
+    "raw_team": "中央大",
+    "points": 642,
+    "events": {},
+    "parts": {
+     "リレー得点": 80,
+     "入賞数": 38
+    }
+   },
+   {
+    "rank": 3,
+    "team": "日本大学",
+    "raw_team": "日本大",
+    "points": 608,
+    "events": {},
+    "parts": {
+     "リレー得点": 40,
+     "入賞数": 36
+    }
+   },
+   {
+    "rank": 4,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大",
+    "points": 583,
+    "events": {},
+    "parts": {
+     "リレー得点": 66,
+     "入賞数": 35
+    }
+   },
+   {
+    "rank": 5,
+    "team": "明治大学",
+    "raw_team": "明治大",
+    "points": 551.5,
+    "events": {},
+    "parts": {
+     "リレー得点": 66,
+     "入賞数": 34
+    }
+   },
+   {
+    "rank": 6,
+    "team": "東洋大学",
+    "raw_team": "東洋大",
+    "points": 487,
+    "events": {},
+    "parts": {
+     "リレー得点": 60,
+     "入賞数": 31
+    }
+   },
+   {
+    "rank": 7,
+    "team": "山梨学院大学",
+    "raw_team": "山梨学院大",
+    "points": 423,
+    "events": {},
+    "parts": {
+     "リレー得点": 32,
+     "入賞数": 21
+    }
+   },
+   {
+    "rank": 8,
+    "team": "筑波大学",
+    "raw_team": "筑波大",
+    "points": 271,
+    "events": {},
+    "parts": {
+     "リレー得点": 40,
+     "入賞数": 16
+    }
+   },
+   {
+    "rank": 9,
+    "team": "専修大学",
+    "raw_team": "専修大",
+    "points": 238.5,
+    "events": {},
+    "parts": {
+     "リレー得点": 32,
+     "入賞数": 15
+    }
+   },
+   {
+    "rank": 10,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大",
+    "points": 207,
+    "events": {},
+    "parts": {
+     "リレー得点": 48,
+     "入賞数": 15
+    }
+   },
+   {
+    "rank": 11,
+    "team": "順天堂大学",
+    "raw_team": "順天堂大",
+    "points": 202,
+    "events": {},
+    "parts": {
+     "リレー得点": 12,
+     "入賞数": 9
+    }
+   },
+   {
+    "rank": 12,
+    "team": "立教大学",
+    "raw_team": "立教大",
+    "points": 186,
+    "events": {},
+    "parts": {
+     "リレー得点": 18,
+     "入賞数": 6
+    }
+   },
+   {
+    "rank": 13,
+    "team": "国士舘大学",
+    "raw_team": "国士舘大",
+    "points": 155.5,
+    "events": {},
+    "parts": {
+     "リレー得点": 14,
+     "入賞数": 8
+    }
+   },
+   {
+    "rank": 14,
+    "team": "拓殖大学",
+    "raw_team": "拓殖大",
+    "points": 155,
+    "events": {},
+    "parts": {
+     "リレー得点": 36,
+     "入賞数": 11
+    }
+   },
+   {
+    "rank": 15,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大",
+    "points": 92,
+    "events": {},
+    "parts": {
+     "リレー得点": 4,
+     "入賞数": 5
+    }
+   },
+   {
+    "rank": 16,
+    "team": "東京大学",
+    "raw_team": "東京大",
+    "points": 44,
+    "events": {},
+    "parts": {
+     "リレー得点": 6,
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 17,
+    "team": "日本女子体育大学",
+    "raw_team": "日本女子体大",
+    "points": 42,
+    "events": {},
+    "parts": {
+     "リレー得点": 0,
+     "入賞数": 2
+    }
+   },
+   {
+    "rank": 18,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大",
+    "points": 17,
+    "events": {},
+    "parts": {
+     "リレー得点": 0,
+     "入賞数": 1
+    }
+   },
+   {
+    "rank": 19,
+    "team": "明治学院大学",
+    "raw_team": "明治学院大",
+    "points": 16,
+    "events": {},
+    "parts": {
+     "リレー得点": 6,
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 20,
+    "team": "立正大学",
+    "raw_team": "立正大",
+    "points": 9,
+    "events": {},
+    "parts": {
+     "リレー得点": 2,
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 21,
+    "team": "東京学芸大学",
+    "raw_team": "東京学芸大",
+    "points": 5,
+    "events": {},
+    "parts": {
+     "リレー得点": 0,
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 22,
+    "team": "日本女子大学",
+    "raw_team": "日本女子大",
+    "points": 3,
+    "events": {},
+    "parts": {
+     "リレー得点": 0,
+     "入賞数": 0
+    }
+   },
+   {
+    "rank": 23,
+    "team": "防衛大学校",
+    "raw_team": "防衛大",
+    "points": 2,
+    "events": {},
+    "parts": {
+     "リレー得点": 0,
+     "入賞数": 0
+    }
+   }
+  ]
+ }
+]

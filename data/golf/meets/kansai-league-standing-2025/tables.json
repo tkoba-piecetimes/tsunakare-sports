@@ -1,0 +1,311 @@
+[
+ {
+  "id": "m1",
+  "gender": "男子",
+  "division": "1部",
+  "label": "男子1部",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "大阪学院大学",
+    "raw_team": "大阪学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "関西大学",
+    "raw_team": "関西大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "近畿大学",
+    "raw_team": "近畿大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "関西学院大学",
+    "raw_team": "関西学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "大手前大学",
+    "raw_team": "大手前大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "m2",
+  "gender": "男子",
+  "division": "2部",
+  "label": "男子2部",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "関西福祉大学",
+    "raw_team": "関西福祉大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "甲南大学",
+    "raw_team": "甲南大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "京都大学",
+    "raw_team": "京都大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "流通科学大学",
+    "raw_team": "流通科学大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "大阪大学",
+    "raw_team": "大阪大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "龍谷大学",
+    "raw_team": "龍谷大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "京都産業大学",
+    "raw_team": "京都産業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "m34",
+  "gender": "男子",
+  "division": "3・4部",
+  "label": "男子3・4部",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "桃山学院大学",
+    "raw_team": "桃山学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "神戸大学",
+    "raw_team": "神戸大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "大阪産業大学",
+    "raw_team": "大阪産業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "大阪公立大学",
+    "raw_team": "大阪公立大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "滋賀大学",
+    "raw_team": "滋賀大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "w1",
+  "gender": "女子",
+  "division": "1部",
+  "label": "女子1部",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "近畿大学",
+    "raw_team": "近畿大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "大阪学院大学",
+    "raw_team": "大阪学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "関西学院大学",
+    "raw_team": "関西学院大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "関西福祉大学",
+    "raw_team": "関西福祉大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "大手前大学",
+    "raw_team": "大手前大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "大阪産業大学",
+    "raw_team": "大阪産業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "関西大学",
+    "raw_team": "関西大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "w2",
+  "gender": "女子",
+  "division": "2部",
+  "label": "女子2部",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "甲南女子大学",
+    "raw_team": "甲南女子大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "龍谷大学",
+    "raw_team": "龍谷大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "流通科学大学",
+    "raw_team": "流通科学大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "大阪大学",
+    "raw_team": "大阪大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "京都産業大学",
+    "raw_team": "京都産業大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

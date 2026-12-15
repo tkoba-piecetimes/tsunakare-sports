@@ -1,0 +1,25 @@
+{
+ "label": "関東秋季ブロック対抗戦2026",
+ "short": "関東秋季ブロック対抗戦",
+ "series": "kanto-block",
+ "name": "関東学生ゴルフ連盟 2026秋季ブロック対抗戦入替後順位",
+ "group": "関東",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2026,
+ "edition": null,
+ "order": 100,
+ "date_start": null,
+ "date_end": null,
+ "venue": "",
+ "federation": "関東学生ゴルフ連盟",
+ "federation_url": "http://www.ksga.jp/",
+ "source_urls": [
+  "http://www.ksga.jp/files/libs/5875/202610071013376262.pdf",
+  "http://www.ksga.jp/publics/index/20/"
+ ],
+ "grad_divisions": [],
+ "note": "順位は各ブロックの中での順位です。得点の記載はありません。連盟の表で、見出し（ブロック名）の付いていない順位の行と、大学名が省略されている行は載せていません。",
+ "code": "kanto-block-autumn-2026",
+ "fetched_at": "2026-12-15T11:12:42+09:00"
+}
