@@ -1,0 +1,20 @@
+{
+ "label": "秋季3部A",
+ "name": "関東男子 秋季3部A",
+ "group": "関東男子リーグ",
+ "gender": "男子",
+ "kind": "league",
+ "order": 110,
+ "season_year": 2026,
+ "federation": "一般財団法人 関東大学バレーボール連盟",
+ "federation_url": "https://kanto.volleyball-u.jp/",
+ "source_urls": [
+  "https://kanto.volleyball-u.jp/under_3rd_division/matches/autumn_league/17843"
+ ],
+ "rank_from_order": false,
+ "season": "秋季",
+ "block": "A",
+ "dates_unpublished": true,
+ "code": "kanto-m-3a",
+ "fetched_at": "2026-12-15T11:29:16+09:00"
+}

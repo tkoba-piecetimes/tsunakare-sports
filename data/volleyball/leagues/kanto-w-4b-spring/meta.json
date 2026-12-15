@@ -1,0 +1,20 @@
+{
+ "label": "春季4部B",
+ "name": "関東女子 春季4部B",
+ "group": "関東女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 254,
+ "season_year": 2026,
+ "federation": "一般財団法人 関東大学バレーボール連盟",
+ "federation_url": "https://kanto.volleyball-u.jp/",
+ "source_urls": [
+  "https://kanto.volleyball-u.jp/under_3rd_division/matches/spring_league/17845"
+ ],
+ "rank_from_order": false,
+ "season": "春季",
+ "block": "B",
+ "dates_unpublished": true,
+ "code": "kanto-w-4b-spring",
+ "fetched_at": "2026-12-15T11:29:49+09:00"
+}

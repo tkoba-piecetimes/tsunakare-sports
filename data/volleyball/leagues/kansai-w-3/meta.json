@@ -1,0 +1,19 @@
+{
+ "label": "秋季3部",
+ "name": "関西女子 秋季3部",
+ "group": "関西女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 409,
+ "season_year": 2026,
+ "federation": "関西大学バレーボール連盟",
+ "federation_url": "https://www.kansai-uvf.net/",
+ "source_urls": [
+  "https://www.kansai-uvf.net/%E3%83%AA%E3%83%BC%E3%82%B0%E6%88%A6/2026-%E7%A7%8B%E3%83%AA%E3%83%BC%E3%82%B0/%E6%98%9F%E5%8F%96%E8%A1%A8/"
+ ],
+ "rank_from_order": false,
+ "season": "秋季",
+ "dates_unpublished": true,
+ "code": "kansai-w-3",
+ "fetched_at": "2026-12-15T11:30:46+09:00"
+}
