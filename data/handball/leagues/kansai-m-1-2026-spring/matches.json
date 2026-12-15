@@ -460,6 +460,29 @@
   "away_score": 25
  },
  {
+  "no": "3-7",
+  "id": "3-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "関西福祉科学大学",
+  "away": "関西大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    14
+   ],
+   [
+    15,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 28,
+  "away_score": 28
+ },
+ {
   "no": "3-8",
   "id": "3-8",
   "date": null,
@@ -711,6 +734,29 @@
   "status": "played",
   "home_score": 37,
   "away_score": 32
+ },
+ {
+  "no": "5-8",
+  "id": "5-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大阪経済大学",
+  "away": "京都産業大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    12
+   ],
+   [
+    12,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 27,
+  "away_score": 27
  },
  {
   "no": "5-9",

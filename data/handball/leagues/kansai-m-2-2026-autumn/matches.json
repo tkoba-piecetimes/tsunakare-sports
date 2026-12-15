@@ -115,6 +115,29 @@
   "away_score": 28
  },
  {
+  "no": "2-6",
+  "id": "2-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸国際大学",
+  "away": "天理大学",
+  "quarters": [],
+  "halves": [
+   [
+    11,
+    13
+   ],
+   [
+    17,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 28,
+  "away_score": 28
+ },
+ {
   "no": "2-7",
   "id": "2-7",
   "date": null,

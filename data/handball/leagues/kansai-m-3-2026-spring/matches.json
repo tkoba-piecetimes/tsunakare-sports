@@ -414,6 +414,29 @@
   "away_score": 22
  },
  {
+  "no": "4-5",
+  "id": "4-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "佛教大学",
+  "away": "和歌山大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    18
+   ],
+   [
+    19,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 34,
+  "away_score": 34
+ },
+ {
   "no": "4-6",
   "id": "4-6",
   "date": null,

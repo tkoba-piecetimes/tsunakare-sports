@@ -739,6 +739,29 @@
   "away_score": 23
  },
  {
+  "no": "5-9",
+  "id": "5-9",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "関西大学",
+  "away": "立命館大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    8
+   ],
+   [
+    9,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 22,
+  "away_score": 22
+ },
+ {
   "no": "5-10",
   "id": "5-10",
   "date": null,

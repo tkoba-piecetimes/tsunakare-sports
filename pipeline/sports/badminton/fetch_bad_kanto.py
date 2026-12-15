@@ -6,7 +6,6 @@
 文字情報の無いPDF（画像・アウトライン化）は読み取れないので、取得対象から外して一覧に残す。
 """
 import io
-import json
 import re
 import sys
 from pathlib import Path
@@ -19,7 +18,6 @@ BASE = "https://www.kantoibf.com"
 EVENT = BASE + "/game/001881/"
 FED = "関東学生バドミントン連盟"
 YEAR = 2026
-MANUAL = Path(__file__).with_name("manual_kanto.json")
 
 
 def parse_first_page(page, *, title_pat=r"(男子|女子)([1-6])部"):
@@ -83,7 +81,6 @@ def main():
         m = re.fullmatch(r"(男子|女子)([1-6１-６])部", hw(t).replace("３", "3"))
         if m:
             links.append((m.group(1), int(hw(m.group(2))), u))
-    manual = json.loads(MANUAL.read_text(encoding="utf-8")) if MANUAL.exists() else {}
     skipped, ok = [], 0
     for gender, div, u in links:
         if div > 2:
@@ -97,16 +94,9 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"[warn] {code} 取得失敗: {e}", file=sys.stderr)
         method = "公式PDFの文字情報"
-        if parsed is None and code in manual:
-            mt = manual[code]
-            names = mt["teams"]
-            cells = {(r[0], r[1]): (r[2], r[3]) for r in mt["cells"]}
-            ranks = {int(k): v for k, v in mt["ranks"].items()}
-            parsed = (label, names, cells, ranks)
-            method = "公式PDF（文字情報なし）の画像を目で読み取って転記"
         if parsed is None:
             skipped.append(code)
-            print(f"  {code}: 文字情報なし・取得対象外")
+            print(f"  {code}: 公式PDFに文字情報がないため載せていない")
             continue
         _, names, cells, ranks = parsed
         matches, standings, warn = build_round_robin(names, cells, ranks, tag=code)

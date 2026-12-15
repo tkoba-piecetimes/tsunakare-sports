@@ -405,6 +405,29 @@
   "away_score": 8
  },
  {
+  "no": "4-5",
+  "id": "b4-5",
+  "date": "2024-04-21",
+  "time": null,
+  "venue": "開智望小中学校体育館",
+  "home": "国際基督教大学",
+  "away": "東洋大学",
+  "quarters": [],
+  "halves": [
+   [
+    11,
+    11
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 23,
+  "away_score": 23
+ },
+ {
   "no": "4-6",
   "id": "b4-6",
   "date": "2024-04-28",

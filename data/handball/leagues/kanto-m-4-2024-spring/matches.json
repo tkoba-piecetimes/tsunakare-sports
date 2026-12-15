@@ -46,6 +46,29 @@
   "away_score": 29
  },
  {
+  "no": "1-4",
+  "id": "1-4",
+  "date": "2024-04-28",
+  "time": null,
+  "venue": "成蹊大学体育館",
+  "home": "駒澤大学",
+  "away": "神奈川大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    15
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 30
+ },
+ {
   "no": "1-5",
   "id": "1-5",
   "date": "2024-05-12",
@@ -320,6 +343,29 @@
   "status": "played",
   "home_score": 32,
   "away_score": 27
+ },
+ {
+  "no": "3-6",
+  "id": "3-6",
+  "date": "2024-04-28",
+  "time": null,
+  "venue": "成蹊大学体育館",
+  "home": "東京経済大学",
+  "away": "明治学院大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    17
+   ],
+   [
+    18,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 31
  },
  {
   "no": "3-7",

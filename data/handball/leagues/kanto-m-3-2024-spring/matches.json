@@ -92,6 +92,29 @@
   "away_score": 24
  },
  {
+  "no": "1-6",
+  "id": "1-6",
+  "date": "2024-05-19",
+  "time": null,
+  "venue": "東京都立大学南大沢キャンパス体育館",
+  "home": "上武大学",
+  "away": "上智大学",
+  "quarters": [],
+  "halves": [
+   [
+    18,
+    17
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 33
+ },
+ {
   "no": "1-7",
   "id": "1-7",
   "date": "2024-04-28",
@@ -299,6 +322,29 @@
   "away_score": 16
  },
  {
+  "no": "3-5",
+  "id": "3-5",
+  "date": "2024-05-19",
+  "time": null,
+  "venue": "東京都立大学南大沢キャンパス体育館",
+  "home": "東京大学",
+  "away": "東京都立大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    14
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 26,
+  "away_score": 26
+ },
+ {
   "no": "3-6",
   "id": "3-6",
   "date": "2024-04-21",
@@ -414,6 +460,29 @@
   "away_score": 24
  },
  {
+  "no": "4-7",
+  "id": "4-7",
+  "date": "2024-04-21",
+  "time": null,
+  "venue": "上武大学体育館",
+  "home": "専修大学",
+  "away": "國學院大學",
+  "quarters": [],
+  "halves": [
+   [
+    10,
+    13
+   ],
+   [
+    14,
+    11
+   ]
+  ],
+  "status": "played",
+  "home_score": 24,
+  "away_score": 24
+ },
+ {
   "no": "4-8",
   "id": "4-8",
   "date": "2024-05-05",
@@ -435,6 +504,29 @@
   "status": "played",
   "home_score": 25,
   "away_score": 23
+ },
+ {
+  "no": "5-6",
+  "id": "5-6",
+  "date": "2024-05-05",
+  "time": null,
+  "venue": "上武大学体育館",
+  "home": "東京都立大学",
+  "away": "上智大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    12
+   ],
+   [
+    14,
+    18
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 30
  },
  {
   "no": "5-7",

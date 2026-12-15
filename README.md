@@ -46,7 +46,7 @@ python -m http.server 8941 -d site
 
 ## 競技を足すには
 
-1. `pipeline/config.py` の `SPORTS` に項目を追加（名前・アクセント色・fetchers・groups・form）。form は `league`（既定。順位表と試合）か `meet`（大会ごとの対校得点）
+1. `pipeline/config.py` の `SPORTS` に項目を追加（名前・アクセント色・fetchers・groups・form）。form は `league`（既定。順位表と試合）か `meet`（大会ごとの対校得点）。リーグ型の競技トップの説明文は、実際にあるグループ名から作る（`scope_text` と `sport_lead` で上書きできる）。順位表の列（分・得点・失点・勝ち点など）は standings.json の項目の有無で決まる
 2. `pipeline/sports/<sport>/fetch_*.py` を作り、リーグ型は `data/<sport>/leagues/<code>/` に meta/matches/standings/teams、大会型は `data/<sport>/meets/<code>/` に meta/tables/teams を書く
 3. `generate_site.py` は `SPORTS` を回し、form に応じてページを出し分ける（大会型は `generate_meet.py`）
 

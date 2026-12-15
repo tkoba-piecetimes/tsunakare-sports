@@ -53,6 +53,7 @@ table.detail td { white-space:normal; }
 .mk { font-weight:700; }
 .mk-w { color:var(--win); }
 .mk-l { color:var(--loss); }
+.mk-d { color:var(--sub); }
 .breadcrumb { font-size:.8rem; color:var(--sub); margin-top:1rem; }
 .breadcrumb a { color:var(--sub); }
 .lead { color:var(--sub); }

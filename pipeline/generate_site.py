@@ -12,6 +12,7 @@ URL構造:
   site/<sport>/<league>/matches/<id>/          試合ページ（JSON-LD）
 """
 import json
+import re
 import shutil
 import sys
 from datetime import date
@@ -104,15 +105,64 @@ def result_for(m, team):
         return None
     gf = m["home_score"] if m["home"] == team else m["away_score"]
     ga = m["away_score"] if m["home"] == team else m["home_score"]
-    return "○" if gf > ga else "●"
+    return "○" if gf > ga else ("△" if gf == ga else "●")
 
 
 def mark_html(mk):
-    return f'<span class="mk mk-{"w" if mk == "○" else "l"}">{mk}</span>'
+    cls = {"○": "w", "●": "l", "△": "d"}[mk]
+    title = ' title="引き分け"' if mk == "△" else ""
+    return f'<span class="mk mk-{cls}"{title}>{mk}</span>'
+
+
+def is_draw(m):
+    return m["status"] == "played" and m["home_score"] == m["away_score"]
 
 
 def match_sort_key(m):
-    return (m["date"] or "", m["time"] or "")
+    """古い順。日付のない試合は最後に並べる。"""
+    return (m["date"] is None, m["date"] or "", m["time"] or "")
+
+
+def match_recent_key(m):
+    """新しい順（reverse=True で使う）。日付のない試合は最後に並ぶ。"""
+    return (m["date"] is not None, m["date"] or "", m["time"] or "")
+
+
+def year_in_name(meta):
+    """大会名に年度がすでに入っているか（例: 関西男子リーグ 2026年度秋季 1部）。"""
+    return f'{meta["season_year"]}年度' in meta["name"]
+
+
+def period_text(meta):
+    """例: 2026年度 / 2026年度秋季"""
+    return f'{meta["season_year"]}年度' + (meta.get("season") or "")
+
+
+def name_with_year(meta):
+    """説明文用。名前に年度があればそのまま、なければ「名前（2026年度）」。"""
+    return meta["name"] if year_in_name(meta) else f'{meta["name"]}（{meta["season_year"]}年度）'
+
+
+def years_text(years):
+    return "・".join(f"{y}年度" for y in sorted(years))
+
+
+UNDATED_NOTE = "連盟の資料に日付の記載がない試合は、日付を載せていません。"
+DRAW_NOTE = "△は引き分けです。"
+
+
+def draw_note(matches):
+    return f'<p class="note">{DRAW_NOTE}</p>' if any(is_draw(m) for m in matches) else ""
+
+
+def undated_note(matches):
+    return f'<p class="note">{UNDATED_NOTE}</p>' if any(m["date"] is None for m in matches) else ""
+
+
+def rank_text(x, suffix=""):
+    if x.get("rank") is None:
+        return "—"
+    return f'{x["rank"]}{suffix}' + ("※" if x.get("rank_inferred") else "")
 
 
 # ---------------------------------------------------------------- page shell
@@ -229,21 +279,48 @@ def league_subnav(lg, rel_to_league):
 
 
 def source_list(lg):
+    from urllib.parse import unquote
     m = lg["meta"]
     out = [(m["federation"] + " 公式サイト", m["federation_url"])]
     for u in m["source_urls"]:
-        out.append((("順位表ページ" if "ranking" in u else "日程・結果ページ"), u))
+        path = unquote(u.split("?")[0])
+        if "ranking" in u:
+            lab = "順位表ページ"
+        elif path.lower().endswith(".pdf"):
+            lab = "順位表（PDF）" if "順位" in path else "公式の資料（PDF）"
+        else:
+            lab = "日程・結果ページ"
+        out.append((lab, u))
     return out
 
 
-def source_block(lg):
+def numbered(srcs):
+    """同じ名前のリンクが並ぶときは番号を付けて区別する。"""
+    names = [l for l, _ in srcs]
+    seen, res = {}, []
+    for l, u in srcs:
+        if names.count(l) > 1:
+            seen[l] = seen.get(l, 0) + 1
+            l = f"{l}（{seen[l]}）"
+        res.append((l, u))
+    return res
+
+
+def source_block(lg, period=None, heading="データの出所", also=()):
     m = lg["meta"]
+    period = period or period_text(m)
+    srcs, seen = [], set()
+    for x in (lg, *also):
+        for l, u in source_list(x):
+            if u not in seen:
+                seen.add(u)
+                srcs.append((l, u))
     links = "".join(
         f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(l)}</a></li>'
-        for l, u in source_list(lg))
-    return ('<section><h2>データの出所</h2>'
+        for l, u in numbered(srcs))
+    return (f'<section><h2>{escape(heading)}</h2>'
             f'<p>試合の日付・会場・対戦校・スコアと順位表は、{escape(m["federation"])}の公式サイトに'
-            f'掲載されている{m["season_year"]}年度の情報をもとにしています（情報更新日: {escape(m["fetched_at"][:10])}）。</p>'
+            f'掲載されている{escape(period)}の情報をもとにしています（情報更新日: {escape(m["fetched_at"][:10])}）。</p>'
             f'<ul>{links}</ul></section>')
 
 
@@ -261,59 +338,97 @@ def team_link(reg, rel_to_sport, gender, name):
     return f'<a href="{h}">{escape(name)}</a>' if h else escape(name)
 
 
-def match_row(lg, reg, m, rel_sport, rel_league):
+def match_table(lg, reg, ms, rel_sport, rel_league):
+    """試合の表。日付・会場の列は、表に出す試合のどれかに値があるときだけ出す。"""
     g = lg["meta"]["gender"]
-    score = (f'{m["home_score"]} - {m["away_score"]}' if m["status"] == "played"
-             else escape(m.get("note") or "未実施"))
-    time_s = f' {m["time"]}' if m["time"] else ""
-    return ("<tr>"
-            f'<td>{escape(date_jp(m["date"], False))}{time_s}</td>'
-            f'<td>{team_link(reg, rel_sport, g, m["home"])}</td>'
-            f'<td class="score"><a href="{rel_league}matches/{m["id"]}/index.html">{score}</a></td>'
-            f'<td>{team_link(reg, rel_sport, g, m["away"])}</td>'
-            f'<td class="venue">{escape(m["venue"] or "会場の記載なし")}</td></tr>')
-
-
-def match_table(rows):
-    return ('<div class="tbl"><table><thead><tr><th>日時</th><th>対戦校</th><th>スコア</th>'
-            '<th>対戦校</th><th>会場</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+    has_date = any(m["date"] for m in ms)
+    has_venue = any(m["venue"] for m in ms)
+    rows = ""
+    for m in ms:
+        score = (f'{m["home_score"]} - {m["away_score"]}' if m["status"] == "played"
+                 else escape(m.get("note") or "未実施"))
+        if is_draw(m):
+            score += " " + mark_html("△")
+        time_s = f' {m["time"]}' if m["time"] else ""
+        date_s = escape(date_jp(m["date"], False)) if m["date"] else "—"
+        rows += ("<tr>"
+                 + (f'<td>{date_s}{time_s}</td>' if has_date else "")
+                 + f'<td>{team_link(reg, rel_sport, g, m["home"])}</td>'
+                 f'<td class="score"><a href="{rel_league}matches/{m["id"]}/index.html">{score}</a></td>'
+                 f'<td>{team_link(reg, rel_sport, g, m["away"])}</td>'
+                 + (f'<td class="venue">{escape(m["venue"] or "会場の記載なし")}</td>' if has_venue else "")
+                 + '</tr>')
+    return ('<div class="tbl"><table><thead><tr>' + ("<th>日時</th>" if has_date else "")
+            + '<th>対戦校</th><th>スコア</th><th>対戦校</th>' + ("<th>会場</th>" if has_venue else "")
+            + '</tr></thead><tbody>' + rows + '</tbody></table></div>')
 
 
 def standings_table(lg, reg, rel_sport):
+    """列は standings.json の項目の有無で決める。全行が空の列は出さない。"""
     s = lg["standings"]
     g = lg["meta"]["gender"]
-    has_pts = any(x.get("points") is not None for x in s)
-    head = "<th>順位</th><th>大学</th><th>試合</th><th>勝</th><th>負</th><th>勝率</th>"
-    if has_pts:
-        head += "<th>勝ち点</th>"
+
+    def has(key):
+        return any(x.get(key) is not None for x in s)
+
+    def val(key):
+        return lambda x: ("—" if x.get(key) is None else x[key])
+
+    cols = [("順位", lambda x: rank_text(x), ' class="rank"'),
+            ("大学", lambda x: team_link(reg, rel_sport, g, x["team"]), ""),
+            ("試合", val("games"), ""), ("勝", val("wins"), "")]
+    if has("draws"):
+        cols.append(("分", val("draws"), ""))
+    cols.append(("負", val("losses"), ""))
+    if any(x.get("win_rate") for x in s):
+        cols.append(("勝率", lambda x: x["win_rate"] if x.get("win_rate") else "—", ""))
+    if has("points"):
+        cols.append(("勝ち点", val("points"), ""))
+    if has("goals_for"):
+        cols.append(("得点", val("goals_for"), ""))
+    if has("goals_against"):
+        cols.append(("失点", val("goals_against"), ""))
+    if has("goal_diff"):
+        cols.append(("得失点差", val("goal_diff"), ""))
+    head = "".join(f"<th>{h}</th>" for h, _, _ in cols)
     rows = ""
     for x in s:
-        rows += (f'<tr><td class="rank">{x["rank"]}</td>'
-                 f'<td>{team_link(reg, rel_sport, g, x["team"])}</td>'
-                 f'<td>{x["games"]}</td><td>{x["wins"]}</td><td>{x["losses"]}</td>'
-                 f'<td>{x["win_rate"] if x["win_rate"] else "—"}</td>'
-                 + (f'<td>{x["points"] if x["points"] is not None else "—"}</td>' if has_pts else "")
-                 + "</tr>")
+        rows += "<tr>" + "".join(f"<td{attr}>{fn(x)}</td>" for _, fn, attr in cols) + "</tr>"
     return f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 
 
 def standings_notes(lg):
     s, m = lg["standings"], lg["meta"]
     notes = []
+    inferred = any(x.get("rank_inferred") for x in s)
     if any(x["win_rate_is_computed"] for x in s):
-        notes.append("公式の順位表では勝率の欄が空欄（または欄がない）のため、勝率は公式の勝敗から編集部が計算した参考値です（勝÷（勝＋負））。順位は公式の表のとおりです。")
+        t = "公式の順位表では勝率の欄が空欄（または欄がない）のため、勝率は公式の勝敗から編集部が計算した参考値です（勝÷（勝＋負））。"
+        if not inferred:
+            t += "順位は公式の表のとおりです。"
+        notes.append(t)
+    if inferred:
+        notes.append("※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。")
     if m.get("rank_from_order"):
         notes.append("公式の順位表には順位の数字が表示されていないため、公式の表の並び順を順位として表示しています。同じ成績の大学の並びも公式の表に従っています。")
     # 公式の表と試合一覧の集計が一致しない場合の注記
-    w, l = {}, {}
+    w, d, l = {}, {}, {}
     for mt in lg["matches"]:
-        if mt["status"] == "played":
-            win, lose = ((mt["home"], mt["away"]) if mt["home_score"] > mt["away_score"]
-                         else (mt["away"], mt["home"]))
-            w[win] = w.get(win, 0) + 1
-            l[lose] = l.get(lose, 0) + 1
-    if any((x["wins"], x["losses"]) != (w.get(x["team"], 0), l.get(x["team"], 0)) for x in s):
-        notes.append("公式の順位表の勝敗には、このページの日程・結果に含まれない試合（前段階の成績の引き継ぎなど）が含まれている場合があります。順位表は公式の表をそのまま掲載しています。")
+        if mt["status"] != "played":
+            continue
+        if mt["home_score"] == mt["away_score"]:
+            d[mt["home"]] = d.get(mt["home"], 0) + 1
+            d[mt["away"]] = d.get(mt["away"], 0) + 1
+            continue
+        win, lose = ((mt["home"], mt["away"]) if mt["home_score"] > mt["away_score"]
+                     else (mt["away"], mt["home"]))
+        w[win] = w.get(win, 0) + 1
+        l[lose] = l.get(lose, 0) + 1
+    if any((x["wins"], x.get("draws") or 0, x["losses"])
+           != (w.get(x["team"], 0), d.get(x["team"], 0), l.get(x["team"], 0)) for x in s):
+        t = "公式の順位表の勝敗には、このページの日程・結果に含まれない試合（前段階の成績の引き継ぎなど）が含まれている場合があります。順位表は公式の表をそのまま掲載しています。"
+        if m.get("parse_warnings"):
+            t += "公式の資料の記載から読み取れなかった試合も、日程・結果には載せていません。"
+        notes.append(t)
     return "".join(f'<p class="note">{escape(n)}</p>' for n in notes)
 
 
@@ -371,15 +486,39 @@ def build_root(sport_stats):
                         desc="大学スポーツの試合結果・日程・順位表を毎日更新。競技ごとに連盟公式サイトの公開情報をまとめています。"))
 
 
+def group_bases(sp, leagues):
+    """その競技に実際にあるグループ名（年度・季節を除いたもの）を、競技の定義の順に返す。"""
+    present = []
+    for lg in leagues:
+        if lg["meta"]["group"] not in present:
+            present.append(lg["meta"]["group"])
+    ordered = [g for g in sp["groups"] if g in present] + [g for g in present if g not in sp["groups"]]
+    bases = []
+    for g in ordered:
+        b = re.sub(r"\s*\d{4}年度.*$", "", g)
+        if b not in bases:
+            bases.append(b)
+    return bases
+
+
+def sport_scope(sp, leagues):
+    """競技トップの説明文に使う、掲載範囲の言い方。競技の定義の scope_text があればそれを使う。"""
+    return sp.get("scope_text") or "・".join(group_bases(sp, leagues))
+
+
 def build_sport(sport, leagues, reg):
     sp = SPORTS[sport]
     rel = "../"
     total_matches = sum(len(lg["matches"]) for lg in leagues)
+    scope = sport_scope(sp, leagues)
     body = (f'<div class="hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
             f'<h1>大学{escape(sp["name"])}の試合結果・日程・順位を毎日更新</h1>'
-            f'<p class="hero-sub">関東の男子・女子リーグ戦と全国大会（インカレ）。'
+            f'<p class="hero-sub">{escape(sp.get("sport_lead") or scope + "の試合結果と順位表。")}'
             f'全{len(leagues)}大会・{len(reg)}チーム・{total_matches}試合を掲載。</p></div>')
-    for grp in sp["groups"]:
+    groups = list(sp["groups"]) + sorted(
+        {lg["meta"]["group"] for lg in leagues} - set(sp["groups"]),
+        key=lambda g: min(lg["meta"]["order"] for lg in leagues if lg["meta"]["group"] == g))
+    for grp in groups:
         gl = [lg for lg in leagues if lg["meta"]["group"] == grp]
         if not gl:
             continue
@@ -391,20 +530,26 @@ def build_sport(sport, leagues, reg):
                      f'<p class="cat-line"><span class="cat">{len(lg["teams"])}校</span> '
                      f'<span class="cat">{played}/{len(lg["matches"])}試合消化</span></p></div>')
         body += '</div></section>'
-    recent = sorted(((m, lg) for lg in leagues for m in lg["matches"]
+    # 最新の結果は、競技の年度（season_year）の試合から選ぶ。過去年度の試合は並べない。
+    cur = [lg for lg in leagues if lg["meta"]["season_year"] == sp["season_year"]]
+    recent = sorted(((m, lg) for lg in cur for m in lg["matches"]
                      if m["status"] == "played" and m["date"]),
-                    key=lambda x: match_sort_key(x[0]), reverse=True)[:10]
+                    key=lambda x: match_recent_key(x[0]), reverse=True)[:10]
     if recent:
         rows = "".join(
             "<tr>" + f'<td>{escape(date_jp(m["date"], False))}</td>'
             f'<td><a href="{lg["code"]}/index.html">{escape(lg["meta"]["name"])}</a></td>'
             f'<td>{team_link(reg, "", lg["meta"]["gender"], m["home"])}</td>'
-            f'<td class="score"><a href="{lg["code"]}/matches/{m["id"]}/index.html">{m["home_score"]} - {m["away_score"]}</a></td>'
+            f'<td class="score"><a href="{lg["code"]}/matches/{m["id"]}/index.html">{m["home_score"]} - {m["away_score"]}'
+            + (" " + mark_html("△") if is_draw(m) else "") + '</a></td>'
             f'<td>{team_link(reg, "", lg["meta"]["gender"], m["away"])}</td></tr>'
             for m, lg in recent)
         body += ('<section><h2>最新の結果</h2><div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
                  '<th>対戦校</th><th>スコア</th><th>対戦校</th></tr></thead><tbody>' + rows
-                 + '</tbody></table></div></section>')
+                 + '</tbody></table></div>' + draw_note([m for m, _ in recent]) + '</section>')
+    elif any(m["status"] == "played" for lg in cur for m in lg["matches"]):
+        body += (f'<section><h2>最新の結果</h2><p>{sp["season_year"]}年度の試合は、連盟の資料に試合日の記載がないため、'
+                 '日付順の一覧は載せていません。結果は、各大会の日程・結果のページに掲載しています。</p></section>')
     fed = {}
     for lg in leagues:
         fed[lg["meta"]["federation"]] = lg["meta"]["federation_url"]
@@ -413,7 +558,7 @@ def build_sport(sport, leagues, reg):
         for n, u in fed.items()) + '</ul></section>')
     write_page(sport + "/", page(
         sport + "/", f"大学{sp['name']}の試合結果・順位表 | {SITE_NAME}", body, sport=sport,
-        desc=f"関東の男子・女子リーグ戦と全国大会（インカレ）の大学{sp['name']}の試合結果・日程・順位表を毎日更新。",
+        desc=f"{scope}の大学{sp['name']}の試合結果・日程・順位表を毎日更新。",
         crumbs=[("index.html", "トップ")],
         sources=[(n, u) for n, u in fed.items()]))
 
@@ -424,17 +569,23 @@ def build_league(sport, lg, leagues, reg):
     g = meta["gender"]
     base = f"{sport}/{code}/"
     name = meta["name"]
+    yname = "" if year_in_name(meta) else f' {meta["season_year"]}年度'   # 見出し用（名前に年度があれば足さない）
+    ytitle = "" if year_in_name(meta) else f' {meta["season_year"]}'      # title用
     Rs = "../"  # リーグトップから競技トップへ
     sub = league_subnav(lg, "")
     played = sorted((m for m in lg["matches"] if m["status"] == "played"),
-                    key=match_sort_key, reverse=True)
+                    key=match_recent_key, reverse=True)
     scheduled = sorted((m for m in lg["matches"] if m["status"] != "played"), key=match_sort_key)
     crumbs = [("index.html", "トップ"), (f"{sport}/index.html", f"大学{sp['name']}")]
 
     # --- リーグトップ
-    body = f'<h1>{escape(name)} 2026年度の試合結果・順位</h1>'
-    body += (f'<p class="lead">{escape(meta["federation"])}が公表している{meta["season_year"]}年度の'
-             f'{escape(meta["label"])}の結果です。{len(lg["teams"])}校・全{len(lg["matches"])}試合、毎日更新しています。</p>')
+    body = f'<h1>{escape(name)}{yname}の試合結果・順位</h1>'
+    if year_in_name(meta):
+        body += (f'<p class="lead">{escape(meta["federation"])}が公表している{escape(name)}の結果です。'
+                 f'{len(lg["teams"])}校・全{len(lg["matches"])}試合、毎日更新しています。</p>')
+    else:
+        body += (f'<p class="lead">{escape(meta["federation"])}が公表している{meta["season_year"]}年度の'
+                 f'{escape(meta["label"])}の結果です。{len(lg["teams"])}校・全{len(lg["matches"])}試合、毎日更新しています。</p>')
     if lg["standings"]:
         body += ('<section><h2>順位表</h2>' + standings_table(lg, reg, Rs) + standings_notes(lg)
                  + '<p class="more"><a class="cta" href="standings/index.html">順位表のページへ →</a></p></section>')
@@ -442,30 +593,39 @@ def build_league(sport, lg, leagues, reg):
         body += ('<section><h2>順位表</h2><p>この大会は、公式サイトで順位表の形では公開されていません'
                  '（組み合わせ表がPDFで公開されています）。日程・結果をご覧ください。</p></section>')
     if played:
-        body += ('<section><h2>最新の試合結果</h2>'
-                 + match_table("".join(match_row(lg, reg, m, Rs, "") for m in played[:8]))
+        shown = played[:8]
+        head_t = "最新の試合結果" if any(m["date"] for m in shown) else "試合結果"
+        body += (f'<section><h2>{head_t}</h2>'
+                 + match_table(lg, reg, shown, Rs, "")
+                 + draw_note(shown) + undated_note(shown)
                  + '<p class="more"><a class="cta" href="schedule/index.html">全試合の日程・結果 →</a></p></section>')
     if scheduled:
         body += ('<section><h2>これからの試合</h2>'
-                 + match_table("".join(match_row(lg, reg, m, Rs, "") for m in scheduled[:8])) + '</section>')
+                 + match_table(lg, reg, scheduled[:8], Rs, "") + '</section>')
     else:
         body += '<section><h2>これからの試合</h2><p>この大会は全試合が終了しており、今後の予定はありません。</p></section>'
     body += source_block(lg)
-    write_page(base, page(base, f"{name} 2026 結果・順位表 | {SITE_NAME}", body, sport=sport,
-                          desc=f"{name}（{meta['season_year']}年度）の試合結果・日程・順位表を毎日更新。出典: {meta['federation']}。",
+    write_page(base, page(base, f"{name}{ytitle} 結果・順位表 | {SITE_NAME}", body, sport=sport,
+                          desc=f"{name_with_year(meta)}の試合結果・日程・順位表を毎日更新。出典: {meta['federation']}。",
                           subnav=sub, crumbs=crumbs, sources=source_list(lg)[:1]))
 
     # --- 日程・結果
-    by_date = {}
+    dated = {}
     for m in sorted(lg["matches"], key=match_sort_key):
-        by_date.setdefault(m["date"], []).append(m)
+        if m["date"]:
+            dated.setdefault(m["date"], []).append(m)
+    undated = [m for m in sorted(lg["matches"], key=match_sort_key) if not m["date"]]
     body = f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。スコアから各試合のページに進めます。</p>'
-    for d, ms in by_date.items():
-        body += f'<h3>{escape(date_jp(d))}</h3>' + match_table(
-            "".join(match_row(lg, reg, m, "../../", "../") for m in ms))
+    body += draw_note(lg["matches"]) + undated_note(lg["matches"])
+    for d, ms in dated.items():
+        body += f'<h3>{escape(date_jp(d))}</h3>' + match_table(lg, reg, ms, "../../", "../")
+    if undated:
+        if dated:
+            body += '<h3>日付の記載がない試合</h3>'
+        body += match_table(lg, reg, undated, "../../", "../")
     body += source_block(lg)
     write_page(base + "schedule/", page(base + "schedule/", f"{name} 日程・結果 | {SITE_NAME}", body,
-                                        sport=sport, desc=f"{name}（{meta['season_year']}年度）の全試合の日程と結果。",
+                                        sport=sport, desc=f"{name_with_year(meta)}の全試合の日程と結果。",
                                         subnav=league_subnav(lg, "../"),
                                         crumbs=crumbs + [(f"{base}index.html", name)],
                                         sources=source_list(lg)[:1]))
@@ -479,7 +639,7 @@ def build_league(sport, lg, leagues, reg):
                  '日程・結果のページをご覧ください。</p>')
     body += source_block(lg)
     write_page(base + "standings/", page(base + "standings/", f"{name} 順位表 | {SITE_NAME}", body, sport=sport,
-                                         desc=f"{name}（{meta['season_year']}年度）の順位表。公式の表をそのまま掲載。",
+                                         desc=f"{name_with_year(meta)}の順位表。公式の表をそのまま掲載。",
                                          subnav=league_subnav(lg, "../"),
                                          crumbs=crumbs + [(f"{base}index.html", name)],
                                          sources=source_list(lg)[:1]))
@@ -489,7 +649,7 @@ def build_league(sport, lg, leagues, reg):
     body = (f'<h1>{escape(name)} 出場校</h1><p class="lead">{len(lg["teams"])}校。大学名から戦績のページに進めます。</p>'
             f'<ul class="team-list">{items}</ul>' + source_block(lg))
     write_page(base + "teams/", page(base + "teams/", f"{name} 出場校一覧 | {SITE_NAME}", body, sport=sport,
-                                     desc=f"{name}（{meta['season_year']}年度）に出場している{len(lg['teams'])}校の一覧。",
+                                     desc=f"{name_with_year(meta)}に出場している{len(lg['teams'])}校の一覧。",
                                      subnav=league_subnav(lg, "../"),
                                      crumbs=crumbs + [(f"{base}index.html", name)],
                                      sources=source_list(lg)[:1]))
@@ -500,28 +660,44 @@ def build_league(sport, lg, leagues, reg):
         head = f'{m["home"]} vs {m["away"]}'
         if m["status"] == "played":
             hs, as_ = m["home_score"], m["away_score"]
-            winner = m["home"] if hs > as_ else m["away"]
-            title = f'{name} {head} 結果 {hs}-{as_}'
-            summary = (f'{date_jp(m["date"])}、{m["venue"] or "会場の記載なし"}で行われた{name}の'
-                       f'{m["home"]}対{m["away"]}は、{winner}が{max(hs, as_)}-{min(hs, as_)}で勝ちました。')
+            if hs == as_:
+                title = f'{name} {head} 結果 {hs}-{as_}（引き分け）'
+                outcome = f'{hs}-{as_}の引き分けでした。'
+            else:
+                winner = m["home"] if hs > as_ else m["away"]
+                title = f'{name} {head} 結果 {hs}-{as_}'
+                outcome = f'{winner}が{max(hs, as_)}-{min(hs, as_)}で勝ちました。'
+            if m["date"]:
+                where = f'{date_jp(m["date"])}、{m["venue"] or "会場の記載なし"}で行われた'
+            elif m["venue"]:
+                where = f'{m["venue"]}で行われた'
+            else:
+                where = ""
+            summary = f'{where}{name}の{m["home"]}対{m["away"]}は、{outcome}'
         else:
             title = f'{name} {head} 試合情報'
-            summary = f'{date_jp(m["date"])}の{name} {m["home"]}対{m["away"]}の試合情報です。'
-        body = f'<h1>{escape(head)}</h1><p class="lead">{escape(name)} ／ {escape(date_jp(m["date"]))}</p>'
+            summary = (f'{date_jp(m["date"])}の{name} {m["home"]}対{m["away"]}の試合情報です。' if m["date"]
+                       else f'{name} {m["home"]}対{m["away"]}の試合情報です。')
+        lead_date = f' ／ {escape(date_jp(m["date"]))}' if m["date"] else ""
+        body = f'<h1>{escape(head)}</h1><p class="lead">{escape(name)}{lead_date}</p>'
         body += f'<section class="report"><p>{escape(summary)}</p></section>'
-        score_row = (f'<tr><td>{escape(m["home"])}</td>'
-                     + "".join(f'<td>{q[0]}</td>' for q in m["quarters"])
-                     + f'<td class="score">{m["home_score"] if m["status"] == "played" else "—"}</td></tr>'
-                     f'<tr><td>{escape(m["away"])}</td>'
-                     + "".join(f'<td>{q[1]}</td>' for q in m["quarters"])
-                     + f'<td class="score">{m["away_score"] if m["status"] == "played" else "—"}</td></tr>')
-        if m["quarters"]:
-            labels = ["1Q", "2Q", "3Q", "4Q", "OT", "OT2"][:len(m["quarters"])]
+        periods = m["quarters"] or m.get("halves") or []
+        if periods:
+            score_row = (f'<tr><td>{escape(m["home"])}</td>'
+                         + "".join(f'<td>{q[0]}</td>' for q in periods)
+                         + f'<td class="score">{m["home_score"] if m["status"] == "played" else "—"}</td></tr>'
+                         f'<tr><td>{escape(m["away"])}</td>'
+                         + "".join(f'<td>{q[1]}</td>' for q in periods)
+                         + f'<td class="score">{m["away_score"] if m["status"] == "played" else "—"}</td></tr>')
+            if m["quarters"]:
+                labels = ["1Q", "2Q", "3Q", "4Q", "OT", "OT2"][:len(periods)]
+            else:
+                labels = ["前半", "後半", "延長前半", "延長後半"][:len(periods)]
             body += ('<section><h2>スコア</h2><div class="tbl"><table><thead><tr><th>大学</th>'
                      + "".join(f"<th>{l}</th>" for l in labels) + '<th>合計</th></tr></thead><tbody>'
                      + score_row + '</tbody></table></div></section>')
         body += ('<section><h2>試合情報</h2><div class="tbl"><table class="detail"><tbody>'
-                 f'<tr><th>日付</th><td>{escape(date_jp(m["date"]))}</td></tr>'
+                 f'<tr><th>日付</th><td>{escape(date_jp(m["date"]) if m["date"] else "公式に記載なし")}</td></tr>'
                  f'<tr><th>開始時間</th><td>{escape(m["time"] or "公式に記載なし")}</td></tr>'
                  f'<tr><th>会場</th><td>{escape(m["venue"] or "公式に記載なし")}</td></tr>'
                  f'<tr><th>大会</th><td><a href="../../index.html">{escape(name)}</a></td></tr>'
@@ -537,58 +713,106 @@ def build_league(sport, lg, leagues, reg):
                             sources=source_list(lg)[:1]))
 
 
+def record_text(w, d, l, show_draw):
+    return f"{w}勝{d}分{l}敗" if show_draw else f"{w}勝{l}敗"
+
+
 def build_teams(sport, leagues, reg):
     sp = SPORTS[sport]
     by_code = {lg["code"]: lg for lg in leagues}
     crumbs_base = [("index.html", "トップ"), (f"{sport}/index.html", f"大学{sp['name']}")]
+    # 勝率の列は、その競技のどこかの順位表に勝率の値があるときだけ出す
+    show_wr = any(x.get("win_rate") for lg in leagues for x in lg["standings"])
     count = 0
     for key, e in reg.items():
         g, name = key
         home = by_code[e["home"]]
         path = f"{sport}/{e['home']}/teams/{e['slug']}/"
-        # 各大会での成績と全試合
-        ent_rows, all_matches = "", []
-        for lg in sorted(e["leagues"], key=lambda l: l["meta"]["order"]):
-            st = next((x for x in lg["standings"] if x["team"] == name), None)
-            lk = f'<a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["name"])}</a>'
-            if st:
-                ent_rows += (f'<tr><td>{lk}</td><td>{st["rank"]}位</td><td>{st["wins"]}勝{st["losses"]}敗</td>'
-                             f'<td>{st["win_rate"] or "—"}</td></tr>')
-            else:
-                ent_rows += f'<tr><td>{lk}</td><td>—</td><td colspan="2">順位表の掲載なし</td></tr>'
-            for m in lg["matches"]:
-                if name in (m["home"], m["away"]):
-                    all_matches.append((lg, m))
-        all_matches.sort(key=lambda x: match_sort_key(x[1]))
-        w = sum(1 for _, m in all_matches if result_for(m, name) == "○")
-        l = sum(1 for _, m in all_matches if result_for(m, name) == "●")
         label = team_label(sp, g, name)
-        body = f'<h1>{escape(label)} 2026年度の戦績</h1>'
-        body += (f'<p class="lead">{escape(name)}の{g}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果です。'
-                 f'2026年度は{len(all_matches)}試合を掲載（{w}勝{l}敗）。</p>')
-        body += ('<section><h2>出場大会と順位</h2><div class="tbl"><table><thead><tr><th>大会</th><th>順位</th>'
-                 '<th>勝敗</th><th>勝率</th></tr></thead><tbody>' + ent_rows + '</tbody></table></div></section>')
-        rows = ""
-        for lg, m in all_matches:
-            opp = m["away"] if m["home"] == name else m["home"]
-            mk = result_for(m, name)
-            own, other = ((m["home_score"], m["away_score"]) if m["home"] == name
-                          else (m["away_score"], m["home_score"]))
-            sc = (f'{own} - {other}' if m["status"] == "played" else "—")
-            rows += ("<tr>" f'<td>{escape(date_jp(m["date"], False))}</td>'
-                     f'<td><a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["label"])}</a></td>'
-                     f'<td>{mark_html(mk) if mk else "—"}</td>'
-                     f'<td>{team_link(reg, "../../../", g, opp)}</td>'
-                     f'<td class="score"><a href="../../../{lg["code"]}/matches/{m["id"]}/index.html">{sc}</a></td></tr>')
-        body += (f'<section><h2>全試合の結果</h2><p class="note">スコアは{escape(name)}の得点を先に表記しています。'
-                 '試合の詳細はスコアのリンク先で確認できます。</p><div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
-                 '<th>勝敗</th><th>対戦校</th><th>スコア</th></tr></thead><tbody>'
-                 + rows + '</tbody></table></div></section>')
-        body += source_block(home)
+        # 年度ごとに分けて集計する（違う年度の試合を合算しない）
+        years = sorted({lg["meta"]["season_year"] for lg in e["leagues"]})
+        multi = len(years) > 1
+        year_blocks, summaries, total_n = "", [], 0
+        for yr in years:
+            ent_rows, ym, has_inferred = "", [], False
+            ls = [lg for lg in sorted(e["leagues"], key=lambda l: l["meta"]["order"])
+                  if lg["meta"]["season_year"] == yr]
+            st_draw = False
+            for lg in ls:
+                st = next((x for x in lg["standings"] if x["team"] == name), None)
+                lk = f'<a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["name"])}</a>'
+                if st:
+                    has_inferred = has_inferred or bool(st.get("rank_inferred"))
+                    sd = st.get("draws") is not None
+                    st_draw = st_draw or sd
+                    ent_rows += (f'<tr><td>{lk}</td><td>{rank_text(st, "位")}</td>'
+                                 f'<td>{record_text(st["wins"], st.get("draws") or 0, st["losses"], sd)}</td>'
+                                 + (f'<td>{st["win_rate"] or "—"}</td>' if show_wr else "") + '</tr>')
+                else:
+                    ent_rows += (f'<tr><td>{lk}</td><td>—</td><td colspan="{2 if show_wr else 1}">順位表の掲載なし</td></tr>')
+                for m in lg["matches"]:
+                    if name in (m["home"], m["away"]):
+                        ym.append((lg, m))
+            ym.sort(key=lambda x: match_sort_key(x[1]))
+            w = sum(1 for _, m in ym if result_for(m, name) == "○")
+            d = sum(1 for _, m in ym if result_for(m, name) == "△")
+            l = sum(1 for _, m in ym if result_for(m, name) == "●")
+            show_draw = d > 0 or st_draw
+            total_n += len(ym)
+            summaries.append((yr, len(ym), record_text(w, d, l, show_draw)))
+            pre = f"{yr}年度の" if multi else ""
+            year_blocks += (f'<section><h2>{pre}出場大会と順位</h2><div class="tbl"><table><thead><tr><th>大会</th><th>順位</th>'
+                            '<th>勝敗</th>' + ('<th>勝率</th>' if show_wr else '')
+                            + '</tr></thead><tbody>' + ent_rows + '</tbody></table></div>'
+                            + ('<p class="note">※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。</p>'
+                               if has_inferred else '') + '</section>')
+            rows = ""
+            for lg, m in ym:
+                opp = m["away"] if m["home"] == name else m["home"]
+                mk = result_for(m, name)
+                own, other = ((m["home_score"], m["away_score"]) if m["home"] == name
+                              else (m["away_score"], m["home_score"]))
+                sc = (f'{own} - {other}' if m["status"] == "played" else "—")
+                date_s = escape(date_jp(m["date"], False)) if m["date"] else "—"
+                rows += ("<tr>" f'<td>{date_s}</td>'
+                         f'<td><a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["label"])}</a></td>'
+                         f'<td>{mark_html(mk) if mk else "—"}</td>'
+                         f'<td>{team_link(reg, "../../../", g, opp)}</td>'
+                         f'<td class="score"><a href="../../../{lg["code"]}/matches/{m["id"]}/index.html">{sc}</a></td></tr>')
+            year_blocks += (f'<section><h2>{pre}全試合の結果</h2><p class="note">スコアは{escape(name)}の得点を先に表記しています。'
+                            '試合の詳細はスコアのリンク先で確認できます。</p>'
+                            + draw_note([m for _, m in ym]) + undated_note([m for _, m in ym])
+                            + '<div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
+                            '<th>勝敗</th><th>対戦校</th><th>スコア</th></tr></thead><tbody>'
+                            + rows + '</tbody></table></div></section>')
+        ytxt = years_text(years)
+        body = f'<h1>{escape(label)} {ytxt}の戦績</h1>'
+        if multi:
+            per = "、".join(f"{yr}年度は{n}試合（{rec}）" for yr, n, rec in summaries)
+            body += (f'<p class="lead">{escape(name)}の{g}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果を、'
+                     f'年度ごとに分けて掲載しています。{per}。</p>')
+        else:
+            yr, n, rec = summaries[0]
+            body += (f'<p class="lead">{escape(name)}の{g}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果です。'
+                     f'{yr}年度は{n}試合を掲載（{rec}）。</p>')
+        body += year_blocks
+        if multi:
+            for yr in years:
+                first = min((lg for lg in e["leagues"] if lg["meta"]["season_year"] == yr),
+                            key=lambda l: l["meta"]["order"])
+                body += source_block(first, period=f"{yr}年度", heading=f"{yr}年度のデータの出所",
+                                     also=[l for l in e["leagues"] if l["meta"]["season_year"] == yr and l is not first])
+        else:
+            periods = {period_text(lg["meta"]) for lg in e["leagues"]}
+            body += source_block(home, period=None if len(periods) == 1 else f"{years[0]}年度",
+                                 also=() if len(periods) == 1 else [l for l in e["leagues"] if l is not home])
         body += shukatsu_band(sport)  # 大学ページの末尾にだけ置く
-        write_page(path, page(path, f"{label} 2026年度の戦績・試合結果 | {SITE_NAME}", body, sport=sport,
-                              desc=f"{label}の2026年度の戦績。出場大会の順位と全{len(all_matches)}試合の結果を毎日更新。",
-                              subnav=league_subnav(home, "../../"),
+        if multi:
+            desc = f"{label}の{ytxt}の戦績。年度ごとの出場大会の順位と全{total_n}試合の結果。"
+        else:
+            desc = f"{label}の{years[0]}年度の戦績。出場大会の順位と全{total_n}試合の結果を毎日更新。"
+        write_page(path, page(path, f"{label} {ytxt}の戦績・試合結果 | {SITE_NAME}", body, sport=sport,
+                              desc=desc, subnav=league_subnav(home, "../../"),
                               crumbs=crumbs_base + [(f"{sport}/{e['home']}/index.html", home["meta"]["name"])],
                               sources=source_list(home)[:1]))
         count += 1
@@ -660,6 +884,7 @@ table.detail td { white-space:normal; }
 .mk { font-weight:700; }
 .mk-w { color:var(--win); }
 .mk-l { color:var(--loss); }
+.mk-d { color:var(--sub); }
 .breadcrumb { font-size:.8rem; color:var(--sub); margin-top:1rem; }
 .breadcrumb a { color:var(--sub); }
 .lead { color:var(--sub); }

@@ -31,6 +31,9 @@ SPORTS = {
         "fetchers": ["fetch_kanto_men", "fetch_kanto_women", "fetch_intercollege"],
         # 表示する大会グループの順序（meta.json の group と対応）
         "groups": ["関東男子リーグ", "関東女子リーグ", "全国（インカレ）"],
+        # 競技トップの説明文（省略すると、実際にあるグループ名から作る）
+        "scope_text": "関東の男子・女子リーグ戦と全国大会（インカレ）",
+        "sport_lead": "関東の男子・女子リーグ戦と全国大会（インカレ）。",
     },
     "track": {
         "name": "陸上競技",
