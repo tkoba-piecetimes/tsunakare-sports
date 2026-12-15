@@ -1,0 +1,21 @@
+{
+ "label": "3部（2026春季）",
+ "name": "関西女子リーグ 2026年度春季 3部",
+ "group": "関西女子リーグ 2026年度春季",
+ "gender": "女子",
+ "kind": "league",
+ "order": 556,
+ "season_year": 2026,
+ "season": "春季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_d1296eae719d41b2beb52891984fd301.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [],
+ "code": "kansai-w-3-2026-spring",
+ "draws_excluded": 0,
+ "fetched_at": "2026-12-15T11:13:51+09:00"
+}

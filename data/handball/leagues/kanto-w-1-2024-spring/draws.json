@@ -1,0 +1,25 @@
+[
+ {
+  "no": "4-5",
+  "id": "4-5",
+  "date": "2024-04-14",
+  "time": null,
+  "venue": "国士舘大学多摩キャンパス体育館",
+  "home": "早稲田大学",
+  "away": "桐蔭横浜大学",
+  "quarters": [],
+  "halves": [
+   [
+    7,
+    10
+   ],
+   [
+    11,
+    8
+   ]
+  ],
+  "status": "played",
+  "home_score": 18,
+  "away_score": 18
+ }
+]

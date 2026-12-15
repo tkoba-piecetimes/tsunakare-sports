@@ -1,0 +1,485 @@
+[
+ {
+  "no": "1-5",
+  "id": "1-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "びわこ成蹊スポーツ大学",
+  "away": "大阪教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    13
+   ],
+   [
+    22,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 23
+ },
+ {
+  "no": "1-6",
+  "id": "1-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "びわこ成蹊スポーツ大学",
+  "away": "天理大学",
+  "quarters": [],
+  "halves": [
+   [
+    22,
+    11
+   ],
+   [
+    19,
+    21
+   ]
+  ],
+  "status": "played",
+  "home_score": 41,
+  "away_score": 32
+ },
+ {
+  "no": "1-7",
+  "id": "1-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "びわこ成蹊スポーツ大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    15
+   ],
+   [
+    17,
+    7
+   ]
+  ],
+  "status": "played",
+  "home_score": 31,
+  "away_score": 22
+ },
+ {
+  "no": "1-8",
+  "id": "1-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "びわこ成蹊スポーツ大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    21,
+    19
+   ],
+   [
+    21,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 42,
+  "away_score": 31
+ },
+ {
+  "no": "2-5",
+  "id": "2-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸国際大学",
+  "away": "大阪教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    16,
+    14
+   ],
+   [
+    19,
+    14
+   ]
+  ],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 28
+ },
+ {
+  "no": "2-7",
+  "id": "2-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸国際大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    12
+   ],
+   [
+    19,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 32,
+  "away_score": 24
+ },
+ {
+  "no": "2-8",
+  "id": "2-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸国際大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    19,
+    16
+   ],
+   [
+    17,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 36,
+  "away_score": 31
+ },
+ {
+  "no": "3-5",
+  "id": "3-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "甲南大学",
+  "away": "大阪教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    23,
+    10
+   ],
+   [
+    21,
+    18
+   ]
+  ],
+  "status": "played",
+  "home_score": 44,
+  "away_score": 28
+ },
+ {
+  "no": "3-6",
+  "id": "3-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "甲南大学",
+  "away": "天理大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    11
+   ],
+   [
+    17,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 24
+ },
+ {
+  "no": "3-7",
+  "id": "3-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "甲南大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    23,
+    13
+   ],
+   [
+    22,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 45,
+  "away_score": 23
+ },
+ {
+  "no": "3-8",
+  "id": "3-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "甲南大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    23,
+    16
+   ],
+   [
+    21,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 44,
+  "away_score": 32
+ },
+ {
+  "no": "4-5",
+  "id": "4-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "京都大学",
+  "away": "大阪教育大学",
+  "quarters": [],
+  "halves": [
+   [
+    6,
+    9
+   ],
+   [
+    19,
+    13
+   ]
+  ],
+  "status": "played",
+  "home_score": 25,
+  "away_score": 22
+ },
+ {
+  "no": "4-6",
+  "id": "4-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "京都大学",
+  "away": "天理大学",
+  "quarters": [],
+  "halves": [
+   [
+    14,
+    19
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 28,
+  "away_score": 34
+ },
+ {
+  "no": "4-7",
+  "id": "4-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "京都大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    15,
+    15
+   ],
+   [
+    21,
+    10
+   ]
+  ],
+  "status": "played",
+  "home_score": 36,
+  "away_score": 25
+ },
+ {
+  "no": "4-8",
+  "id": "4-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "京都大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "status": "played",
+  "home_score": 27,
+  "away_score": 29
+ },
+ {
+  "no": "5-6",
+  "id": "5-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大阪教育大学",
+  "away": "天理大学",
+  "quarters": [],
+  "halves": [
+   [
+    17,
+    19
+   ],
+   [
+    16,
+    23
+   ]
+  ],
+  "status": "played",
+  "home_score": 33,
+  "away_score": 42
+ },
+ {
+  "no": "5-7",
+  "id": "5-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大阪教育大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    12,
+    14
+   ],
+   [
+    13,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 25,
+  "away_score": 26
+ },
+ {
+  "no": "5-8",
+  "id": "5-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大阪教育大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    20,
+    17
+   ],
+   [
+    14,
+    19
+   ]
+  ],
+  "status": "played",
+  "home_score": 34,
+  "away_score": 36
+ },
+ {
+  "no": "6-7",
+  "id": "6-7",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "天理大学",
+  "away": "大阪大学",
+  "quarters": [],
+  "halves": [
+   [
+    20,
+    7
+   ],
+   [
+    14,
+    16
+   ]
+  ],
+  "status": "played",
+  "home_score": 34,
+  "away_score": 23
+ },
+ {
+  "no": "6-8",
+  "id": "6-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "天理大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    18,
+    19
+   ],
+   [
+    23,
+    17
+   ]
+  ],
+  "status": "played",
+  "home_score": 41,
+  "away_score": 36
+ },
+ {
+  "no": "7-8",
+  "id": "7-8",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大阪大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "halves": [
+   [
+    12,
+    19
+   ],
+   [
+    18,
+    12
+   ]
+  ],
+  "status": "played",
+  "home_score": 30,
+  "away_score": 31
+ }
+]

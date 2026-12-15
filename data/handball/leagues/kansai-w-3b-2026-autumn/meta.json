@@ -1,0 +1,21 @@
+{
+ "label": "3部Bブロック（2026秋季）",
+ "name": "関西女子リーグ 2026年度秋季 3部Bブロック",
+ "group": "関西女子リーグ 2026年度秋季",
+ "gender": "女子",
+ "kind": "league",
+ "order": 457,
+ "season_year": 2026,
+ "season": "秋季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_5082ca4191454c36a4b07e066e5f5504.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [],
+ "code": "kansai-w-3b-2026-autumn",
+ "draws_excluded": 0,
+ "fetched_at": "2026-12-15T11:14:00+09:00"
+}

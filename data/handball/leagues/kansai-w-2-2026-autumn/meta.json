@@ -1,0 +1,21 @@
+{
+ "label": "2部（2026秋季）",
+ "name": "関西女子リーグ 2026年度秋季 2部",
+ "group": "関西女子リーグ 2026年度秋季",
+ "gender": "女子",
+ "kind": "league",
+ "order": 454,
+ "season_year": 2026,
+ "season": "秋季",
+ "federation": "関西学生ハンドボール連盟",
+ "federation_url": "https://www.kansai-handball.com/",
+ "source_urls": [
+  "https://www.kansai-handball.com/_files/ugd/bc8067_873e5aa478504972bb9322e1ed0dd230.pdf",
+  "https://www.kansai-handball.com/blank-13"
+ ],
+ "rank_from_official_list": true,
+ "parse_warnings": [],
+ "code": "kansai-w-2-2026-autumn",
+ "draws_excluded": 1,
+ "fetched_at": "2026-12-15T11:13:59+09:00"
+}

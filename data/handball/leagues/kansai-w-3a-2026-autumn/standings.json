@@ -1,0 +1,72 @@
+[
+ {
+  "team": "奈良教育大学",
+  "rank": 1,
+  "wins": 4,
+  "draws": 0,
+  "losses": 0,
+  "games": 4,
+  "points": 8,
+  "goals_for": 67,
+  "goals_against": 26,
+  "win_rate_official": null,
+  "win_rate": null,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "奈良女子大学",
+  "rank": 2,
+  "wins": 3,
+  "draws": 0,
+  "losses": 1,
+  "games": 4,
+  "points": 6,
+  "goals_for": 57,
+  "goals_against": 19,
+  "win_rate_official": null,
+  "win_rate": null,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "兵庫教育大学",
+  "rank": 3,
+  "wins": 2,
+  "draws": 0,
+  "losses": 2,
+  "games": 4,
+  "points": 4,
+  "goals_for": 32,
+  "goals_against": 0,
+  "win_rate_official": null,
+  "win_rate": null,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "京都外国語大学",
+  "rank": 4,
+  "wins": 1,
+  "draws": 0,
+  "losses": 3,
+  "games": 4,
+  "points": 2,
+  "goals_for": 16,
+  "goals_against": 0,
+  "win_rate_official": null,
+  "win_rate": null,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大阪医科薬科大学薬学部",
+  "rank": 5,
+  "wins": 0,
+  "draws": 0,
+  "losses": 4,
+  "games": 4,
+  "points": 0,
+  "goals_for": 0,
+  "goals_against": 0,
+  "win_rate_official": null,
+  "win_rate": null,
+  "win_rate_is_computed": false
+ }
+]
