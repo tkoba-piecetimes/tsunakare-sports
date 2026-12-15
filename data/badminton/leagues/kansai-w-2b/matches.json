@@ -1,0 +1,80 @@
+[
+ {
+  "no": "1",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸学院大学",
+  "away": "関西大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 3,
+  "id": "m01"
+ },
+ {
+  "no": "2",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸学院大学",
+  "away": "神戸親和大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 2,
+  "id": "m02"
+ },
+ {
+  "no": "3",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸学院大学",
+  "away": "天理大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 2,
+  "id": "m03"
+ },
+ {
+  "no": "4",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "関西大学",
+  "away": "神戸親和大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 4,
+  "away_score": 1,
+  "id": "m04"
+ },
+ {
+  "no": "5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "関西大学",
+  "away": "天理大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 2,
+  "id": "m05"
+ },
+ {
+  "no": "6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "神戸親和大学",
+  "away": "天理大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 3,
+  "id": "m06"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "label": "2部",
+ "name": "関東男子 2部",
+ "group": "関東男子リーグ",
+ "gender": "男子",
+ "kind": "league",
+ "order": 202,
+ "season_year": 2026,
+ "federation": "関東学生バドミントン連盟",
+ "federation_url": "https://www.kantoibf.com/",
+ "source_urls": [
+  "https://www.kantoibf.com/game/001881/",
+  "https://www.kantoibf.com/data/events/001881/男子2部秋リーグ最終結果_2026_20260920173101.pdf"
+ ],
+ "rank_from_order": false,
+ "season_name": "2026年度秋季リーグ戦",
+ "source_method": "公式PDF（文字情報なし）の画像を目で読み取って転記",
+ "code": "kanto-m-2",
+ "fetched_at": "2026-12-15T11:18:04+09:00"
+}

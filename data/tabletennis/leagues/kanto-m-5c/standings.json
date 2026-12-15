@@ -1,0 +1,68 @@
+[
+ {
+  "team": "電気通信大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.800",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "大東文化大学",
+  "rank": 2,
+  "wins": 4,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.800",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "拓殖大学",
+  "rank": 3,
+  "wins": 3,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.600",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "防衛大学校",
+  "rank": 4,
+  "wins": 3,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.600",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京農工大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 4,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.200",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "神奈川工科大学",
+  "rank": 6,
+  "wins": 0,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.000",
+  "win_rate_is_computed": true
+ }
+]
