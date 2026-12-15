@@ -297,8 +297,19 @@ def parse_daily(raw: bytes, short_set: set) -> dict:
 
 # ---------------------------------------------------------------- 保存
 
+# 連盟の星取表の中で、集計欄の勝敗と対戦の中身が食い違うため載せないリーグ
+EXCLUDE_CODES = {"kanto-m-8a"}
+# リーグのページの順位表の下に出す注記
+PAGE_NOTES = {"kanto-m-1-spring": ["日本体育大学と日本大学の試合は、連盟の星取表の記載に合わせてすべて0-3で表示しています。当日の試合のスコアとは異なる場合があります。"]}
+
+
 def save_league(code: str, meta: dict, matches: list[dict], standings: list[dict]) -> bool:
     """取得に成功した場合だけ保存する。順位表が空、または試合数が既存の半分未満なら既存を維持する。"""
+    if code in EXCLUDE_CODES:
+        print(f"[skip] {code}: 掲載対象外")
+        return True
+    if code in PAGE_NOTES:
+        meta = {**meta, "page_notes": PAGE_NOTES[code]}
     d = DATA / code
     if not standings:
         print(f"[warn] {code}: 順位表が空のため保存しません", file=sys.stderr)

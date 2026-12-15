@@ -382,6 +382,8 @@ def standings_table(lg, reg, rel_sport):
     cols.append(("負", val("losses"), ""))
     if any(x.get("win_rate") for x in s):
         cols.append(("勝率", lambda x: x["win_rate"] if x.get("win_rate") else "—", ""))
+    if has("set_ratio"):
+        cols.append(("セット率", lambda x: "—" if x.get("set_ratio") is None else f'{x["set_ratio"]:.3f}', ""))
     if has("points"):
         cols.append(("勝ち点", val("points"), ""))
     if has("goals_for"):
@@ -410,6 +412,7 @@ def standings_notes(lg):
         notes.append("※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。")
     if m.get("rank_from_order"):
         notes.append("公式の順位表には順位の数字が表示されていないため、公式の表の並び順を順位として表示しています。同じ成績の大学の並びも公式の表に従っています。")
+    notes.extend(m.get("page_notes") or [])
     # 公式の表と試合一覧の集計が一致しない場合の注記
     w, d, l = {}, {}, {}
     for mt in lg["matches"]:
@@ -579,13 +582,15 @@ def build_league(sport, lg, leagues, reg):
     crumbs = [("index.html", "トップ"), (f"{sport}/index.html", f"大学{sp['name']}")]
 
     # --- リーグトップ
+    past = meta.get("season_year", sp["season_year"]) < sp["season_year"]
+    upd = "を掲載しています。" if past else "、毎日更新しています。"
     body = f'<h1>{escape(name)}{yname}の試合結果・順位</h1>'
     if year_in_name(meta):
         body += (f'<p class="lead">{escape(meta["federation"])}が公表している{escape(name)}の結果です。'
-                 f'{len(lg["teams"])}校・全{len(lg["matches"])}試合、毎日更新しています。</p>')
+                 f'{len(lg["teams"])}校・全{len(lg["matches"])}試合{upd}</p>')
     else:
         body += (f'<p class="lead">{escape(meta["federation"])}が公表している{meta["season_year"]}年度の'
-                 f'{escape(meta["label"])}の結果です。{len(lg["teams"])}校・全{len(lg["matches"])}試合、毎日更新しています。</p>')
+                 f'{escape(meta["label"])}の結果です。{len(lg["teams"])}校・全{len(lg["matches"])}試合{upd}</p>')
     if lg["standings"]:
         body += ('<section><h2>順位表</h2>' + standings_table(lg, reg, Rs) + standings_notes(lg)
                  + '<p class="more"><a class="cta" href="standings/index.html">順位表のページへ →</a></p></section>')
