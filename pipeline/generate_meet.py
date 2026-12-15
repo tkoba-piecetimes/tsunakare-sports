@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""大会型の競技（陸上競技）のページ生成。generate_site.py から呼ばれる。
+"""大会型の競技（陸上競技・水泳・ゴルフ）のページ生成。generate_site.py から呼ばれる。
 
-URL構造（<sport> = track）:
+文言は config.py / pipeline/sports/<sport>/sport_config.py の meet_text から読む（競技ごとに書く）。
+
+URL構造（<sport> = track など）:
   site/<sport>/index.html                 競技トップ（大会一覧・最新の上位校）
   site/<sport>/<meet-code>/index.html     大会ページ（男子・女子・部別の対校得点表）
   site/<sport>/teams/index.html           大学一覧
@@ -73,6 +75,29 @@ def build_registry(meets):
 
 # ---------------------------------------------------------------- text helpers
 
+def tx(sport, key, default=None):
+    """競技ごとの文言（meet_text）を返す。"""
+    mt = SPORTS[sport]["meet_text"]
+    return mt[key] if default is None else mt.get(key, default)
+
+
+def has_points(tables):
+    return any(r["points"] is not None for t in tables for r in t["rows"])
+
+
+def name_year(meta):
+    """大会名に年（度）が入っていなければ（2026年度）を足す。"""
+    n = meta["name"]
+    return n if ("年度" in n or str(meta["year"]) in n) else f'{n}（{meta["year"]}年度）'
+
+
+def uniq_shorts(metas):
+    out = []
+    for mt in metas:
+        if mt["short"] not in out:
+            out.append(mt["short"])
+    return "・".join(out)
+
 def fmt_pts(v):
     if v is None:
         return "—"
@@ -84,7 +109,7 @@ def fmt_pts(v):
 def date_range_jp(meta):
     s, e = meta.get("date_start"), meta.get("date_end")
     if not s:
-        return "期日の記載なし"
+        return ""
     if s == e or not e:
         return gs.date_jp(s)
     ds, de = date.fromisoformat(s), date.fromisoformat(e)
@@ -100,42 +125,51 @@ def meet_title(meta):
 def result_cell(meta, row):
     if meta["form"] == "ekiden":
         return row.get("record") or "—"
+    if row["points"] is None:
+        return ""
     return f'{fmt_pts(row["points"])}点'
 
 
-def source_list(meta):
+def source_list(sport, meta):
     out = [(meta["federation"] + " 公式サイト", meta["federation_url"])]
+    u0 = meta["source_urls"][0]
     if meta["form"] == "ekiden":
-        out.append(("総合成績ページ", meta["source_urls"][0]))
+        out.append(("総合成績ページ", u0))
+    elif u0.lower().endswith(".pdf") and tx(sport, "source_label_pdf", ""):
+        out.append((tx(sport, "source_label_pdf"), u0))
     else:
-        out.append(("対校得点ページ", meta["source_urls"][0]))
-    out.append(("大会情報ページ", meta["source_urls"][1]))
+        out.append((tx(sport, "source_label"), u0))
+    out.append((tx(sport, "info_label"), meta["source_urls"][1]))
     return out
 
 
-def source_block(meta):
+def source_block(sport, meta, scored):
     links = "".join(f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(l)}</a></li>'
-                    for l, u in source_list(meta))
-    what = ("チームの順位と総合記録" if meta["form"] == "ekiden" else "大学別の対校得点（総合得点と順位）")
+                    for l, u in source_list(sport, meta))
+    what = ("チームの順位と総合記録" if meta["form"] == "ekiden"
+            else tx(sport, "source_what") if scored else tx(sport, "source_what_ranked", tx(sport, "source_what")))
+    n = meta["name"]
+    yl = "" if ("年度" in n or str(meta["year"]) in n) else f'{meta["year"]}年度の'
     return ('<section><h2>データの出所</h2>'
-            f'<p>{what}は、{escape(meta["federation"])}の公式サイトに掲載されている{meta["year"]}年度の'
+            f'<p>{what}は、{escape(meta["federation"])}の公式サイトに掲載されている{yl}'
             f'「{escape(meta["name"])}」の公開情報をもとにしています（情報更新日: {escape(meta["fetched_at"][:10])}）。</p>'
             f'<ul>{links}</ul></section>')
 
 
-def meet_notes(meta):
+def meet_notes(sport, meta, tables, scored):
     notes = []
     if meta["form"] == "ekiden":
         notes.append("オープン参加の学連選抜チームなど、順位の付かないチームは掲載していません。"
                      if meta.get("open_teams_excluded") else "")
-    else:
-        notes.append("同じ得点の大学は、公式の表のとおり同じ順位で表示しています。")
+    elif scored:
+        notes.append(tx(sport, "tie_note"))
     if meta.get("note"):
         notes.append(meta["note"])
     if meta.get("grad_divisions"):
         notes.append("、".join(meta["grad_divisions"]) + "は大学院のチームの部です（公式の表では「筑波大院」のように表記され、"
                      "ここでは「筑波大学大学院」のように表記しています）。")
-    notes.append("大学名は、公式の表の略称（例: 順大・早大）を正式名称に直して表記しています。")
+    if any(r.get("raw_team") not in (None, r["team"]) for t in tables for r in t["rows"]):
+        notes.append(tx(sport, "abbr_note"))
     return "".join(f'<p class="note">{escape(n)}</p>' for n in notes if n)
 
 
@@ -146,7 +180,7 @@ def team_link(reg, rel, name):
     return f'<a href="{rel}teams/{e["slug"]}/index.html">{escape(name)}</a>' if e else escape(name)
 
 
-def score_table(meta, table, reg, rel):
+def score_table(sport, meta, table, reg, rel):
     if meta["form"] == "ekiden":
         rows = "".join(
             f'<tr><td class="rank">{r["rank"]}</td><td>{team_link(reg, rel, r["team"])}</td>'
@@ -154,11 +188,13 @@ def score_table(meta, table, reg, rel):
         return ('<div class="tbl"><table><thead><tr><th>順位</th><th>大学</th><th>総合記録</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table></div>')
     kinds = table["part_kinds"]
-    head = "<th>順位</th><th>大学</th><th>合計得点</th>" + "".join(f"<th>{k}</th>" for k in kinds)
+    scored = has_points([table])
+    head = ("<th>順位</th><th>大学</th>" + (f'<th>{escape(tx(sport, "total_term"))}</th>' if scored else "")
+            + "".join(f"<th>{k}</th>" for k in kinds))
     rows = ""
     for r in table["rows"]:
         rows += (f'<tr><td class="rank">{r["rank"]}</td><td>{team_link(reg, rel, r["team"])}</td>'
-                 f'<td class="score">{fmt_pts(r["points"])}</td>'
+                 + (f'<td class="score">{fmt_pts(r["points"])}</td>' if scored else "")
                  + "".join(f'<td>{fmt_pts(r["parts"].get(k))}</td>' for k in kinds) + "</tr>")
     return f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 
@@ -183,7 +219,8 @@ def event_table(table, reg, rel):
 
 # ---------------------------------------------------------------- navigation
 
-def track_subnav(sport, rel, label="大学" + "陸上競技"):
+def track_subnav(sport, rel):
+    label = tx(sport, "nav_label")
     links = (f'<a href="{rel}index.html">大会一覧</a><a href="{rel}teams/index.html">大学一覧</a>')
     return ('<div class="league-nav"><div class="league-nav-inner">'
             f'<span class="league-name">{escape(label)}</span>{links}</div></div>')
@@ -197,7 +234,7 @@ def meet_subnav(meta, table_ids, rel_sport):
 
 
 def footer_note(sport):
-    return "対校得点・順位は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。"
+    return tx(sport, "footer")
 
 
 # ---------------------------------------------------------------- builders
@@ -220,30 +257,44 @@ def build_meet(sport, meet, reg):
     crumbs = [("index.html", "トップ"), (f"{sport}/index.html", f"大学{sp['name']}")]
     ids = [(f"t-{t['id']}", t["label"]) for t in tables]
     title_name = meet_title(meta)
-    body = f'<h1>{escape(title_name)} {meta["year"]}年度の対校得点・順位</h1>' if meta["form"] != "ekiden" else \
-        f'<h1>{escape(title_name)} {meta["year"]}年度のチーム成績</h1>'
-    what = "チームの順位と総合記録" if meta["form"] == "ekiden" else "男女・部別の大学ごとの対校得点（総合得点と順位）"
-    info = f'期日は{date_range_jp(meta)}、会場は{escape(meta["venue"])}です。' if meta.get("venue") else \
-        f'期日は{date_range_jp(meta)}です。'
-    if meta["form"] == "ekiden" and meta.get("course"):
+    scored = has_points(tables)
+    ek = meta["form"] == "ekiden"
+    if ek:
+        body = f'<h1>{escape(title_name)} {meta["year"]}年度のチーム成績</h1>'
+        what = "チームの順位と総合記録"
+    else:
+        sfx = "" if scored else "_ranked"
+        body = "<h1>" + escape(tx(sport, "h1_fmt").format(
+            title=title_name, year=meta["year"], name_year=name_year(meta),
+            tail=tx(sport, "tail" + sfx, tx(sport, "tail")))) + "</h1>"
+        what = tx(sport, "what" + sfx, tx(sport, "what"))
+    parts = []
+    if meta.get("date_start"):
+        parts.append(f'期日は{date_range_jp(meta)}')
+    if meta.get("venue"):
+        parts.append(f'会場は{escape(meta["venue"])}')
+    info = ("、".join(parts) + "です。") if parts else ""
+    if ek and meta.get("course"):
         info += f'コースは{escape(meta["course"])}です。'
     body += (f'<p class="lead">{escape(meta["federation"])}が公表している{what}です。{info}'
              f'{len(meet["teams"])}校を掲載しています。</p>')
     for t in tables:
         n = len(t["rows"])
         body += f'<section id="t-{t["id"]}"><h2>{escape(t["label"])}（{n}校）</h2>'
-        body += score_table(meta, t, reg, "../")
+        body += score_table(sport, meta, t, reg, "../")
         body += event_table(t, reg, "../")
         body += "</section>"
-    body += f'<section><h2>表の見方</h2>{meet_notes(meta)}</section>'
-    body += source_block(meta)
-    desc = (f'{meta["name"]}（{meta["year"]}年度）の' +
-            ("チーム成績（順位・総合記録）" if meta["form"] == "ekiden" else "男女・部別の対校得点と順位") +
+    body += f'<section><h2>表の見方</h2>{meet_notes(sport, meta, tables, scored)}</section>'
+    body += source_block(sport, meta, scored)
+    sfx = "" if scored else "_ranked"
+    desc = (f'{name_year(meta)}の' +
+            ("チーム成績（順位・総合記録）" if ek else tx(sport, "desc_what" + sfx, tx(sport, "desc_what"))) +
             f'。出典: {meta["federation"]}。')
+    ttail = "チーム成績" if ek else tx(sport, "title_tail" + sfx, tx(sport, "title_tail"))
     gs.write_page(base, gs.page(
-        base, f'{meta["label"]} {"チーム成績" if meta["form"] == "ekiden" else "対校得点・順位"} | {SITE_NAME}', body,
+        base, f'{meta["label"]} {ttail} | {SITE_NAME}', body,
         sport=sport, desc=desc, subnav=meet_subnav(meta, ids, "../"), crumbs=crumbs,
-        sources=source_list(meta)[:1], extra_head=jsonld_meet(sp, meta) + "\n",
+        sources=source_list(sport, meta)[:1], extra_head=jsonld_meet(sp, meta) + "\n",
         footer_text=footer_note(sport)))
 
 
@@ -256,30 +307,34 @@ def build_teams(sport, meets, reg):
                                                       sp["groups"].index(x[0]["meta"]["group"]),
                                                       x[0]["meta"]["order"], x[1]["gender"] != "男子", x[1]["division"]))
         rows, feds, first = "", [], None
+        show_res = any(result_cell(m["meta"], r) for m, t, r in entries)
         for m, t, r in entries:
             mt = m["meta"]
             rows += (f'<tr><td>{mt["year"]}</td><td><a href="../../{m["code"]}/index.html">{escape(mt["short"])}</a></td>'
                      f'<td>{escape(t["label"])}</td><td class="rank">{r["rank"]}位</td>'
-                     f'<td class="score">{escape(result_cell(mt, r))}</td></tr>')
+                     + (f'<td class="score">{escape(result_cell(mt, r) or "—")}</td>' if show_res else "") + "</tr>")
             if (mt["federation"], mt["federation_url"]) not in feds:
                 feds.append((mt["federation"], mt["federation_url"]))
             if first is None:
                 first = (m, t, r)
         n_meets = len({m["code"] for m, _, _ in entries})
-        body = f'<h1>{escape(name)} 陸上競技 大会別の順位・対校得点</h1>'
-        body += (f'<p class="lead">{escape(name)}の陸上競技部が、日本インカレ・関東インカレ・関西インカレ・全日本大学女子駅伝の'
-                 f'公式の表に載っている大会ごとの順位と得点です。{n_meets}大会・{len(entries)}件を掲載しています。</p>')
+        kw = dict(name=name, suffix=sp["team_suffix"], n_meets=n_meets, n_entries=len(entries),
+                  names=uniq_shorts([m["meta"] for m, _, _ in entries]))
+        h1 = tx(sport, "team_h1").format(**kw)
+        body = f'<h1>{escape(h1)}</h1>'
+        body += f'<p class="lead">{escape(tx(sport, "team_lead").format(**kw))}</p>'
+        res_head = f'<th>{escape(tx(sport, "team_result_head"))}</th>' if show_res else ""
         body += ('<section><h2>大会ごとの成績</h2><div class="tbl"><table><thead><tr><th>年度</th><th>大会</th>'
-                 '<th>区分</th><th>順位</th><th>得点・記録</th></tr></thead><tbody>' + rows
+                 f'<th>区分</th><th>順位</th>{res_head}</tr></thead><tbody>' + rows
                  + '</tbody></table></div><p class="note">大会名から、その大会の全校の表に進めます。'
-                 '区分は公式の表の男女・部です。</p></section>')
-        body += ('<section><h2>データの出所</h2><p>各連盟の公式サイトに掲載されている対校得点・総合成績をもとにしています。</p><ul>'
+                 f'区分は公式の表の{tx(sport, "division_term")}です。</p></section>')
+        body += (f'<section><h2>データの出所</h2><p>各連盟の公式サイトに掲載されている{tx(sport, "team_source_what")}をもとにしています。</p><ul>'
                  + "".join(f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(n)} 公式サイト</a></li>'
                            for n, u in feds) + '</ul></section>')
         body += gs.shukatsu_band(sport)
         gs.write_page(path, gs.page(
-            path, f"{name} 陸上競技 大会別の順位・対校得点 | {SITE_NAME}", body, sport=sport,
-            desc=f"{name}の陸上競技部の大会別の順位と対校得点（日本インカレ・関東インカレ・関西インカレなど）。{n_meets}大会を掲載。",
+            path, f"{h1} | {SITE_NAME}", body, sport=sport,
+            desc=tx(sport, "team_desc").format(**kw),
             subnav=track_subnav(sport, "../../"), crumbs=crumbs + [(f"{sport}/teams/index.html", "大学一覧")],
             sources=[(n, u) for n, u in feds][:1], footer_text=footer_note(sport)))
     # 大学一覧
@@ -287,11 +342,12 @@ def build_teams(sport, meets, reg):
         f'<li><a href="{e["slug"]}/index.html">{escape(n)}</a>'
         f'<span class="note">（{len({m["code"] for m, _, _ in e["entries"]})}大会）</span></li>'
         for n, e in sorted(reg.items(), key=lambda kv: kv[1]["slug"]))
-    body = (f'<h1>大学陸上競技 掲載校一覧</h1><p class="lead">{len(reg)}校。大学名から、大会ごとの順位と対校得点のページに進めます。</p>'
+    h1 = tx(sport, "teams_h1")
+    body = (f'<h1>{escape(h1)}</h1><p class="lead">{escape(tx(sport, "teams_lead").format(n=len(reg)))}</p>'
             f'<ul class="team-list">{items}</ul>')
     path = f"{sport}/teams/"
-    gs.write_page(path, gs.page(path, f"大学陸上競技 掲載校一覧 | {SITE_NAME}", body, sport=sport,
-                                desc=f"陸上競技の対校得点に載っている{len(reg)}校の一覧。",
+    gs.write_page(path, gs.page(path, f"{h1} | {SITE_NAME}", body, sport=sport,
+                                desc=tx(sport, "teams_desc").format(n=len(reg)),
                                 subnav=track_subnav(sport, "../"), crumbs=crumbs, footer_text=footer_note(sport)))
     return len(reg)
 
@@ -300,17 +356,19 @@ def build_sport(sport, meets, reg):
     sp = SPORTS[sport]
     latest_year = max(m["meta"]["year"] for m in meets)
     n_tables = sum(len(m["tables"]) for m in meets)
+    names = uniq_shorts([m["meta"] for m in meets])
+    sub = tx(sport, "sport_sub").format(n_meets=len(meets), n_teams=len(reg), n_tables=n_tables, names=names)
     body = (f'<div class="hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
-            f'<h1>大学{escape(sp["name"])}の対校得点・順位を、大会ごとに毎日更新</h1>'
-            f'<p class="hero-sub">日本インカレ・関東インカレ・関西インカレの男女・部別の対校得点と、'
-            f'全日本大学女子駅伝のチーム成績。全{len(meets)}大会・{len(reg)}校・{n_tables}の表を掲載。</p></div>')
+            f'<h1>{escape(tx(sport, "sport_h1"))}</h1>'
+            f'<p class="hero-sub">{escape(sub)}</p></div>')
     # 最新年度の上位3校
     latest = [m for m in meets if m["meta"]["year"] == latest_year]
     rows = ""
     for m in latest:
         for t in m["tables"]:
             top = [r for r in t["rows"] if r["rank"] <= 3]
-            cells = "、".join(f'{r["rank"]}位 {team_link(reg, "", r["team"])}（{escape(result_cell(m["meta"], r))}）'
+            cells = "、".join(f'{r["rank"]}位 {team_link(reg, "", r["team"])}'
+                              + (f'（{escape(result_cell(m["meta"], r))}）' if result_cell(m["meta"], r) else "")
                               for r in top)
             rows += (f'<tr><td><a href="{m["code"]}/index.html">{escape(m["meta"]["short"])}</a></td>'
                      f'<td>{escape(t["label"])}</td><td class="wrap">{cells}</td></tr>')
@@ -325,7 +383,8 @@ def build_sport(sport, meets, reg):
             mt = m["meta"]
             body += (f'<div class="digest-card"><h3><a href="{m["code"]}/index.html">{escape(mt["label"])}</a></h3>'
                      f'<p class="note">{escape(mt["name"])}</p>'
-                     f'<p class="cat-line"><span class="cat">{escape(date_range_jp(mt))}</span> '
+                     f'<p class="cat-line">'
+                     + (f'<span class="cat">{escape(date_range_jp(mt))}</span> ' if mt.get("date_start") else "") +
                      f'<span class="cat">{len(m["teams"])}校</span></p></div>')
         body += "</div></section>"
     fed = {}
@@ -336,8 +395,8 @@ def build_sport(sport, meets, reg):
         for n, u in fed.items()) + '</ul></section>')
     path = sport + "/"
     gs.write_page(path, gs.page(
-        path, f"大学{sp['name']}の対校得点・順位表 | {SITE_NAME}", body, sport=sport,
-        desc="日本インカレ・関東インカレ・関西インカレの男女・部別の対校得点と、全日本大学女子駅伝のチーム成績を毎日更新。",
+        path, f"{tx(sport, 'sport_title')} | {SITE_NAME}", body, sport=sport,
+        desc=tx(sport, "sport_desc").format(names=names),
         subnav=track_subnav(sport, ""), crumbs=[("index.html", "トップ")],
         sources=[(n, u) for n, u in fed.items()], footer_text=footer_note(sport)))
 
