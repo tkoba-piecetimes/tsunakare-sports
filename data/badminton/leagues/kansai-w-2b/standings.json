@@ -1,0 +1,46 @@
+[
+ {
+  "team": "関西大学",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "1.000",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "神戸学院大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "天理大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "神戸親和大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.000",
+  "win_rate_is_computed": true
+ }
+]

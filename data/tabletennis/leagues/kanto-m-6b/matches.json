@@ -1,0 +1,80 @@
+[
+ {
+  "no": "1",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "日本工業大学",
+  "away": "都留文科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 1,
+  "away_score": 3,
+  "id": "m01"
+ },
+ {
+  "no": "2",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "日本工業大学",
+  "away": "東邦大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 1,
+  "away_score": 3,
+  "id": "m02"
+ },
+ {
+  "no": "3",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "日本工業大学",
+  "away": "横浜商科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 3,
+  "id": "m03"
+ },
+ {
+  "no": "4",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "都留文科大学",
+  "away": "東邦大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 1,
+  "id": "m04"
+ },
+ {
+  "no": "5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "都留文科大学",
+  "away": "横浜商科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 0,
+  "id": "m05"
+ },
+ {
+  "no": "6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "東邦大学",
+  "away": "横浜商科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 3,
+  "away_score": 1,
+  "id": "m06"
+ }
+]

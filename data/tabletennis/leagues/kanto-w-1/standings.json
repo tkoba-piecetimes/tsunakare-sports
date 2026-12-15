@@ -1,0 +1,90 @@
+[
+ {
+  "team": "専修大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 0,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "1.000",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "筑波大学",
+  "rank": 2,
+  "wins": 6,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.857",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "日本体育大学",
+  "rank": 3,
+  "wins": 4,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.571",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東洋大学",
+  "rank": 4,
+  "wins": 4,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.571",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "早稲田大学",
+  "rank": 5,
+  "wins": 2,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.286",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "中央大学",
+  "rank": 6,
+  "wins": 2,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.286",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "國學院大學",
+  "rank": 7,
+  "wins": 2,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.286",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "日本大学",
+  "rank": 8,
+  "wins": 1,
+  "losses": 6,
+  "win_rate_official": null,
+  "points": null,
+  "games": 7,
+  "win_rate": "0.143",
+  "win_rate_is_computed": true
+ }
+]

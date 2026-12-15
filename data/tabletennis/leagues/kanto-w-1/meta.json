@@ -1,0 +1,20 @@
+{
+ "label": "1部",
+ "name": "関東女子 1部",
+ "group": "関東女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 310,
+ "season_year": 2026,
+ "federation": "関東学生卓球連盟",
+ "federation_url": "https://www.kanto-sttf.jp/",
+ "source_urls": [
+  "https://www.kanto-sttf.jp/tournament/detail/id=617",
+  "https://www.kanto-sttf.jp/files/user/2026-R8-%E7%A7%8B1%E9%83%A8-%E6%98%9F%E5%8F%96%E8%A1%A8.xlsx"
+ ],
+ "rank_from_order": false,
+ "season_name": "2026年度秋季リーグ戦",
+ "source_method": "公式の星取表（Excel／PDF）の文字情報",
+ "code": "kanto-w-1",
+ "fetched_at": "2026-12-15T11:18:54+09:00"
+}

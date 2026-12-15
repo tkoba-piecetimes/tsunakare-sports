@@ -1,0 +1,72 @@
+[
+ {
+  "team": "上智大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.800",
+  "win_rate_is_computed": true,
+  "rank_inferred": true
+ },
+ {
+  "team": "東京大学",
+  "rank": 2,
+  "wins": 4,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.800",
+  "win_rate_is_computed": true,
+  "rank_inferred": true
+ },
+ {
+  "team": "東京理科大学",
+  "rank": 3,
+  "wins": 3,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.600",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京経済大学",
+  "rank": 4,
+  "wins": 2,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.400",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京農業大学",
+  "rank": 5,
+  "wins": 2,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.400",
+  "win_rate_is_computed": true,
+  "rank_inferred": true
+ },
+ {
+  "team": "芝浦工業大学",
+  "rank": 6,
+  "wins": 0,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": null,
+  "games": 5,
+  "win_rate": "0.000",
+  "win_rate_is_computed": true,
+  "rank_inferred": true
+ }
+]

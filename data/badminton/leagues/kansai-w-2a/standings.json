@@ -1,0 +1,46 @@
+[
+ {
+  "team": "大阪成蹊大学",
+  "rank": 1,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "大阪経済大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "大阪体育大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "武庫川女子大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": true
+ }
+]

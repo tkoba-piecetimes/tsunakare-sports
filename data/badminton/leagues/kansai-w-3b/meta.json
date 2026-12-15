@@ -1,0 +1,20 @@
+{
+ "label": "3部Bブロック",
+ "name": "関西女子 3部Bブロック",
+ "group": "関西女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 532,
+ "season_year": 2026,
+ "federation": "関西学生バドミントン連盟",
+ "federation_url": "https://kansai-gakusei-badminton.com/",
+ "source_urls": [
+  "https://kansai-gakusei-badminton.com/info/2186/",
+  "https://kansai-gakusei-badminton.com/wp/wp-content/uploads/2026/07/2026秋季リーグ5日目結果.pdf"
+ ],
+ "rank_from_order": false,
+ "season_name": "令和8年度秋季リーグ戦（ブロック戦）",
+ "source_method": "公式PDFの文字情報",
+ "code": "kansai-w-3b",
+ "fetched_at": "2026-12-15T11:18:07+09:00"
+}
