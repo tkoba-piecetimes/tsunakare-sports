@@ -1,0 +1,24 @@
+{
+ "label": "関西インカレ2026",
+ "short": "関西インカレ",
+ "series": "kansai-ic",
+ "name": "第103回関西学生陸上競技対校選手権大会",
+ "group": "関西",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2026,
+ "edition": 103,
+ "order": 300,
+ "date_start": "2026-05-14",
+ "date_end": "2026-05-17",
+ "venue": "ヤンマースタジアム長居・ヤンマーフィールド長居",
+ "federation": "関西学生陸上競技連盟",
+ "federation_url": "https://gold.jaic.org/icaak/",
+ "source_urls": [
+  "https://gold.jaic.org/jaic/icaak/record/2026/5_KSIC/tok001tv.html",
+  "https://gold.jaic.org/icaak/convention/2026/20260514.html"
+ ],
+ "note": "総合得点には、別日程で行われたロードの部の得点を含みます。",
+ "code": "kansai-ic-2026",
+ "fetched_at": "2026-12-15T10:50:37+09:00"
+}

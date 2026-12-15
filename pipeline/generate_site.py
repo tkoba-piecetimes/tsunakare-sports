@@ -142,7 +142,7 @@ CTA_VIEW_SCRIPT = """<script>
 
 
 def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
-         og_type="website", crumbs=None, sources=None):
+         og_type="website", crumbs=None, sources=None, footer_text=None):
     """path は 'basketball/kanto-m-1/schedule/' のようにスラッシュ終わり。ルートは ''。"""
     depth = len([p for p in path.split("/") if p])
     rel = "../" * depth
@@ -205,7 +205,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
     <p class="footer-brand">{escape(SITE_NAME)}</p>
     <nav class="footer-nav">{nav}</nav>
     {src_html}
-    <p>試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。</p>
+    <p>{escape(footer_text) if footer_text else "試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。"}</p>
   </div>
 </footer>
 {CTA_VIEW_SCRIPT}
@@ -355,11 +355,14 @@ def build_root(sport_stats):
         st = sport_stats.get(key)
         if not st:
             continue
+        chips = (f'<span class="cat">{st["leagues"]}大会</span> <span class="cat">{st["teams"]}校</span>'
+                 if st.get("form") == "meet" else
+                 f'<span class="cat">{st["leagues"]}大会</span> '
+                 f'<span class="cat">{st["teams"]}チーム</span> '
+                 f'<span class="cat">{st["matches"]}試合</span>')
         cards += (f'<div class="digest-card sport-card" style="border-top:4px solid {sp["accent"]}">'
                   f'<h3><a href="{key}/index.html">{escape(sp["name"])}</a></h3>'
-                  f'<p class="cat-line"><span class="cat">{st["leagues"]}大会</span> '
-                  f'<span class="cat">{st["teams"]}チーム</span> '
-                  f'<span class="cat">{st["matches"]}試合</span></p></div>')
+                  f'<p class="cat-line">{chips}</p></div>')
     body = ('<div class="hero"><p class="hero-kicker">College Sports</p>'
             '<h1>大学スポーツの試合結果・日程・順位を、競技をまたいで毎日更新</h1>'
             '<p class="hero-sub">各競技の連盟公式サイトの公開情報をもとにまとめています。</p></div>'
@@ -679,6 +682,9 @@ table.detail td { white-space:normal; }
 .cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
+details.events { margin-top:.8rem; }
+details.events summary { cursor:pointer; color:var(--navy-2); font-size:.85rem; font-weight:600; margin-bottom:.5rem; }
+td.wrap { white-space:normal; }
 .site-footer { background:var(--navy); color:#9fb2c8; font-size:.75rem; margin-top:3rem; }
 .footer-inner { max-width:960px; margin:0 auto; padding:1.4rem 1rem 2rem; }
 .footer-brand { color:#fff; font-weight:800; font-size:.95rem; margin:0 0 .3rem; }
@@ -710,7 +716,15 @@ def main():
     SITE.mkdir()
     _sitemap.clear()
     stats = {}
+    import generate_meet
+    generate_meet.bind(sys.modules[__name__])
     for sport in SPORTS:
+        if SPORTS[sport].get("form") == "meet":
+            st = generate_meet.build_all(sport)
+            if st:
+                stats[sport] = st
+                print(f"{sport}: {st['leagues']}大会 / {st['teams']}校 / 大学ページ{st['team_pages']}")
+            continue
         leagues = load_sport(sport)
         if not leagues:
             continue

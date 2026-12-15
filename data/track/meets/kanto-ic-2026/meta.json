@@ -1,0 +1,27 @@
+{
+ "label": "関東インカレ2026",
+ "short": "関東インカレ",
+ "series": "kanto-ic",
+ "name": "第105回関東学生陸上競技対校選手権大会",
+ "group": "関東",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2026,
+ "edition": 105,
+ "order": 200,
+ "date_start": "2026-05-21",
+ "date_end": "2026-05-24",
+ "venue": "カンセキスタジアムとちぎ",
+ "federation": "関東学生陸上競技連盟",
+ "federation_url": "https://www.kgrr.org/",
+ "source_urls": [
+  "https://www.kgrr.org/event/event/2026/kan-currywithgyoza/tok001tv.html",
+  "https://www.kgrr.org/competition/?year=2026"
+ ],
+ "grad_divisions": [
+  "男子3部",
+  "女子2部"
+ ],
+ "code": "kanto-ic-2026",
+ "fetched_at": "2026-12-15T10:50:36+09:00"
+}

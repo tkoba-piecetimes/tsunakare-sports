@@ -1,0 +1,27 @@
+{
+ "label": "関東インカレ2024",
+ "short": "関東インカレ",
+ "series": "kanto-ic",
+ "name": "第103回関東学生陸上競技対校選手権大会",
+ "group": "関東",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2024,
+ "edition": 103,
+ "order": 202,
+ "date_start": "2024-05-09",
+ "date_end": "2024-05-12",
+ "venue": "国立競技場/日本大学陸上競技場(砲丸投・ハンマー投・混成競技砲丸投)/国立競技場・神宮外苑周回ハーフマラソンコース",
+ "federation": "関東学生陸上競技連盟",
+ "federation_url": "https://www.kgrr.org/",
+ "source_urls": [
+  "https://www.kgrr.org/event/event/2024/the103rd/tok001tv.html",
+  "https://www.kgrr.org/competition/?year=2024"
+ ],
+ "grad_divisions": [
+  "男子3部",
+  "女子2部"
+ ],
+ "code": "kanto-ic-2024",
+ "fetched_at": "2026-12-15T10:50:37+09:00"
+}

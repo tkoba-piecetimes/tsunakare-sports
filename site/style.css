@@ -77,6 +77,9 @@ table.detail td { white-space:normal; }
 .cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
+details.events { margin-top:.8rem; }
+details.events summary { cursor:pointer; color:var(--navy-2); font-size:.85rem; font-weight:600; margin-bottom:.5rem; }
+td.wrap { white-space:normal; }
 .site-footer { background:var(--navy); color:#9fb2c8; font-size:.75rem; margin-top:3rem; }
 .footer-inner { max-width:960px; margin:0 auto; padding:1.4rem 1rem 2rem; }
 .footer-brand { color:#fff; font-weight:800; font-size:.95rem; margin:0 0 .3rem; }

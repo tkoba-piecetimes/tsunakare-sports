@@ -1,0 +1,24 @@
+{
+ "label": "日本インカレ2024",
+ "short": "日本インカレ",
+ "series": "nihon-ic",
+ "name": "天皇賜盃 第93回日本学生陸上競技対校選手権大会",
+ "group": "全国",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2024,
+ "edition": 93,
+ "order": 102,
+ "date_start": "2024-09-19",
+ "date_end": "2024-09-22",
+ "venue": "神奈川・Uvanceとどろきスタジアムby Fujitsu",
+ "federation": "公益社団法人日本学生陸上競技連合",
+ "federation_url": "https://www.iuau.jp/",
+ "source_urls": [
+  "https://iuau.jp/ev2024/93ic/res/tok001tv.html",
+  "https://www.iuau.jp/taikaijoho2024.html"
+ ],
+ "note": "",
+ "code": "nihon-ic-2024",
+ "fetched_at": "2026-12-15T10:50:36+09:00"
+}

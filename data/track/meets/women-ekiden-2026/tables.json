@@ -1,0 +1,245 @@
+[
+ {
+  "id": "w",
+  "gender": "女子",
+  "division": "",
+  "label": "女子",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "名城大学",
+    "raw_team": "名城大",
+    "record": "2:02:21",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "大東文化大学",
+    "raw_team": "大東文化大",
+    "record": "2:03:31",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "城西大学",
+    "raw_team": "城西大",
+    "record": "2:05:02",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "東北福祉大学",
+    "raw_team": "東北福祉大",
+    "record": "2:05:27",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "順天堂大学",
+    "raw_team": "順天堂大",
+    "record": "2:05:51",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "筑波大学",
+    "raw_team": "筑波大",
+    "record": "2:06:20",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大",
+    "record": "2:06:25",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "大阪学院大学",
+    "raw_team": "大阪学院大",
+    "record": "2:06:45",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 9,
+    "team": "立命館大学",
+    "raw_team": "立命館大",
+    "record": "2:07:15",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 10,
+    "team": "東洋大学",
+    "raw_team": "東洋大",
+    "record": "2:07:18",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 11,
+    "team": "帝京科学大学",
+    "raw_team": "帝京科学大",
+    "record": "2:07:41",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 12,
+    "team": "玉川大学",
+    "raw_team": "玉川大",
+    "record": "2:07:41",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 13,
+    "team": "大阪芸術大学",
+    "raw_team": "大阪芸術大",
+    "record": "2:09:18",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 14,
+    "team": "白鷗大学",
+    "raw_team": "白[img:9593]大",
+    "record": "2:09:54",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 15,
+    "team": "関西大学",
+    "raw_team": "関西大",
+    "record": "2:10:10",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 16,
+    "team": "東京農業大学",
+    "raw_team": "東京農業大",
+    "record": "2:11:28",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 17,
+    "team": "京都産業大学",
+    "raw_team": "京都産業大",
+    "record": "2:12:15",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 18,
+    "team": "福岡大学",
+    "raw_team": "福岡大",
+    "record": "2:12:23",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 19,
+    "team": "佛教大学",
+    "raw_team": "佛教大",
+    "record": "2:13:11",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 20,
+    "team": "拓殖大学",
+    "raw_team": "拓殖大",
+    "record": "2:13:22",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 21,
+    "team": "日本福祉大学",
+    "raw_team": "日本福祉大",
+    "record": "2:14:02",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 22,
+    "team": "新潟医療福祉大学",
+    "raw_team": "新潟医療福祉大",
+    "record": "2:15:45",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 23,
+    "team": "東北大学",
+    "raw_team": "東北大",
+    "record": "2:19:48",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 24,
+    "team": "環太平洋大学",
+    "raw_team": "環太平洋大",
+    "record": "2:21:35",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 24,
+    "team": "九州大学",
+    "raw_team": "九州大",
+    "record": "2:21:35",
+    "points": null,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 26,
+    "team": "北海道大学",
+    "raw_team": "北海道大",
+    "record": "2:21:58",
+    "points": null,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

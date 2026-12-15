@@ -21,7 +21,7 @@ class Fetcher:
         self._last = 0.0
         self.requests = 0
 
-    def get(self, url: str, retries: int = 2) -> str:
+    def get(self, url: str, retries: int = 2, encoding: str = "utf-8") -> str:
         if url in self._cache:
             return self._cache[url]
         for attempt in range(retries):
@@ -34,7 +34,7 @@ class Fetcher:
                 with urllib.request.urlopen(req, timeout=30) as res:
                     raw = res.read()
                 self.requests += 1
-                text = raw.decode("utf-8", errors="replace")
+                text = raw.decode(encoding, errors="replace")
                 self._cache[url] = text
                 return text
             except (urllib.error.URLError, TimeoutError, OSError) as e:

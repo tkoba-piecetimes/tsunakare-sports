@@ -1,0 +1,24 @@
+{
+ "label": "日本インカレ2025",
+ "short": "日本インカレ",
+ "series": "nihon-ic",
+ "name": "天皇賜盃 第94回日本学生陸上競技対校選手権大会",
+ "group": "全国",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2025,
+ "edition": 94,
+ "order": 101,
+ "date_start": "2025-06-05",
+ "date_end": "2025-06-08",
+ "venue": "岡山・JFE晴れの国スタジアム",
+ "federation": "公益社団法人日本学生陸上競技連合",
+ "federation_url": "https://www.iuau.jp/",
+ "source_urls": [
+  "https://iuau.jp/ev2025/94ic/res/tok001tv.html",
+  "https://www.iuau.jp/taikaijoho2025.html"
+ ],
+ "note": "",
+ "code": "nihon-ic-2025",
+ "fetched_at": "2026-12-15T10:50:36+09:00"
+}

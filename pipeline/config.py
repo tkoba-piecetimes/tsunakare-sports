@@ -18,6 +18,7 @@ SHUKATSU_EVENT = "cv_shukatsu_click"
 SPORTS = {
     "basketball": {
         "name": "バスケットボール",
+        "form": "league",
         "kicker": "Basketball",
         "team_suffix": "バスケットボール部",
         "schema_sport": "Basketball",
@@ -31,5 +32,21 @@ SPORTS = {
         # 表示する大会グループの順序（meta.json の group と対応）
         "groups": ["関東男子リーグ", "関東女子リーグ", "全国（インカレ）"],
     },
-    # "track": {...}, "volleyball": {...}  ← 追加はここ
+    "track": {
+        "name": "陸上競技",
+        "kicker": "Track & Field",
+        "team_suffix": "陸上競技部",
+        "schema_sport": "Track and field athletics",
+        "season_year": 2026,
+        # 競技のページの型。league=順位表と試合（リーグ型）、meet=大会ごとの対校得点（大会型）
+        "form": "meet",
+        # アクセント色（バスケのオレンジと区別できる緑）。ネイビー文字・白文字との組み合わせでコントラストを確保する。
+        "accent": "#2fb67c",        # ボタン・帯の地色（上にネイビー文字: 約6.7:1）
+        "accent_dark": "#0b7a4b",   # 白地の上の文字・リンク用（約5.4:1）
+        "accent_soft": "#e6f6ee",
+        "fetchers": ["fetch_nihon_ic", "fetch_kanto_ic", "fetch_kansai_ic", "fetch_ekiden"],
+        # 表示する大会グループの順序（meta.json の group と対応）
+        "groups": ["全国", "関東", "関西", "駅伝"],
+    },
+    # "volleyball": {...}  ← 追加はここ
 }

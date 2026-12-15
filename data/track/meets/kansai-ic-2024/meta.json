@@ -1,0 +1,24 @@
+{
+ "label": "関西インカレ2024",
+ "short": "関西インカレ",
+ "series": "kansai-ic",
+ "name": "第101回関西学生陸上競技対校選手権大会",
+ "group": "関西",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2024,
+ "edition": 101,
+ "order": 302,
+ "date_start": "2024-05-22",
+ "date_end": "2024-05-25",
+ "venue": "たけびしスタジアム京都・東寺ハウジングフィールド西京極",
+ "federation": "関西学生陸上競技連盟",
+ "federation_url": "https://gold.jaic.org/icaak/",
+ "source_urls": [
+  "https://gold.jaic.org/icaak/record/2024/5_KSIC/tok001tv.html",
+  "https://gold.jaic.org/icaak/convention/2024/20240525.html"
+ ],
+ "note": "総合得点には、別日程で行われたロードの部の得点を含みます。",
+ "code": "kansai-ic-2024",
+ "fetched_at": "2026-12-15T10:50:37+09:00"
+}
