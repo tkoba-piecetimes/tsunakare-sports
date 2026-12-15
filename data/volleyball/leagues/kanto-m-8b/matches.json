@@ -1,0 +1,93 @@
+[
+ {
+  "no": "p2-4",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "帝京平成大学",
+  "away": "前橋工科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 0,
+  "id": "p2-4"
+ },
+ {
+  "no": "p2-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "帝京平成大学",
+  "away": "淑徳大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 0,
+  "id": "p2-5"
+ },
+ {
+  "no": "p3-4",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大正大学",
+  "away": "前橋工科大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 0,
+  "away_score": 2,
+  "id": "p3-4"
+ },
+ {
+  "no": "p3-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "大正大学",
+  "away": "淑徳大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 0,
+  "id": "p3-5"
+ },
+ {
+  "no": "p4-5",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "前橋工科大学",
+  "away": "淑徳大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 0,
+  "id": "p4-5"
+ },
+ {
+  "no": "p4-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "前橋工科大学",
+  "away": "東京工芸大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 0,
+  "id": "p4-6"
+ },
+ {
+  "no": "p5-6",
+  "date": null,
+  "time": null,
+  "venue": null,
+  "home": "淑徳大学",
+  "away": "東京工芸大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 0,
+  "away_score": 2,
+  "id": "p5-6"
+ }
+]
