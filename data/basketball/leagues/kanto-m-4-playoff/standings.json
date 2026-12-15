@@ -1,0 +1,134 @@
+[
+ {
+  "team": "茨城大学",
+  "rank": 1,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "芝浦工業大学",
+  "rank": 2,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "獨協大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "山梨大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "流通経済大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "日本ウェルネススポーツ大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "駿河台大学",
+  "rank": 7,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "成蹊大学",
+  "rank": 8,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "千葉大学",
+  "rank": 9,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京大学",
+  "rank": 10,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "一橋大学",
+  "rank": 11,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "開智国際大学",
+  "rank": 12,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ }
+]

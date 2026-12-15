@@ -1,0 +1,134 @@
+[
+ {
+  "team": "埼玉工業大学",
+  "rank": 1,
+  "wins": 20,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.909",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "杏林大学",
+  "rank": 2,
+  "wins": 20,
+  "losses": 2,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.909",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "帝京平成大学",
+  "rank": 3,
+  "wins": 19,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.864",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "國學院大學",
+  "rank": 4,
+  "wins": 14,
+  "losses": 8,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.636",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "慶應義塾大学",
+  "rank": 5,
+  "wins": 13,
+  "losses": 9,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.591",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "玉川大学",
+  "rank": 6,
+  "wins": 12,
+  "losses": 10,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.545",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京成徳大学",
+  "rank": 7,
+  "wins": 11,
+  "losses": 11,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.500",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "国際武道大学",
+  "rank": 8,
+  "wins": 8,
+  "losses": 14,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.364",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "明治学院大学",
+  "rank": 9,
+  "wins": 6,
+  "losses": 16,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.273",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "国際基督教大学",
+  "rank": 10,
+  "wins": 5,
+  "losses": 17,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.227",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京農業大学",
+  "rank": 11,
+  "wins": 3,
+  "losses": 19,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.136",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "亜細亜大学",
+  "rank": 12,
+  "wins": 1,
+  "losses": 21,
+  "win_rate_official": null,
+  "points": null,
+  "games": 22,
+  "win_rate": "0.045",
+  "win_rate_is_computed": true
+ }
+]

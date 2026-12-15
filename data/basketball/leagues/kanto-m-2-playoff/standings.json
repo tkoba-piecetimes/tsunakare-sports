@@ -1,0 +1,68 @@
+[
+ {
+  "team": "関東学院大学",
+  "rank": 1,
+  "wins": 2,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 2,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "杏林大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 2,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "立教大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 2,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "順天堂大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 2,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 2,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "帝京平成大学",
+  "rank": 5,
+  "wins": 0,
+  "losses": 2,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 2,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "埼玉工業大学",
+  "rank": 6,
+  "wins": 0,
+  "losses": 2,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 2,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ }
+]

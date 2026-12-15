@@ -1,0 +1,68 @@
+[
+ {
+  "team": "青山学院大学",
+  "rank": 1,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "専修大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "法政大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 1,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "神奈川大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": "0.333",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "国士舘大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": "0.333",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "筑波大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 2,
+  "win_rate_official": "0.333",
+  "points": null,
+  "games": 3,
+  "win_rate": "0.333",
+  "win_rate_is_computed": false
+ }
+]

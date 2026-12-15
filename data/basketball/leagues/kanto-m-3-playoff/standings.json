@@ -1,0 +1,46 @@
+[
+ {
+  "team": "学習院大学",
+  "rank": 1,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "埼玉大学",
+  "rank": 2,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_official": "1",
+  "points": null,
+  "games": 1,
+  "win_rate": "1",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "亜細亜大学",
+  "rank": 3,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京農業大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 1,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 1,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ }
+]

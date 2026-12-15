@@ -1,0 +1,112 @@
+[
+ {
+  "team": "山梨大学",
+  "rank": 1,
+  "wins": 8,
+  "losses": 1,
+  "win_rate_official": "0.889",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.889",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京科学大学",
+  "rank": 2,
+  "wins": 7,
+  "losses": 2,
+  "win_rate_official": "0.778",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.778",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京農工大学",
+  "rank": 3,
+  "wins": 6,
+  "losses": 3,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "立正大学",
+  "rank": 4,
+  "wins": 6,
+  "losses": 3,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "日本医療科学大学",
+  "rank": 5,
+  "wins": 6,
+  "losses": 3,
+  "win_rate_official": "0.667",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.667",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "千葉工業大学",
+  "rank": 6,
+  "wins": 5,
+  "losses": 4,
+  "win_rate_official": "0.556",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.556",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "電気通信大学",
+  "rank": 7,
+  "wins": 4,
+  "losses": 5,
+  "win_rate_official": "0.444",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.444",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "秀明大学",
+  "rank": 8,
+  "wins": 2,
+  "losses": 7,
+  "win_rate_official": "0.222",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.222",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "横浜商科大学",
+  "rank": 9,
+  "wins": 1,
+  "losses": 8,
+  "win_rate_official": "0.111",
+  "points": null,
+  "games": 9,
+  "win_rate": "0.111",
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京外国語大学",
+  "rank": 10,
+  "wins": 0,
+  "losses": 9,
+  "win_rate_official": "0",
+  "points": null,
+  "games": 9,
+  "win_rate": "0",
+  "win_rate_is_computed": false
+ }
+]

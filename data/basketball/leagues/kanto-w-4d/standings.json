@@ -1,0 +1,90 @@
+[
+ {
+  "team": "埼玉大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 0,
+  "win_rate_official": null,
+  "points": 14,
+  "games": 7,
+  "win_rate": "1.000",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "成城大学",
+  "rank": 2,
+  "wins": 6,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": 13,
+  "games": 7,
+  "win_rate": "0.857",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "横浜市立大学",
+  "rank": 3,
+  "wins": 4,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": 11,
+  "games": 7,
+  "win_rate": "0.571",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "相模女子大学",
+  "rank": 4,
+  "wins": 4,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": 11,
+  "games": 7,
+  "win_rate": "0.571",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "東京海洋大学",
+  "rank": 5,
+  "wins": 3,
+  "losses": 4,
+  "win_rate_official": null,
+  "points": 10,
+  "games": 7,
+  "win_rate": "0.429",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "武蔵大学",
+  "rank": 6,
+  "wins": 3,
+  "losses": 4,
+  "win_rate_official": null,
+  "points": 10,
+  "games": 7,
+  "win_rate": "0.429",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "実践女子大学",
+  "rank": 7,
+  "wins": 1,
+  "losses": 6,
+  "win_rate_official": null,
+  "points": 6,
+  "games": 7,
+  "win_rate": "0.143",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "茨城県立医療大学",
+  "rank": 8,
+  "wins": 0,
+  "losses": 7,
+  "win_rate_official": null,
+  "points": 3,
+  "games": 7,
+  "win_rate": "0.000",
+  "win_rate_is_computed": true
+ }
+]

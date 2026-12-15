@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+"""サイト全体の設定と、競技ごとの定義（1か所に集約）。
+
+競技を足すときは SPORTS に1項目を追加し、pipeline/sports/<sport>/ に fetch_*.py を置く。
+"""
+
+# ---- サイト全体（仮置き。ここ1行で変えられる） ----
+SITE_BASE = "https://sports.tunakare.jp/"   # 仮のURL（未取得・未設定）
+SITE_NAME = "ツナカレ スポーツ"               # 仮のサイト名
+GA_MEASUREMENT_ID = ""                       # 空ならGA4タグを出さない
+
+# ---- 就活相談の帯（大学ページの末尾にだけ置く） ----
+SHUKATSU_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"
+                     "&utm_medium=cta&utm_campaign=shukatsu_band")
+SHUKATSU_EVENT = "cv_shukatsu_click"
+
+# ---- 競技ごとの定義 ----
+SPORTS = {
+    "basketball": {
+        "name": "バスケットボール",
+        "kicker": "Basketball",
+        "team_suffix": "バスケットボール部",
+        "schema_sport": "Basketball",
+        "season_year": 2026,
+        # アクセント色。文字色(navy)との組み合わせでコントラストを確保する。
+        "accent": "#f28c28",        # ボタン・帯の地色（上にネイビー文字: 約7:1）
+        "accent_dark": "#b34700",   # 白地の上の文字・リンク用（約5.8:1）
+        "accent_soft": "#fdf0e0",
+        # 取得モジュール（pipeline/sports/<sport>/<module>.py の main()）
+        "fetchers": ["fetch_kanto_men", "fetch_kanto_women", "fetch_intercollege"],
+        # 表示する大会グループの順序（meta.json の group と対応）
+        "groups": ["関東男子リーグ", "関東女子リーグ", "全国（インカレ）"],
+    },
+    # "track": {...}, "volleyball": {...}  ← 追加はここ
+}

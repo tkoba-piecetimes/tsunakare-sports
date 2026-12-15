@@ -1,0 +1,19 @@
+{
+ "label": "4部Bブロック",
+ "name": "関東男子 4部Bブロック",
+ "group": "関東男子リーグ",
+ "gender": "男子",
+ "kind": "league",
+ "order": 106,
+ "season_year": 2026,
+ "league_id": "412",
+ "federation": "一般社団法人関東大学バスケットボール連盟",
+ "federation_url": "https://www.kcbbf.jp/",
+ "source_urls": [
+  "https://www.kcbbf.jp/game/ranking/type/league/year/2026/league_id/412",
+  "https://www.kcbbf.jp/game/index/type/league/year/2026/league_id/412"
+ ],
+ "rank_from_order": false,
+ "code": "kanto-m-4b",
+ "fetched_at": "2026-12-15T10:31:56+09:00"
+}

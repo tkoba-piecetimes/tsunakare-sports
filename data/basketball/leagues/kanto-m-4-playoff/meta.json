@@ -1,0 +1,19 @@
+{
+ "label": "4部入れ替え戦",
+ "name": "関東男子 4部入れ替え戦",
+ "group": "関東男子リーグ",
+ "gender": "男子",
+ "kind": "league",
+ "order": 116,
+ "season_year": 2026,
+ "league_id": "424",
+ "federation": "一般社団法人関東大学バスケットボール連盟",
+ "federation_url": "https://www.kcbbf.jp/",
+ "source_urls": [
+  "https://www.kcbbf.jp/game/ranking/type/league/year/2026/league_id/424",
+  "https://www.kcbbf.jp/game/index/type/league/year/2026/league_id/424"
+ ],
+ "rank_from_order": false,
+ "code": "kanto-m-4-playoff",
+ "fetched_at": "2026-12-15T10:32:20+09:00"
+}

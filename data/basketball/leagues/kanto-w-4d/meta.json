@@ -1,0 +1,19 @@
+{
+ "label": "4部Dブロック",
+ "name": "関東女子 4部Dブロック",
+ "group": "関東女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 214,
+ "season_year": 2026,
+ "league_id": "137",
+ "federation": "一般社団法人関東大学女子バスケットボール連盟",
+ "federation_url": "https://www.kanjyo.com/",
+ "source_urls": [
+  "https://www.kanjyo.com/game/ranking/type/league/year/2026/league_id/137",
+  "https://www.kanjyo.com/game/index/type/league/year/2026/league_id/137"
+ ],
+ "rank_from_order": true,
+ "code": "kanto-w-4d",
+ "fetched_at": "2026-12-15T10:32:55+09:00"
+}

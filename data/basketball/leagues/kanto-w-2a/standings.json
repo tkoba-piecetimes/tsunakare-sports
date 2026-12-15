@@ -1,0 +1,90 @@
+[
+ {
+  "team": "江戸川大学",
+  "rank": 1,
+  "wins": 13,
+  "losses": 1,
+  "win_rate_official": null,
+  "points": 27,
+  "games": 14,
+  "win_rate": "0.929",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "松蔭大学",
+  "rank": 2,
+  "wins": 11,
+  "losses": 3,
+  "win_rate_official": null,
+  "points": 25,
+  "games": 14,
+  "win_rate": "0.786",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "桐蔭横浜大学",
+  "rank": 3,
+  "wins": 9,
+  "losses": 5,
+  "win_rate_official": null,
+  "points": 23,
+  "games": 14,
+  "win_rate": "0.643",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "専修大学",
+  "rank": 4,
+  "wins": 7,
+  "losses": 7,
+  "win_rate_official": null,
+  "points": 21,
+  "games": 14,
+  "win_rate": "0.500",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "共栄大学",
+  "rank": 5,
+  "wins": 7,
+  "losses": 7,
+  "win_rate_official": null,
+  "points": 21,
+  "games": 14,
+  "win_rate": "0.500",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "日本女子体育大学",
+  "rank": 6,
+  "wins": 5,
+  "losses": 9,
+  "win_rate_official": null,
+  "points": 19,
+  "games": 14,
+  "win_rate": "0.357",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "順天堂大学",
+  "rank": 7,
+  "wins": 4,
+  "losses": 10,
+  "win_rate_official": null,
+  "points": 18,
+  "games": 14,
+  "win_rate": "0.286",
+  "win_rate_is_computed": true
+ },
+ {
+  "team": "明治大学",
+  "rank": 8,
+  "wins": 0,
+  "losses": 14,
+  "win_rate_official": null,
+  "points": 14,
+  "games": 14,
+  "win_rate": "0.000",
+  "win_rate_is_computed": true
+ }
+]

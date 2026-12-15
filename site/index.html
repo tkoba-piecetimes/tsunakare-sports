@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ツナカレ スポーツ | 大学スポーツの試合結果・日程・順位表</title>
+<meta name="description" content="大学スポーツの試合結果・日程・順位表を毎日更新。競技ごとに連盟公式サイトの公開情報をまとめています。">
+<meta property="og:title" content="ツナカレ スポーツ | 大学スポーツの試合結果・日程・順位表">
+<meta property="og:description" content="大学スポーツの試合結果・日程・順位表を毎日更新。競技ごとに連盟公式サイトの公開情報をまとめています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sports.tunakare.jp/">
+<meta property="og:site_name" content="ツナカレ スポーツ">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://sports.tunakare.jp/">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-tick"></span>ツナカレ スポーツ</a>
+    <nav class="global-nav"><a href="index.html">トップ</a><a href="basketball/index.html">バスケットボール</a></nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero"><p class="hero-kicker">College Sports</p><h1>大学スポーツの試合結果・日程・順位を、競技をまたいで毎日更新</h1><p class="hero-sub">各競技の連盟公式サイトの公開情報をもとにまとめています。</p></div><section><h2>掲載している競技</h2><div class="digest"><div class="digest-card sport-card" style="border-top:4px solid #f28c28"><h3><a href="basketball/index.html">バスケットボール</a></h3><p class="cat-line"><span class="cat">35大会</span> <span class="cat">231チーム</span> <span class="cat">1348試合</span></p></div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">ツナカレ スポーツ</p>
+    <nav class="footer-nav"><a href="index.html">トップ</a><a href="basketball/index.html">バスケットボール</a></nav>
+    
+    <p>試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。</p>
+  </div>
+</footer>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) { return; }
+  var seen = new WeakSet();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && !seen.has(en.target)) {
+        seen.add(en.target);
+        window.gtag && gtag('event', 'cta_view', {cta: en.target.dataset.cta, position: en.target.dataset.position});
+      }
+    });
+  }, {threshold: 0.5});
+  document.querySelectorAll('[data-cta][data-position]').forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

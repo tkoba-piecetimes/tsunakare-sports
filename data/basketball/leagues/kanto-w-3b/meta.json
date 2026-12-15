@@ -1,0 +1,19 @@
+{
+ "label": "3部Bブロック",
+ "name": "関東女子 3部Bブロック",
+ "group": "関東女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 207,
+ "season_year": 2026,
+ "league_id": "139",
+ "federation": "一般社団法人関東大学女子バスケットボール連盟",
+ "federation_url": "https://www.kanjyo.com/",
+ "source_urls": [
+  "https://www.kanjyo.com/game/ranking/type/league/year/2026/league_id/139",
+  "https://www.kanjyo.com/game/index/type/league/year/2026/league_id/139"
+ ],
+ "rank_from_order": true,
+ "code": "kanto-w-3b",
+ "fetched_at": "2026-12-15T10:32:38+09:00"
+}

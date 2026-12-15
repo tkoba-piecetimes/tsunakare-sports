@@ -1,0 +1,17 @@
+{
+ "label": "インカレ男子",
+ "name": "全国 インカレ男子",
+ "group": "全国（インカレ）",
+ "gender": "男子",
+ "kind": "intercollege",
+ "order": 300,
+ "season_year": 2026,
+ "federation": "一般財団法人全日本大学バスケットボール連盟",
+ "federation_url": "https://jubf.jp/",
+ "source_urls": [
+  "https://jubf.jp/game/index/type/intercollege/y/2026/s/men"
+ ],
+ "rank_from_order": false,
+ "code": "inca-m",
+ "fetched_at": "2026-12-15T10:32:58+09:00"
+}

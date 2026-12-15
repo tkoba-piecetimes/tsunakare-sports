@@ -1,0 +1,19 @@
+{
+ "label": "1部・2部A入替",
+ "name": "関東女子 1部・2部A入替",
+ "group": "関東女子リーグ",
+ "gender": "女子",
+ "kind": "league",
+ "order": 201,
+ "season_year": 2026,
+ "league_id": "147",
+ "federation": "一般社団法人関東大学女子バスケットボール連盟",
+ "federation_url": "https://www.kanjyo.com/",
+ "source_urls": [
+  "https://www.kanjyo.com/game/ranking/type/league/year/2026/league_id/147",
+  "https://www.kanjyo.com/game/index/type/league/year/2026/league_id/147"
+ ],
+ "rank_from_order": true,
+ "code": "kanto-w-l147",
+ "fetched_at": "2026-12-15T10:32:24+09:00"
+}
