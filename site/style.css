@@ -78,6 +78,12 @@ table.detail td { white-space:normal; }
 .cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
+.shukatsu-banner{max-width:720px;margin:1.6rem auto 0}
+.shukatsu-banner a{display:block;border-radius:8px}
+.shukatsu-banner a:focus-visible{outline:3px solid #0a7f4f;outline-offset:3px}
+.shukatsu-banner img{display:block;width:100%;height:auto;border-radius:8px}
+.shukatsu-banner a:hover img{opacity:.92}
+@media (max-width:600px){.shukatsu-banner{max-width:none}}
 details.events { margin-top:.8rem; }
 details.events summary { cursor:pointer; color:var(--navy-2); font-size:.85rem; font-weight:600; margin-bottom:.5rem; }
 td.wrap { white-space:normal; }
