@@ -14,6 +14,11 @@ SHUKATSU_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{s
                      "&utm_medium=cta&utm_campaign=shukatsu_band")
 SHUKATSU_EVENT = "cv_shukatsu_click"
 
+# ---- 就活相談バナー（画像）。大学ページと大会ページの末尾に置く ----
+SHUKATSU_BANNER_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"
+                            "&utm_medium=banner&utm_campaign=shukatsu_banner")
+SHUKATSU_BANNER_ALT = "PR ツナカレ就活　体育会・部活・学生団体の学生へ　部活も、就活も、あきらめない。45分・オンライン・日時を選んで予約　無料で就活相談する"
+
 # ---- 競技ごとの定義 ----
 SPORTS = {
     "basketball": {

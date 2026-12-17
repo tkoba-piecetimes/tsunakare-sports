@@ -331,7 +331,7 @@ def build_teams(sport, meets, reg):
         body += (f'<section><h2>データの出所</h2><p>各連盟の公式サイトに掲載されている{tx(sport, "team_source_what")}をもとにしています。</p><ul>'
                  + "".join(f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(n)} 公式サイト</a></li>'
                            for n, u in feds) + '</ul></section>')
-        body += gs.shukatsu_band(sport)
+        body += gs.shukatsu_band(sport, "../../../")
         gs.write_page(path, gs.page(
             path, f"{h1} | {SITE_NAME}", body, sport=sport,
             desc=tx(sport, "team_desc").format(**kw),

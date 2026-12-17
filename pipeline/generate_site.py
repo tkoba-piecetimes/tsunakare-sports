@@ -20,8 +20,8 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (GA_MEASUREMENT_ID, SHUKATSU_EVENT, SHUKATSU_URL_TMPL, SITE_BASE,  # noqa: E402
-                    SITE_NAME, SPORTS)
+from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
+                    SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
 from team_slugs import slug_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -435,15 +435,18 @@ def standings_notes(lg):
     return "".join(f'<p class="note">{escape(n)}</p>' for n in notes)
 
 
-def shukatsu_band(sport):
-    url = SHUKATSU_URL_TMPL.format(sport=sport)
+def shukatsu_band(sport, rel):
+    """就活相談の画像バナー。rel はそのページから site/ 直下への相対パス（例 "../../"）。"""
+    url = SHUKATSU_BANNER_URL_TMPL.format(sport=sport)
     ev = SHUKATSU_EVENT
-    return ('<section class="cta-band" data-cta="%s" data-position="shukatsu_band">'
-            '<p class="cta-band-head"><span class="pr-badge">PR</span>部活と就活の両立、一人で悩んでいませんか？</p>'
-            '<p class="note">ツナカレ就活では、部活と両立できる就活の相談を無料で受け付けています。</p>'
-            '<p><a class="cta" href="%s" target="_blank" rel="noopener sponsored" '
-            "onclick=\"window.gtag&&gtag('event','%s')\">就活相談に登録する →</a></p></section>"
-            % (ev, escape(url), ev))
+    img = rel + "assets/shukatsu-banner"
+    return ('<aside class="shukatsu-banner" data-cta="%s" data-position="shukatsu_banner" aria-label="PR 就活相談のご案内">'
+            '<a href="%s" rel="noopener sponsored" '
+            "onclick=\"window.gtag&&gtag('event','%s',{position:'shukatsu_banner'})\">"
+            '<picture><source media="(max-width: 600px)" srcset="%s-sp.webp" width="1080" height="720">'
+            '<img src="%s-pc.webp" width="1440" height="360" alt="%s" loading="lazy" decoding="async">'
+            '</picture></a></aside>'
+            % (ev, escape(url), ev, img, img, escape(SHUKATSU_BANNER_ALT)))
 
 
 def jsonld_event(sp, lg, m):
@@ -811,7 +814,7 @@ def build_teams(sport, leagues, reg):
             periods = {period_text(lg["meta"]) for lg in e["leagues"]}
             body += source_block(home, period=None if len(periods) == 1 else f"{years[0]}年度",
                                  also=() if len(periods) == 1 else [l for l in e["leagues"] if l is not home])
-        body += shukatsu_band(sport)  # 大学ページの末尾にだけ置く
+        body += shukatsu_band(sport, "../../../../")  # 大学ページの末尾にだけ置く
         if multi:
             desc = f"{label}の{ytxt}の戦績。年度ごとの出場大会の順位と全{total_n}試合の結果。"
         else:
@@ -914,6 +917,12 @@ table.detail td { white-space:normal; }
 .cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
+.shukatsu-banner{max-width:720px;margin:1.6rem auto 0}
+.shukatsu-banner a{display:block;border-radius:8px}
+.shukatsu-banner a:focus-visible{outline:3px solid #0a7f4f;outline-offset:3px}
+.shukatsu-banner img{display:block;width:100%;height:auto;border-radius:8px}
+.shukatsu-banner a:hover img{opacity:.92}
+@media (max-width:600px){.shukatsu-banner{max-width:none}}
 details.events { margin-top:.8rem; }
 details.events summary { cursor:pointer; color:var(--navy-2); font-size:.85rem; font-weight:600; margin-bottom:.5rem; }
 td.wrap { white-space:normal; }
@@ -929,8 +938,9 @@ td.wrap { white-space:normal; }
 def write_assets_and_sitemap():
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    if (ASSETS / "ogp.png").exists():
-        shutil.copy(ASSETS / "ogp.png", SITE / "assets" / "ogp.png")
+    for name in ("ogp.png", "shukatsu-banner-pc.webp", "shukatsu-banner-sp.webp"):
+        if (ASSETS / name).exists():
+            shutil.copy(ASSETS / name, SITE / "assets" / name)
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
     today = date.today().isoformat()
     urls = "".join(f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in _sitemap)
