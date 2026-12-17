@@ -20,7 +20,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
+from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
 from team_slugs import slug_for  # noqa: E402
 
@@ -436,17 +436,17 @@ def standings_notes(lg):
 
 
 def shukatsu_band(sport, rel):
-    """就活相談の画像バナー。rel はそのページから site/ 直下への相対パス（例 "../../"）。"""
+    """就活相談の画像バナー。rel はそのページから site/ 直下への相対パス(例 "../../")。画像は競技ごと。"""
     url = SHUKATSU_BANNER_URL_TMPL.format(sport=sport)
-    ev = SHUKATSU_EVENT
-    img = rel + "assets/shukatsu-banner"
-    return ('<aside class="shukatsu-banner" data-cta="%s" data-position="shukatsu_banner" aria-label="PR 就活相談のご案内">'
+    ev, pos = SHUKATSU_EVENT, SHUKATSU_BANNER_POSITION
+    img = f"{rel}assets/shukatsu-banner-{sport}"
+    return ('<aside class="shukatsu-banner" data-cta="%s" data-position="%s" aria-label="PR 就活相談のご案内">'
             '<a href="%s" rel="noopener sponsored" '
-            "onclick=\"window.gtag&&gtag('event','%s',{position:'shukatsu_banner'})\">"
+            "onclick=\"window.gtag&&gtag('event','%s',{position:'%s'})\">"
             '<picture><source media="(max-width: 600px)" srcset="%s-sp.webp" width="1080" height="720">'
             '<img src="%s-pc.webp" width="1440" height="360" alt="%s" loading="lazy" decoding="async">'
             '</picture></a></aside>'
-            % (ev, escape(url), ev, img, img, escape(SHUKATSU_BANNER_ALT)))
+            % (ev, pos, escape(url), ev, pos, img, img, escape(SHUKATSU_BANNER_ALT[sport])))
 
 
 def jsonld_event(sp, lg, m):
@@ -938,7 +938,7 @@ td.wrap { white-space:normal; }
 def write_assets_and_sitemap():
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    for name in ("ogp.png", "shukatsu-banner-pc.webp", "shukatsu-banner-sp.webp"):
+    for name in ["ogp.png"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
         if (ASSETS / name).exists():
             shutil.copy(ASSETS / name, SITE / "assets" / name)
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")

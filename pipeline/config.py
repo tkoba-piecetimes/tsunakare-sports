@@ -16,8 +16,20 @@ SHUKATSU_EVENT = "cv_shukatsu_click"
 
 # ---- 就活相談バナー（画像）。大学ページと大会ページの末尾に置く ----
 SHUKATSU_BANNER_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"
-                            "&utm_medium=banner&utm_campaign=shukatsu_banner")
-SHUKATSU_BANNER_ALT = "PR ツナカレ就活　体育会・部活・学生団体の学生へ　部活も、就活も、あきらめない。45分・オンライン・日時を選んで予約　無料で就活相談する"
+                            "&utm_medium=banner&utm_campaign=shukatsu_banner_general")
+SHUKATSU_BANNER_POSITION = "shukatsu_banner_general"
+# 競技ごとの画像の代わりの文(画像の文言と同じ)
+SHUKATSU_BANNER_ALT = {
+    "basketball": "PR ツナカレ就活　バスケットボールが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "track": "PR ツナカレ就活　陸上競技が好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "volleyball": "PR ツナカレ就活　バレーボールが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "handball": "PR ツナカレ就活　ハンドボールが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "badminton": "PR ツナカレ就活　バドミントンが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "tennis": "PR ツナカレ就活　テニスが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "tabletennis": "PR ツナカレ就活　卓球が好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "swimming": "PR ツナカレ就活　水泳が好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "golf": "PR ツナカレ就活　ゴルフが好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+}
 
 # ---- 競技ごとの定義 ----
 SPORTS = {
