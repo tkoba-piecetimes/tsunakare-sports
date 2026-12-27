@@ -1,0 +1,93 @@
+[
+ {
+  "team": "名古屋大学",
+  "rank": 1,
+  "wins": 5,
+  "losses": 0,
+  "draws": 1,
+  "games": 6,
+  "points": 16,
+  "goals_for": 65,
+  "goals_against": 39,
+  "goal_diff": 26,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "愛知淑徳大学",
+  "rank": 2,
+  "wins": 4,
+  "losses": 2,
+  "draws": 0,
+  "games": 6,
+  "points": 12,
+  "goals_for": 57,
+  "goals_against": 42,
+  "goal_diff": 15,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "南山大学",
+  "rank": 3,
+  "wins": 3,
+  "losses": 2,
+  "draws": 1,
+  "games": 6,
+  "points": 10,
+  "goals_for": 46,
+  "goals_against": 28,
+  "goal_diff": 18,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "愛知教育大学",
+  "rank": 4,
+  "wins": 3,
+  "losses": 3,
+  "draws": 0,
+  "games": 6,
+  "points": 9,
+  "goals_for": 65,
+  "goals_against": 36,
+  "goal_diff": 29,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "愛知学院大学",
+  "rank": 5,
+  "wins": 3,
+  "losses": 3,
+  "draws": 0,
+  "games": 6,
+  "points": 9,
+  "goals_for": 50,
+  "goals_against": 35,
+  "goal_diff": 15,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "金城学院大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 5,
+  "draws": 0,
+  "games": 6,
+  "points": 3,
+  "goals_for": 34,
+  "goals_against": 83,
+  "goal_diff": -49,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "岐阜大学",
+  "rank": 7,
+  "wins": 1,
+  "losses": 5,
+  "draws": 0,
+  "games": 6,
+  "points": 3,
+  "goals_for": 25,
+  "goals_against": 79,
+  "goal_diff": -54,
+  "win_rate_is_computed": false
+ }
+]

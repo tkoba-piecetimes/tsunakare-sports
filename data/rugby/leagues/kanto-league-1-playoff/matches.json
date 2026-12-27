@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-12-13-hosei-vs-yamanashi-gakuin",
+  "id": "2026-12-13-hosei-vs-yamanashi-gakuin",
+  "date": "2026-12-13",
+  "time": "11:30",
+  "venue": "熊谷B",
+  "home": "法政大学",
+  "away": "山梨学院大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 35,
+  "away_score": 12,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kanto-league-1/matches/2026-12-13-hosei-vs-yamanashi-gakuin/"
+ },
+ {
+  "no": "2026-12-13-senshu-vs-chuo",
+  "id": "2026-12-13-senshu-vs-chuo",
+  "date": "2026-12-13",
+  "time": "14:00",
+  "venue": "熊谷B",
+  "home": "専修大学",
+  "away": "中央大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 21,
+  "away_score": 27,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kanto-league-1/matches/2026-12-13-senshu-vs-chuo/"
+ }
+]

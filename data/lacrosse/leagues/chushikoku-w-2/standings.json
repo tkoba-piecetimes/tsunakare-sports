@@ -1,0 +1,67 @@
+[
+ {
+  "team": "島根大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 0,
+  "draws": 0,
+  "games": 4,
+  "points": 12,
+  "goals_for": 64,
+  "goals_against": 18,
+  "goal_diff": 46,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "松山大学・高知大学合同チーム",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "draws": 1,
+  "games": 4,
+  "points": 7,
+  "goals_for": 50,
+  "goals_against": 23,
+  "goal_diff": 27,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "安田女子大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 1,
+  "draws": 1,
+  "games": 4,
+  "points": 7,
+  "goals_for": 35,
+  "goals_against": 29,
+  "goal_diff": 6,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "山口県立大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 29,
+  "goals_against": 42,
+  "goal_diff": -13,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "愛媛大学",
+  "rank": 5,
+  "wins": 0,
+  "losses": 4,
+  "draws": 0,
+  "games": 4,
+  "points": 0,
+  "goals_for": 4,
+  "goals_against": 70,
+  "goal_diff": -66,
+  "win_rate_is_computed": false
+ }
+]

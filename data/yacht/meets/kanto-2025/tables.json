@@ -1,0 +1,534 @@
+[
+ {
+  "id": "470-final",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級 決勝",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": 134,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": 170,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": 223,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "東京大学",
+    "raw_team": "東京大学",
+    "points": 349,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": 390,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "明海大学",
+    "raw_team": "明海大学",
+    "points": 495,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": 555,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": 564,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 9,
+    "team": "横浜国立大学",
+    "raw_team": "横浜国立大学",
+    "points": 574,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 10,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": 607.6,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 11,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大学",
+    "points": 752,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 12,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大学",
+    "points": 829,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 13,
+    "team": "千葉大学",
+    "raw_team": "千葉大学",
+    "points": 832,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 14,
+    "team": "芝浦工業大学",
+    "raw_team": "芝浦工業大学",
+    "points": 909,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 15,
+    "team": "工学院大学",
+    "raw_team": "工学院大学",
+    "points": 1000,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "470-qualify",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級 予選",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "横浜国立大学",
+    "raw_team": "横浜国立大学",
+    "points": 86,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": 118,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "芝浦工業大学",
+    "raw_team": "芝浦工業大学",
+    "points": 184,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "千葉大学",
+    "raw_team": "千葉大学",
+    "points": 198,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大学",
+    "points": 210,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "青山学院大学",
+    "raw_team": "青山学院大学",
+    "points": 265,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "工学院大学",
+    "raw_team": "工学院大学",
+    "points": 273,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "関東学院大学",
+    "raw_team": "関東学院大学",
+    "points": 278,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 9,
+    "team": "駒澤大学",
+    "raw_team": "駒澤大学",
+    "points": 300,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 10,
+    "team": "学習院大学",
+    "raw_team": "学習院大学",
+    "points": 333.9,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 11,
+    "team": "神奈川大学",
+    "raw_team": "神奈川大学",
+    "points": 352,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 12,
+    "team": "東京都立大学",
+    "raw_team": "東京都立大学",
+    "points": 364,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 13,
+    "team": "東洋大学",
+    "raw_team": "東洋大学",
+    "points": 442,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 14,
+    "team": "東京海洋大学",
+    "raw_team": "東京海洋大学",
+    "points": 485,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 15,
+    "team": "東京医科大学",
+    "raw_team": "東京医科大学",
+    "points": 500,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 16,
+    "team": "東京理科大学",
+    "raw_team": "東京理科大学",
+    "points": 528,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 17,
+    "team": "上智大学",
+    "raw_team": "上智大学",
+    "points": 530,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 18,
+    "team": "防衛大学校",
+    "raw_team": "防衛大学校",
+    "points": 598,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe-final",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級 決勝",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": 139,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": 160,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": 434,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": 442.8,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "東京科学大学",
+    "raw_team": "東京科学大学",
+    "points": 486,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": 532,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "明海大学",
+    "raw_team": "明海大学",
+    "points": 577,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "東京大学",
+    "raw_team": "東京大学",
+    "points": 581,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 9,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": 585,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 10,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": 590,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 11,
+    "team": "横浜市立大学",
+    "raw_team": "横浜市立大学",
+    "points": 599,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 12,
+    "team": "横浜国立大学",
+    "raw_team": "横浜国立大学",
+    "points": 698.8,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 13,
+    "team": "一橋大学",
+    "raw_team": "一橋大学",
+    "points": 803,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 14,
+    "team": "東京農工大学",
+    "raw_team": "東京農工大学",
+    "points": 844,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 15,
+    "team": "成蹊大学",
+    "raw_team": "成蹊大学",
+    "points": 891,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe-qualify",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級 予選",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": 64,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "横浜市立大学",
+    "raw_team": "横浜市立大学",
+    "points": 104,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "東京大学",
+    "raw_team": "東京大学",
+    "points": 140,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "横浜国立大学",
+    "raw_team": "横浜国立大学",
+    "points": 176,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "一橋大学",
+    "raw_team": "一橋大学",
+    "points": 190,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "東京農工大学",
+    "raw_team": "東京農工大学",
+    "points": 218,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "成蹊大学",
+    "raw_team": "成蹊大学",
+    "points": 246,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "東海大学",
+    "raw_team": "東海大学",
+    "points": 251,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 9,
+    "team": "東京都立大学",
+    "raw_team": "東京都立大学",
+    "points": 269,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 10,
+    "team": "東京海洋大学",
+    "raw_team": "東京海洋大学",
+    "points": 294,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 11,
+    "team": "成城大学",
+    "raw_team": "成城大学",
+    "points": 353,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 12,
+    "team": "獨協大学",
+    "raw_team": "獨協大学",
+    "points": 416,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 13,
+    "team": "電気通信大学",
+    "raw_team": "電気通信大学",
+    "points": 451.5,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 14,
+    "team": "防衛大学校",
+    "raw_team": "防衛大学校",
+    "points": 464,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

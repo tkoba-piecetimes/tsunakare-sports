@@ -1,0 +1,41 @@
+{
+ "label": "近畿北陸水域 2025年度",
+ "short": "近畿北陸水域",
+ "name": "近畿北陸水域 学生ヨット団体成績 2025年度",
+ "group": "近畿北陸水域",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2025,
+ "edition": null,
+ "order": 4,
+ "date_start": null,
+ "date_end": null,
+ "venue": null,
+ "federation": "全日本学生ヨット連盟",
+ "federation_url": "https://www.zennihon201809.com/",
+ "source_urls": [
+  "https://www.zennihon201809.com/app/download/16844399322/%E5%BE%A9%E8%88%88%E6%94%AF%E6%8F%B4%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E8%BF%91%E7%95%BF%E5%8C%97%E9%99%B8%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E5%9B%A3%E4%BD%93%E6%88%A6_470%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651683",
+  "https://www.zennihon201809.com/app/download/16844399522/%E5%BE%A9%E8%88%88%E6%94%AF%E6%8F%B4%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E8%BF%91%E7%95%BF%E5%8C%97%E9%99%B8%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E5%9B%A3%E4%BD%93%E6%88%A6_%E3%82%B9%E3%83%8A%E3%82%A4%E3%83%97%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651699",
+  "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+ ],
+ "sources": [
+  {
+   "label": "公式の成績表(PDF) 470級",
+   "url": "https://www.zennihon201809.com/app/download/16844399322/%E5%BE%A9%E8%88%88%E6%94%AF%E6%8F%B4%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E8%BF%91%E7%95%BF%E5%8C%97%E9%99%B8%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E5%9B%A3%E4%BD%93%E6%88%A6_470%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651683"
+  },
+  {
+   "label": "公式の成績表(PDF) スナイプ級",
+   "url": "https://www.zennihon201809.com/app/download/16844399522/%E5%BE%A9%E8%88%88%E6%94%AF%E6%8F%B4%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%E8%BF%91%E7%95%BF%E5%8C%97%E9%99%B8%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E5%9B%A3%E4%BD%93%E6%88%A6_%E3%82%B9%E3%83%8A%E3%82%A4%E3%83%97%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651699"
+  },
+  {
+   "label": "連盟の成績掲載ページ",
+   "url": "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "団体得点は少ないほうが上位です。順位と得点は公式の成績表のとおりで、団体順位の記載がない大学は載せていません。",
+ "code": "kinki-hokuriku-2025",
+ "fetched_at": "2026-12-27T00:00:00+09:00",
+ "mania_url": "https://yachtmania.jp/regions/kinki-hokuriku/",
+ "mania_name": "ヨットマニア"
+}

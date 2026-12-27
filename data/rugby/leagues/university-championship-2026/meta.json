@@ -1,0 +1,23 @@
+{
+ "label": "全国大学ラグビーフットボール選手権大会",
+ "name": "全国大学ラグビーフットボール選手権大会 2026年度",
+ "group": "全国大会",
+ "gender": "男子",
+ "kind": "intercollege",
+ "order": 9000,
+ "season_year": 2026,
+ "federation": "日本ラグビーフットボール協会",
+ "federation_url": "https://www.rugby-japan.jp/",
+ "source_urls": [
+  "https://www.rugby-japan.jp/tournament/8959",
+  "https://www.rugby-japan.jp/news/54283",
+  "https://www.rugby.or.jp/univ/result/2904/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:39:01+09:00",
+ "mania_url": "https://rugbymania.jp/university-championship-2026/",
+ "no_standings": true,
+ "no_subpages": true,
+ "code": "university-championship-2026",
+ "mania_name": "ラグビーマニア"
+}

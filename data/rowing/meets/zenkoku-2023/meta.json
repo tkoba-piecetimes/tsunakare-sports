@@ -1,0 +1,31 @@
+{
+ "label": "全日本大学ローイング選手権 2023年度",
+ "short": "全日本大学選手権",
+ "name": "第50回全日本大学ローイング選手権大会",
+ "group": "全日本大学選手権",
+ "kind": "meet",
+ "form": "record",
+ "year": 2023,
+ "edition": 50,
+ "order": 1,
+ "date_start": "2023-09-06",
+ "date_end": "2023-09-10",
+ "venue": null,
+ "federation": "日本ローイング協会",
+ "federation_url": "https://www.jara.or.jp/",
+ "source_urls": [
+  "https://www.jara.or.jp/race/2023/2023intercollege.html"
+ ],
+ "sources": [
+  {
+   "label": "大会の公式結果ページ",
+   "url": "https://www.jara.or.jp/race/2023/2023intercollege.html"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "種目ごとの決勝Aの順位と記録です。",
+ "code": "zenkoku-2023",
+ "fetched_at": "2026-08-14T21:27:49+09:00",
+ "mania_url": "https://rowingmania.jp/years/2023/",
+ "mania_name": "ローイングマニア"
+}

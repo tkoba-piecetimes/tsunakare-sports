@@ -1,0 +1,121 @@
+{
+ "label": "全日本大学ローイング選手権 2025年度",
+ "short": "全日本大学選手権",
+ "name": "第52回全日本大学ローイング選手権大会",
+ "group": "全日本大学選手権",
+ "kind": "meet",
+ "form": "record",
+ "year": 2025,
+ "edition": 52,
+ "order": 1,
+ "date_start": "2025-09-03",
+ "date_end": "2025-09-07",
+ "venue": null,
+ "federation": "日本ローイング協会",
+ "federation_url": "https://www.jara.or.jp/",
+ "source_urls": [
+  "https://www.jara.or.jp/race/2025/2025intercollege.html"
+ ],
+ "sources": [
+  {
+   "label": "大会の公式結果ページ",
+   "url": "https://www.jara.or.jp/race/2025/2025intercollege.html"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "種目ごとの決勝Aの順位と記録です。",
+ "code": "zenkoku-2025",
+ "fetched_at": "2026-12-27T23:42:01+09:00",
+ "mania_url": "https://rowingmania.jp/years/2025/",
+ "archive_links": [
+  [
+   "2022年度",
+   "https://rowingmania.jp/years/2022/"
+  ],
+  [
+   "2020年度",
+   "https://rowingmania.jp/years/2020/"
+  ],
+  [
+   "2019年度",
+   "https://rowingmania.jp/years/2019/"
+  ],
+  [
+   "2018年度",
+   "https://rowingmania.jp/years/2018/"
+  ],
+  [
+   "2017年度",
+   "https://rowingmania.jp/years/2017/"
+  ],
+  [
+   "2016年度",
+   "https://rowingmania.jp/years/2016/"
+  ],
+  [
+   "2015年度",
+   "https://rowingmania.jp/years/2015/"
+  ],
+  [
+   "2014年度",
+   "https://rowingmania.jp/years/2014/"
+  ],
+  [
+   "2013年度",
+   "https://rowingmania.jp/years/2013/"
+  ],
+  [
+   "2012年度",
+   "https://rowingmania.jp/years/2012/"
+  ],
+  [
+   "2011年度",
+   "https://rowingmania.jp/years/2011/"
+  ],
+  [
+   "2010年度",
+   "https://rowingmania.jp/years/2010/"
+  ],
+  [
+   "2009年度",
+   "https://rowingmania.jp/years/2009/"
+  ],
+  [
+   "2008年度",
+   "https://rowingmania.jp/years/2008/"
+  ],
+  [
+   "2007年度",
+   "https://rowingmania.jp/years/2007/"
+  ],
+  [
+   "2006年度",
+   "https://rowingmania.jp/years/2006/"
+  ],
+  [
+   "2005年度",
+   "https://rowingmania.jp/years/2005/"
+  ],
+  [
+   "2004年度",
+   "https://rowingmania.jp/years/2004/"
+  ],
+  [
+   "2003年度",
+   "https://rowingmania.jp/years/2003/"
+  ],
+  [
+   "2002年度",
+   "https://rowingmania.jp/years/2002/"
+  ],
+  [
+   "2001年度",
+   "https://rowingmania.jp/years/2001/"
+  ],
+  [
+   "2000年度",
+   "https://rowingmania.jp/years/2000/"
+  ]
+ ],
+ "mania_name": "ローイングマニア"
+}

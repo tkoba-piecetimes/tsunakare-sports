@@ -1,0 +1,21 @@
+{
+ "label": "入れ替え戦",
+ "name": "関東学生リーグ 入れ替え戦 2026年度",
+ "group": "関東学生リーグ",
+ "gender": "男子",
+ "kind": "league",
+ "order": 8000,
+ "season_year": 2026,
+ "federation": "関東学生アメリカンフットボール連盟",
+ "federation_url": "https://www.kcfa.jp/",
+ "source_urls": [
+  "https://www.kcfa.jp/playoff/?season=2026"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-26T10:17:40+09:00",
+ "mania_url": "https://amefootmania.jp/irekae-2026/",
+ "no_standings": true,
+ "no_subpages": true,
+ "code": "irekae-2026",
+ "mania_name": "アメフトマニア"
+}

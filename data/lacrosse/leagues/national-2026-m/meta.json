@@ -1,0 +1,23 @@
+{
+ "label": "全日本大学選手権大会 男子",
+ "name": "全日本大学選手権大会 男子 2026年度",
+ "group": "全国大会",
+ "gender": "男子",
+ "kind": "intercollege",
+ "order": 9000,
+ "season_year": 2026,
+ "federation": "公益社団法人日本ラクロス協会",
+ "federation_url": "https://www.lacrosse.gr.jp/",
+ "source_urls": [
+  "https://www.lacrosse.gr.jp/national/62684/",
+  "https://www.lacrosse.gr.jp/national/63502/",
+  "https://www.lacrosse.gr.jp/news/60970/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:41:49+09:00",
+ "mania_url": "https://lacrossemania.jp/national-2026/",
+ "no_standings": true,
+ "no_subpages": true,
+ "code": "national-2026-m",
+ "mania_name": "ラクロスマニア"
+}

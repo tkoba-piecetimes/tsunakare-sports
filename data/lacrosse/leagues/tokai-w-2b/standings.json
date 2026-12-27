@@ -1,0 +1,54 @@
+[
+ {
+  "team": "信州大学",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "draws": 0,
+  "games": 3,
+  "points": 9,
+  "goals_for": 63,
+  "goals_against": 11,
+  "goal_diff": 52,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "愛知大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "draws": 0,
+  "games": 3,
+  "points": 6,
+  "goals_for": 73,
+  "goals_against": 11,
+  "goal_diff": 62,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "名城大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 2,
+  "draws": 0,
+  "games": 3,
+  "points": 3,
+  "goals_for": 13,
+  "goals_against": 63,
+  "goal_diff": -50,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "至学館大学・日本福祉大学・滋賀大学合同チーム",
+  "rank": 4,
+  "wins": 0,
+  "losses": 3,
+  "draws": 0,
+  "games": 3,
+  "points": 0,
+  "goals_for": 10,
+  "goals_against": 74,
+  "goal_diff": -64,
+  "win_rate_is_computed": false
+ }
+]

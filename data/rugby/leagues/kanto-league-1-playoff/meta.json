@@ -1,0 +1,21 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "関東ラグビーフットボール協会",
+ "federation_url": "https://www.rugby.or.jp/",
+ "source_urls": [
+  "https://www.rugby.or.jp/univ/result/2903/",
+  "https://www.rugby.or.jp/univ/sheet/2903/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:38:19+09:00",
+ "mania_url": "https://rugbymania.jp/kanto-league-1/",
+ "label": "入れ替え戦・プレーオフ",
+ "name": "関東男子 入れ替え戦・プレーオフ",
+ "group": "関東男子リーグ",
+ "kind": "league",
+ "order": 290,
+ "code": "kanto-league-1-playoff",
+ "no_standings": true,
+ "mania_name": "ラグビーマニア"
+}

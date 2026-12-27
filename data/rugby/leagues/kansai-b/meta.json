@@ -1,0 +1,19 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "関西ラグビーフットボール協会",
+ "federation_url": "https://rugby-kansai.or.jp/",
+ "source_urls": [
+  "https://rugby-kansai.or.jp/gameuniversity"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:38:48+09:00",
+ "mania_url": "https://rugbymania.jp/kansai-b/",
+ "label": "Bリーグ",
+ "name": "関西男子 Bリーグ",
+ "group": "関西男子リーグ",
+ "kind": "league",
+ "order": 500,
+ "code": "kansai-b",
+ "mania_name": "ラグビーマニア"
+}

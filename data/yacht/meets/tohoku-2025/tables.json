@@ -1,0 +1,60 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": 76,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "東北学院大学",
+    "raw_team": "東北学院大学",
+    "points": 130,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "新潟大学",
+    "raw_team": "新潟大学",
+    "points": 156,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": 49,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "新潟大学",
+    "raw_team": "新潟大学",
+    "points": 131,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

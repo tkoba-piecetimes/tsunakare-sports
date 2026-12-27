@@ -1,0 +1,74 @@
+[
+ {
+  "team": "駒澤大学",
+  "rank": 1,
+  "wins": 8,
+  "losses": 4,
+  "draws": 0,
+  "games": 12,
+  "points": 4,
+  "win_rate_is_computed": false,
+  "win_rate": "0.667",
+  "win_rate_official": "0.667"
+ },
+ {
+  "team": "東京農業大学",
+  "rank": 2,
+  "wins": 6,
+  "losses": 4,
+  "draws": 0,
+  "games": 10,
+  "points": 3,
+  "win_rate_is_computed": false,
+  "win_rate": "0.600",
+  "win_rate_official": "0.600"
+ },
+ {
+  "team": "専修大学",
+  "rank": 3,
+  "wins": 7,
+  "losses": 6,
+  "draws": 0,
+  "games": 13,
+  "points": 3,
+  "win_rate_is_computed": false,
+  "win_rate": "0.538",
+  "win_rate_official": "0.538"
+ },
+ {
+  "team": "拓殖大学",
+  "rank": 3,
+  "wins": 7,
+  "losses": 6,
+  "draws": 0,
+  "games": 13,
+  "points": 3,
+  "win_rate_is_computed": false,
+  "win_rate": "0.538",
+  "win_rate_official": "0.538"
+ },
+ {
+  "team": "日本大学",
+  "rank": 5,
+  "wins": 6,
+  "losses": 6,
+  "draws": 0,
+  "games": 12,
+  "points": 2,
+  "win_rate_is_computed": false,
+  "win_rate": "0.500",
+  "win_rate_official": "0.500"
+ },
+ {
+  "team": "帝京平成大学",
+  "rank": 6,
+  "wins": 2,
+  "losses": 10,
+  "draws": 0,
+  "games": 12,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.167",
+  "win_rate_official": "0.167"
+ }
+]

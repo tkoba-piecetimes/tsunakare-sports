@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "東京新大学野球連盟",
+ "federation_url": "https://new-tokyo-bbl.com/",
+ "source_urls": [
+  "https://new-tokyo-bbl.com/game/index.html?sid=32&category=4"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:42:15+09:00",
+ "mania_url": "https://baseballmania.jp/shintokyo4-2026-aki/",
+ "season": "秋季",
+ "label": "2026年度秋季 4部",
+ "name": "東京新大学野球 2026年度秋季 4部",
+ "group": "東京新大学野球連盟",
+ "kind": "league",
+ "order": 2040,
+ "code": "shintokyo4-2026-aki",
+ "mania_name": "ベースボールマニア"
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "北海道大学",
+    "raw_team": "北海道大学",
+    "points": 30,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "小樽商科大学",
+    "raw_team": "小樽商科大学",
+    "points": 51,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "室蘭工業大学",
+    "raw_team": "室蘭工業大学",
+    "points": 75,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

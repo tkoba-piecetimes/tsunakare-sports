@@ -1,0 +1,80 @@
+[
+ {
+  "team": "早稲田大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 1,
+  "draws": 0,
+  "games": 5,
+  "points": 12,
+  "goals_for": 35,
+  "goals_against": 21,
+  "goal_diff": 14,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "慶應義塾大学",
+  "rank": 2,
+  "wins": 4,
+  "losses": 1,
+  "draws": 0,
+  "games": 5,
+  "points": 12,
+  "goals_for": 29,
+  "goals_against": 20,
+  "goal_diff": 9,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "中央大学",
+  "rank": 3,
+  "wins": 3,
+  "losses": 2,
+  "draws": 0,
+  "games": 5,
+  "points": 9,
+  "goals_for": 38,
+  "goals_against": 24,
+  "goal_diff": 14,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "明治大学",
+  "rank": 4,
+  "wins": 3,
+  "losses": 2,
+  "draws": 0,
+  "games": 5,
+  "points": 9,
+  "goals_for": 35,
+  "goals_against": 22,
+  "goal_diff": 13,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "獨協大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 4,
+  "draws": 0,
+  "games": 5,
+  "points": 3,
+  "goals_for": 18,
+  "goals_against": 40,
+  "goal_diff": -22,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "成蹊大学",
+  "rank": 6,
+  "wins": 0,
+  "losses": 5,
+  "draws": 0,
+  "games": 5,
+  "points": 0,
+  "goals_for": 18,
+  "goals_against": 46,
+  "goal_diff": -28,
+  "win_rate_is_computed": false
+ }
+]

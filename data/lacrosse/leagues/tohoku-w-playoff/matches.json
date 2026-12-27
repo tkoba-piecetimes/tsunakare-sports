@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-10-25-fukushima-vs-iwate",
+  "id": "2026-10-25-fukushima-vs-iwate",
+  "date": "2026-10-25",
+  "time": "11:30",
+  "venue": "岩沼市陸上競技場",
+  "home": "福島大学",
+  "away": "岩手大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 15,
+  "away_score": 5,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/tohoku-w/matches/2026-10-25-fukushima-vs-iwate/"
+ },
+ {
+  "no": "2026-11-03-tohoku-univ-vs-fukushima",
+  "id": "2026-11-03-tohoku-univ-vs-fukushima",
+  "date": "2026-11-03",
+  "time": "11:30",
+  "venue": "岩沼市陸上競技場",
+  "home": "東北大学",
+  "away": "福島大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 7,
+  "away_score": 5,
+  "note": "東北大学の優勝",
+  "mania_url": "https://lacrossemania.jp/tohoku-w/matches/2026-11-03-tohoku-univ-vs-fukushima/"
+ }
+]

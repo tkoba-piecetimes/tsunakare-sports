@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "東都大学野球連盟",
+ "federation_url": "http://www.tohto-bbl.com/",
+ "source_urls": [
+  "http://www.tohto-bbl.com/gameinfo/schedule.php?YEAR=2026&SEASONID=02&LEAGUEID=04"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:42:03+09:00",
+ "mania_url": "https://baseballmania.jp/tohto4-2026-aki/",
+ "season": "秋季",
+ "label": "2026年度秋季 4部",
+ "name": "東都大学野球 2026年度秋季 4部",
+ "group": "東都大学野球連盟",
+ "kind": "league",
+ "order": 1040,
+ "code": "tohto4-2026-aki",
+ "mania_name": "ベースボールマニア"
+}

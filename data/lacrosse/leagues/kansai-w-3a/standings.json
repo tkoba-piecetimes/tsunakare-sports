@@ -1,0 +1,80 @@
+[
+ {
+  "team": "同志社女子大学",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "draws": 1,
+  "games": 4,
+  "points": 10,
+  "goals_for": 61,
+  "goals_against": 20,
+  "goal_diff": 41,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大阪国際大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 0,
+  "draws": 1,
+  "games": 4,
+  "points": 10,
+  "goals_for": 53,
+  "goals_against": 24,
+  "goal_diff": 29,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "龍谷大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 2,
+  "draws": 0,
+  "games": 4,
+  "points": 6,
+  "goals_for": 46,
+  "goals_against": 29,
+  "goal_diff": 17,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "奈良女子大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 36,
+  "goals_against": 48,
+  "goal_diff": -12,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "合同2",
+  "rank": 5,
+  "wins": 0,
+  "losses": 0,
+  "draws": 0,
+  "games": 0,
+  "points": 0,
+  "goals_for": 0,
+  "goals_against": 0,
+  "goal_diff": 0,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "合同チーム2",
+  "rank": 7,
+  "wins": 0,
+  "losses": 4,
+  "draws": 0,
+  "games": 4,
+  "points": 0,
+  "goals_for": 10,
+  "goals_against": 85,
+  "goal_diff": -75,
+  "win_rate_is_computed": false
+ }
+]

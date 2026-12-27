@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "東都大学野球連盟",
+ "federation_url": "http://www.tohto-bbl.com/",
+ "source_urls": [
+  "http://www.tohto-bbl.com/gameinfo/schedule.php?YEAR=2026&SEASONID=01&LEAGUEID=02"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:41:54+09:00",
+ "mania_url": "https://baseballmania.jp/tohto2-2026-haru/",
+ "season": "春季",
+ "label": "2026年度春季 2部",
+ "name": "東都大学野球 2026年度春季 2部",
+ "group": "東都大学野球連盟",
+ "kind": "league",
+ "order": 1520,
+ "code": "tohto2-2026-haru",
+ "mania_name": "ベースボールマニア"
+}

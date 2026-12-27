@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-12-19-nittaidai-vs-musashi",
+  "id": "2026-12-19-nittaidai-vs-musashi",
+  "date": "2026-12-19",
+  "time": "11:30",
+  "venue": "夢の島",
+  "home": "日本体育大学",
+  "away": "武蔵大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 45,
+  "away_score": 16,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kanto-taiko-a/matches/2026-12-19-nittaidai-vs-musashi/"
+ },
+ {
+  "no": "2026-12-19-rikkyo-vs-seikei",
+  "id": "2026-12-19-rikkyo-vs-seikei",
+  "date": "2026-12-19",
+  "time": "14:00",
+  "venue": "夢の島",
+  "home": "立教大学",
+  "away": "成蹊大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 45,
+  "away_score": 10,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kanto-taiko-a/matches/2026-12-19-rikkyo-vs-seikei/"
+ }
+]

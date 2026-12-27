@@ -1,0 +1,41 @@
+{
+ "label": "九州水域 2025年度",
+ "short": "九州水域",
+ "name": "九州水域 学生ヨット団体成績 2025年度",
+ "group": "九州水域",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2025,
+ "edition": null,
+ "order": 8,
+ "date_start": null,
+ "date_end": null,
+ "venue": null,
+ "federation": "全日本学生ヨット連盟",
+ "federation_url": "https://www.zennihon201809.com/",
+ "source_urls": [
+  "https://www.zennihon201809.com/app/download/16844400722/%E3%80%90%E4%B9%9D%E5%B7%9E%E3%82%A4%E3%83%B3%E3%82%AB%E3%83%AC%E5%9B%A3%E4%BD%93%E6%88%A6%E3%80%91470%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651820",
+  "https://www.zennihon201809.com/app/download/16844400922/%E3%80%90%E4%B9%9D%E5%B7%9E%E3%82%A4%E3%83%B3%E3%82%AB%E3%83%AC%E5%9B%A3%E4%BD%93%E6%88%A6%E3%80%91%E3%82%B9%E3%83%8A%E3%82%A4%E3%83%97%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651830",
+  "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+ ],
+ "sources": [
+  {
+   "label": "公式の成績表(PDF) 470級",
+   "url": "https://www.zennihon201809.com/app/download/16844400722/%E3%80%90%E4%B9%9D%E5%B7%9E%E3%82%A4%E3%83%B3%E3%82%AB%E3%83%AC%E5%9B%A3%E4%BD%93%E6%88%A6%E3%80%91470%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651820"
+  },
+  {
+   "label": "公式の成績表(PDF) スナイプ級",
+   "url": "https://www.zennihon201809.com/app/download/16844400922/%E3%80%90%E4%B9%9D%E5%B7%9E%E3%82%A4%E3%83%B3%E3%82%AB%E3%83%AC%E5%9B%A3%E4%BD%93%E6%88%A6%E3%80%91%E3%82%B9%E3%83%8A%E3%82%A4%E3%83%97%E7%B4%9A%E6%9C%80%E7%B5%82%E6%88%90%E7%B8%BE.pdf?t=1761651830"
+  },
+  {
+   "label": "連盟の成績掲載ページ",
+   "url": "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "団体得点は少ないほうが上位です。順位と得点は公式の成績表のとおりで、団体順位の記載がない大学は載せていません。",
+ "code": "kyushu-2025",
+ "fetched_at": "2026-12-27T00:00:00+09:00",
+ "mania_url": "https://yachtmania.jp/regions/kyushu/",
+ "mania_name": "ヨットマニア"
+}

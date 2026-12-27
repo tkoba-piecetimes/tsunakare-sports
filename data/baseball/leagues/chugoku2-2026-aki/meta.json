@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "中国地区大学野球連盟",
+ "federation_url": "http://www.cubf5589.com/",
+ "source_urls": [
+  "http://www.cubf5589.com/league_match_detail.php?kind=2"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:42:22+09:00",
+ "mania_url": "https://baseballmania.jp/chugoku2-2026-aki/",
+ "season": "秋季",
+ "label": "2026年度秋季 2部",
+ "name": "中国地区大学野球 2026年度秋季 2部",
+ "group": "中国地区大学野球連盟",
+ "kind": "league",
+ "order": 3020,
+ "code": "chugoku2-2026-aki",
+ "mania_name": "ベースボールマニア"
+}

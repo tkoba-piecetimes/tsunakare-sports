@@ -1,0 +1,67 @@
+[
+ {
+  "team": "日本女子大学",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "draws": 0,
+  "games": 3,
+  "points": 9,
+  "goals_for": 30,
+  "goals_against": 16,
+  "goal_diff": 14,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "共立女子大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 1,
+  "draws": 0,
+  "games": 4,
+  "points": 9,
+  "goals_for": 38,
+  "goals_against": 28,
+  "goal_diff": 10,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京外国語大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 1,
+  "draws": 0,
+  "games": 3,
+  "points": 6,
+  "goals_for": 23,
+  "goals_against": 20,
+  "goal_diff": 3,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "実践女子大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 3,
+  "draws": 1,
+  "games": 4,
+  "points": 1,
+  "goals_for": 21,
+  "goals_against": 31,
+  "goal_diff": -10,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大妻女子大学",
+  "rank": 5,
+  "wins": 0,
+  "losses": 3,
+  "draws": 1,
+  "games": 4,
+  "points": 1,
+  "goals_for": 18,
+  "goals_against": 35,
+  "goal_diff": -17,
+  "win_rate_is_computed": false
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "team": "東京外国語大学",
+  "rank": 1,
+  "wins": 9,
+  "losses": 1,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.900",
+  "win_rate_official": "0.900"
+ },
+ {
+  "team": "東京電機大学",
+  "rank": 2,
+  "wins": 7,
+  "losses": 3,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.700",
+  "win_rate_official": "0.700"
+ },
+ {
+  "team": "電気通信大学",
+  "rank": 3,
+  "wins": 6,
+  "losses": 4,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.600",
+  "win_rate_official": "0.600"
+ },
+ {
+  "team": "東京農工大学",
+  "rank": 4,
+  "wins": 5,
+  "losses": 5,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.500",
+  "win_rate_official": "0.500"
+ },
+ {
+  "team": "東京工科大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 8,
+  "draws": 0,
+  "games": 9,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.111",
+  "win_rate_official": "0.111"
+ },
+ {
+  "team": "東京海洋大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 8,
+  "draws": 0,
+  "games": 9,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.111",
+  "win_rate_official": "0.111"
+ }
+]

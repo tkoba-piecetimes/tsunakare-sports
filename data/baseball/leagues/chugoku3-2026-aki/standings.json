@@ -1,0 +1,98 @@
+[
+ {
+  "team": "くらしき作陽大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 0,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "1.000",
+  "win_rate_official": "1.000"
+ },
+ {
+  "team": "岡山県立大学",
+  "rank": 2,
+  "wins": 5,
+  "losses": 2,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.714",
+  "win_rate_official": "0.714"
+ },
+ {
+  "team": "山口大学",
+  "rank": 3,
+  "wins": 5,
+  "losses": 2,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.714",
+  "win_rate_official": "0.714"
+ },
+ {
+  "team": "鳥取大学",
+  "rank": 4,
+  "wins": 4,
+  "losses": 3,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.571",
+  "win_rate_official": "0.571"
+ },
+ {
+  "team": "島根県立大学",
+  "rank": 5,
+  "wins": 4,
+  "losses": 3,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.571",
+  "win_rate_official": "0.571"
+ },
+ {
+  "team": "尾道市立大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 6,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.143",
+  "win_rate_official": "0.143"
+ },
+ {
+  "team": "倉敷芸術科学大学",
+  "rank": 7,
+  "wins": 1,
+  "losses": 6,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.143",
+  "win_rate_official": "0.143"
+ },
+ {
+  "team": "比治山大学",
+  "rank": 8,
+  "wins": 1,
+  "losses": 6,
+  "draws": 0,
+  "games": 7,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.143",
+  "win_rate_official": "0.143"
+ }
+]

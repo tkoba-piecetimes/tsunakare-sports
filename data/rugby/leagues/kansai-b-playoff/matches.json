@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-12-13-osaka-keizai-vs-kansaigaidai",
+  "id": "2026-12-13-osaka-keizai-vs-kansaigaidai",
+  "date": "2026-12-13",
+  "time": "11:45",
+  "venue": "関西外大",
+  "home": "大阪経済大学",
+  "away": "関西外国語大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 12,
+  "away_score": 35,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kansai-b/matches/2026-12-13-osaka-keizai-vs-kansaigaidai/"
+ },
+ {
+  "no": "2026-12-13-osaka-kokusai-vs-osaka-kyoiku",
+  "id": "2026-12-13-osaka-kokusai-vs-osaka-kyoiku",
+  "date": "2026-12-13",
+  "time": "14:00",
+  "venue": "関西外大",
+  "home": "大阪国際大学",
+  "away": "大阪教育大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 64,
+  "away_score": 12,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kansai-b/matches/2026-12-13-osaka-kokusai-vs-osaka-kyoiku/"
+ }
+]

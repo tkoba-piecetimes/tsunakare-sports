@@ -1,0 +1,41 @@
+{
+ "label": "関西水域 2025年度",
+ "short": "関西水域",
+ "name": "関西水域 学生ヨット団体成績 2025年度",
+ "group": "関西水域",
+ "kind": "meet",
+ "form": "tokuten",
+ "year": 2025,
+ "edition": null,
+ "order": 5,
+ "date_start": null,
+ "date_end": null,
+ "venue": null,
+ "federation": "全日本学生ヨット連盟",
+ "federation_url": "https://www.zennihon201809.com/",
+ "source_urls": [
+  "https://www.zennihon201809.com/app/download/16844399622/2025%E5%B9%B4%E5%BA%A6%E3%80%80%E9%96%A2%E8%A5%BF%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E3%80%80470.pdf?t=1761651723",
+  "https://www.zennihon201809.com/app/download/16844399722/2025%E5%B9%B4%E5%BA%A6%E3%80%80%E9%96%A2%E8%A5%BF%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E3%80%80snipe.pdf?t=1761651738",
+  "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+ ],
+ "sources": [
+  {
+   "label": "公式の成績表(PDF) 470級",
+   "url": "https://www.zennihon201809.com/app/download/16844399622/2025%E5%B9%B4%E5%BA%A6%E3%80%80%E9%96%A2%E8%A5%BF%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E3%80%80470.pdf?t=1761651723"
+  },
+  {
+   "label": "公式の成績表(PDF) スナイプ級",
+   "url": "https://www.zennihon201809.com/app/download/16844399722/2025%E5%B9%B4%E5%BA%A6%E3%80%80%E9%96%A2%E8%A5%BF%E5%AD%A6%E7%94%9F%E3%83%A8%E3%83%83%E3%83%88%E9%81%B8%E6%89%8B%E6%A8%A9%E3%80%80snipe.pdf?t=1761651738"
+  },
+  {
+   "label": "連盟の成績掲載ページ",
+   "url": "https://www.zennihon201809.com/大会成績/水域大会成績/2025年度/"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "団体得点は少ないほうが上位です。順位と得点は公式の成績表のとおりで、団体順位の記載がない大学は載せていません。",
+ "code": "kansai-2025",
+ "fetched_at": "2026-12-27T00:00:00+09:00",
+ "mania_url": "https://yachtmania.jp/regions/kansai/",
+ "mania_name": "ヨットマニア"
+}

@@ -1,0 +1,76 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "広島大学",
+    "raw_team": "広島大学",
+    "points": 28,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "岡山大学",
+    "raw_team": "岡山大学",
+    "points": 57,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "広島大学",
+    "raw_team": "広島大学",
+    "points": 39,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "岡山大学",
+    "raw_team": "岡山大学",
+    "points": 52,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "広島工業大学",
+    "raw_team": "広島工業大学",
+    "points": 102,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "山口大学",
+    "raw_team": "山口大学",
+    "points": 137,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "広島修道大学",
+    "raw_team": "広島修道大学",
+    "points": 138,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

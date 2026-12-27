@@ -1,0 +1,67 @@
+[
+ {
+  "team": "広島大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 0,
+  "draws": 0,
+  "games": 4,
+  "points": 12,
+  "goals_for": 73,
+  "goals_against": 13,
+  "goal_diff": 60,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "徳島大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 1,
+  "draws": 0,
+  "games": 4,
+  "points": 9,
+  "goals_for": 64,
+  "goals_against": 21,
+  "goal_diff": 43,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "岡山大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 2,
+  "draws": 0,
+  "games": 4,
+  "points": 6,
+  "goals_for": 46,
+  "goals_against": 23,
+  "goal_diff": 23,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "山口大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 10,
+  "goals_against": 88,
+  "goal_diff": -78,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "広島修道大学",
+  "rank": 5,
+  "wins": 0,
+  "losses": 4,
+  "draws": 0,
+  "games": 4,
+  "points": 0,
+  "goals_for": 17,
+  "goals_against": 65,
+  "goal_diff": -48,
+  "win_rate_is_computed": false
+ }
+]

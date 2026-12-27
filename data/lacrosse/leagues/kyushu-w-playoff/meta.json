@@ -1,0 +1,20 @@
+{
+ "gender": "女子",
+ "season_year": 2026,
+ "federation": "公益社団法人日本ラクロス協会",
+ "federation_url": "https://www.lacrosse.gr.jp/",
+ "source_urls": [
+  "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:41:49+09:00",
+ "mania_url": "https://lacrossemania.jp/kyushu-w/",
+ "label": "入れ替え戦・プレーオフ",
+ "name": "九州女子 入れ替え戦・プレーオフ",
+ "group": "九州女子リーグ",
+ "kind": "league",
+ "order": 6590,
+ "code": "kyushu-w-playoff",
+ "no_standings": true,
+ "mania_name": "ラクロスマニア"
+}
