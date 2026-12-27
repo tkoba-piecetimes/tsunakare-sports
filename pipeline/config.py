@@ -6,7 +6,7 @@
 
 # ---- サイト全体（仮置き。ここ1行で変えられる） ----
 SITE_BASE = "https://sports.tunakare.jp/"   # 本番のURL
-SITE_NAME = "ツナカレ スポーツ"               # 仮のサイト名
+SITE_NAME = "ツナカレ大学スポーツ"            # サイト名(2026-12-28 決定)
 GA_MEASUREMENT_ID = "G-4VZD784MP6"                       # 空ならGA4タグを出さない
 
 # ---- 就活相談の帯（大学ページの末尾にだけ置く） ----
