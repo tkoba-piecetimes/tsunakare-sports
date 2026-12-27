@@ -103,7 +103,7 @@ ALIASES = {
 # 表記ゆれ（館/舘、鴎/鷗、學/学）を正式表記に寄せる
 CHAR_FIX = str.maketrans({"館": "舘", "鴎": "鷗", "學": "学"})
 # 連盟の表記と、ほかの競技（バスケ）で使っている正式表記が違うもの
-OFFICIAL_FIX = {"國學院大學": "國學院大學"}
+OFFICIAL_FIX = {"国学院大学": "國學院大學"}
 
 
 # 3部以下の星取表の見出しで省略されている名称。同じ連盟のほかの表の表記にそろえる。
@@ -324,6 +324,12 @@ def save_league(code: str, meta: dict, matches: list[dict], standings: list[dict
         return True
     if code in PAGE_NOTES:
         meta = {**meta, "page_notes": PAGE_NOTES[code]}
+    # 連盟の表の表記（新字体）を、ほかの競技と同じ正式名称にそろえる
+    for x in matches:
+        for side in ("home", "away"):
+            x[side] = OFFICIAL_FIX.get(x[side], x[side])
+    for x in standings:
+        x["team"] = OFFICIAL_FIX.get(x["team"], x["team"])
     d = DATA / code
     if not standings:
         print(f"[warn] {code}: 順位表が空のため保存しません", file=sys.stderr)
