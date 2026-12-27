@@ -18,6 +18,12 @@ def build_root(data):
       <h1 id="home-title">大学スポーツの試合結果・日程・順位</h1>
       <p>競技をまたいで、応援する大学の情報を探せます。各連盟の公開情報をもとに掲載しています。</p>
     </div>
+    <figure class="home-photo">
+      <img src="assets/sports-rugby-hero.jpg" alt="全国大学ラグビー選手権の決勝で競り合う選手たち" width="1200" height="876" fetchpriority="high">
+      <figcaption>全国大学ラグビー選手権 決勝（2022年）<br>
+        <a href="https://commons.wikimedia.org/wiki/File:Teikyo_University_Rugby_Football_Club_220109a42.jpg">江戸村のとくぞう / Wikimedia Commons</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · サイズ変更</figcaption>
+    </figure>
     <form class="home-search" action="universities/index.html" method="get" role="search">
       <label for="home-q">大学名で探す</label>
       <div class="search-row"><input id="home-q" type="search" name="q" placeholder="例：早稲田" autocomplete="off">
@@ -26,7 +32,7 @@ def build_root(data):
     </form>
     <div class="home-shortcuts" aria-label="すぐに探す">
       <a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
-      <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a>
+      <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
     </div>
   </section>
   <div class="home-scoreboard">
@@ -46,6 +52,25 @@ def build_root(data):
     body += """
     </section>
   </div>
+  <section class="home-photo-stories" aria-labelledby="photo-stories-title">
+    <div class="home-section-head"><div><p class="home-kicker">PHOTO STORIES</p><h2 id="photo-stories-title">写真で見る大学スポーツ</h2></div></div>
+    <div class="photo-story-grid">
+      <figure>
+        <a class="photo-story-link" href="baseball/index.html"><img src="assets/sports-baseball.jpg" alt="" width="1200" height="761" loading="lazy">
+          <span>大学野球の結果・順位を見る →</span></a>
+        <figcaption>早稲田大学野球部 東京六大学秋季大会優勝（2020年）<br>
+          <a href="https://commons.wikimedia.org/wiki/File:Waseda_University_Baseball_Club_201108b.jpg">江戸村のとくぞう / Wikimedia Commons</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · サイズ変更</figcaption>
+      </figure>
+      <figure>
+        <a class="photo-story-link" href="soccer/index.html"><img src="assets/sports-soccer.jpg" alt="" width="1200" height="663" loading="lazy">
+          <span>大学サッカーの結果・順位を見る →</span></a>
+        <figcaption>茨城県サッカー選手権 筑波大学対流通経済大学FC（2019年）<br>
+          <a href="https://commons.wikimedia.org/wiki/File:Ibaraki_Prefecture_Football_Championship.jpg">Miyuki Meinaka / Wikimedia Commons</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · サイズ変更</figcaption>
+      </figure>
+    </div>
+  </section>
   <section id="home-sports"><div class="home-section-head">
     <div><p class="home-kicker">SPORTS</p><h2>競技から探す</h2></div>
     <a href="sports/index.html">競技一覧 <span aria-hidden="true">→</span></a></div>
@@ -75,7 +100,7 @@ def build_root(data):
                  '<h2>観戦に役立つ読みもの</h2></div><a href="articles/index.html">一覧を見る →</a></div>'
                  '<div class="digest">' + "".join(pages._article_card(a) for a in articles) + '</div></section>')
     body += """
-  <section class="home-next"><div class="home-section-head"><div><p class="home-kicker">TSUNAKARE</p>
+  <section class="home-next" id="home-next"><div class="home-section-head"><div><p class="home-kicker">TSUNAKARE</p>
     <h2>部活の次の一歩を、ツナカレで</h2></div></div>
     <div class="home-cta-grid">
       <div><span class="pr-badge">PR</span><h3>学生向けの就活情報</h3>

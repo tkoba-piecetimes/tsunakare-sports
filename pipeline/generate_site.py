@@ -305,6 +305,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
 <link rel="stylesheet" href="{rel}style.css">
 {style_override(sp)}</head>
 <body>
+<a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{rel}index.html">{icon("trophy")}{escape(SITE_NAME)}</a>
@@ -312,7 +313,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
   </div>
 </header>
 {subnav}
-<main>
+<main id="main-content" tabindex="-1">
 {crumb_html}
 {body}
 </main>
@@ -1074,6 +1075,36 @@ button.cta { font-family:inherit; border:none; cursor:pointer; min-height:40px; 
 
 STYLE += """
 
+/* 写真とアクセシビリティ */
+.skip-link { position:fixed; top:.5rem; left:.5rem; transform:translateY(-180%); z-index:100; background:#fff; color:var(--navy); padding:.7rem 1rem; border:2px solid var(--navy); border-radius:6px; }
+.skip-link:focus { transform:translateY(0); }
+.home-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); grid-template-areas:"copy photo" "search photo" "shortcuts photo"; gap:.5rem 2rem; align-items:start; }
+.home-intro-copy { grid-area:copy; }
+.home-search { grid-area:search; width:100%; }
+.home-shortcuts { grid-area:shortcuts; }
+.home-photo { grid-area:photo; margin:0; align-self:center; min-width:0; }
+.home-photo img, .photo-story-link img { display:block; width:100%; height:auto; object-fit:cover; }
+.home-photo img { aspect-ratio: 4 / 3; border-radius:12px; }
+.home-photo figcaption, .photo-story-grid figcaption { font-size:.75rem; line-height:1.5; margin-top:.4rem; overflow-wrap:anywhere; }
+.home-photo figcaption { color:#d9e8f6; }
+.home-photo figcaption a { color:#d9e8f6; }
+.photo-story-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.photo-story-grid figure { margin:0; min-width:0; padding:.75rem; border:1px solid var(--line); background:var(--surface); border-radius:14px; }
+.photo-story-link { display:block; font-weight:700; text-decoration:none; }
+.photo-story-link img { aspect-ratio:16 / 9; border-radius:9px; }
+.photo-story-link span { display:block; padding:.6rem .15rem .2rem; }
+.photo-story-link:hover span { text-decoration:underline; }
+.photo-story-grid figcaption { color:var(--sub); }
+@media(max-width:760px) {
+  .home-intro { grid-template-columns:1fr; grid-template-areas:"copy" "search" "shortcuts" "photo"; gap:.5rem; }
+  .home-photo { margin-top:.4rem; }
+  .home-photo img { aspect-ratio:16 / 9; }
+  .photo-story-grid { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .global-nav { width:100%; margin-left:0; overflow-x:auto; padding-bottom:.2rem; }
+  .global-nav a { flex:none; }
+}
 /* 共通の読みやすさとトップの情報設計 */
 :root { --ink:#14253b; --sub:#495c70; --line:#d5dfe9; --bg:#f3f6f9; }
 body { font-size:16px; }
@@ -1137,7 +1168,7 @@ h2 { font-size:clamp(1.25rem, 2.1vw, 1.65rem); }
 def write_assets_and_sitemap():
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    for name in ["ogp.png"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
+    for name in ["ogp.png", "sports-rugby-hero.jpg", "sports-baseball.jpg", "sports-soccer.jpg"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
         if (ASSETS / name).exists():
             shutil.copy(ASSETS / name, SITE / "assets" / name)
     for f in sorted(ASSETS.glob("*.js")):
