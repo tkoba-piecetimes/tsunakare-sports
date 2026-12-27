@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+"""競技をまたぐページ（試合結果・競技・大学・記録・大学選び・マイチーム・トップ）。"""
+from . import pages, records, store, universities
+
+
+def build_all(gs, stats):
+    """競技ごとのページを作ったあとに呼ぶ。返り値はトップページが使うデータ。"""
+    data = store.load(gs, stats)
+    pages.build_results(data)
+    pages.build_sports(data)
+    universities.build(data)
+    records.build(data)
+    pages.build_find(data)
+    pages.build_my_team(data)
+    return data

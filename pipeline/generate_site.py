@@ -28,7 +28,8 @@ from team_slugs import slug_for  # noqa: E402
 # 競技のアイコン(Lucide)
 SPORT_ICONS = {"basketball": "basketball", "track": "timer", "volleyball": "volleyball", "handball": "hand",
                "badminton": "shuttlecock", "tennis": "tennis-ball", "tabletennis": "table-tennis",
-               "swimming": "waves", "golf": "land-plot"}
+               "swimming": "waves", "golf": "land-plot", "lacrosse": "swords", "baseball": "circle-dot-dashed",
+               "soccer": "goal", "rugby": "shield", "rowing": "ship", "yacht": "sailboat", "amefoot": "flag"}
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -173,6 +174,33 @@ def rank_text(x, suffix=""):
 
 # ---------------------------------------------------------------- page shell
 
+# 全ページ共通のメニュー: (URLの先頭, 表示名)
+MENU = [("results", "試合結果"), ("sports", "競技"), ("universities", "大学"),
+        ("articles", "読みもの"), ("records", "記録"), ("my-team", "マイチーム")]
+
+
+def menu_html(path, rel):
+    """現在地には aria-current を付ける。競技のページは「競技」、大学選びは「大学」に含める。"""
+    top = path.split("/")[0]
+    section = "sports" if top in SPORTS else ("universities" if top == "find" else top)
+    out = ""
+    for key, label in MENU:
+        cur = ""
+        if key == section:
+            cur = f' aria-current="{"page" if path == key + "/" else "true"}"'
+        out += f'<a href="{rel}{key}/index.html"{cur}>{label}</a>'
+    return out
+
+
+def footer_links_html(rel):
+    """フッターの競技一覧と入口。競技はデータのあるものを載せる。"""
+    sports = "".join(f'<a href="{rel}{k}/index.html">{escape(v["name"])}</a>' for k, v in SPORTS.items()
+                     if any((DATA / k).glob("*/*/meta.json")))
+    entries = (f'<a href="{rel}index.html">トップ</a><a href="{rel}find/index.html">大学を探す</a>'
+               f'<a href="{rel}clubs/index.html">部の紹介</a>')
+    return (f'<nav class="footer-nav" aria-label="競技">{sports}</nav>'
+            f'<nav class="footer-nav" aria-label="入口">{entries}</nav>')
+
 def style_override(sp):
     if not sp:
         return ""
@@ -215,9 +243,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
     if (ASSETS / "ogp.png").exists():
         og_image = (f'<meta property="og:image" content="{SITE_BASE}assets/ogp.png">\n'
                     '<meta name="twitter:card" content="summary_large_image">\n')
-    nav_items = [("index.html", "トップ")] + [
-        (f"{k}/index.html", v["name"]) for k, v in SPORTS.items()]
-    nav = "".join(f'<a href="{rel}{h}">{escape(l)}</a>' for h, l in nav_items)
+    nav = menu_html(path, rel)
     crumb_html = ""
     if crumbs:
         crumb_html = ('<nav class="breadcrumb">' + " › ".join(
@@ -248,7 +274,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{rel}index.html">{icon("trophy")}{escape(SITE_NAME)}</a>
-    <nav class="global-nav">{nav}</nav>
+    <nav class="global-nav" aria-label="メニュー">{nav}</nav>
   </div>
 </header>
 {subnav}
@@ -259,7 +285,8 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-brand">{escape(SITE_NAME)}</p>
-    <nav class="footer-nav">{nav}</nav>
+    <nav class="footer-nav" aria-label="メニュー">{nav}</nav>
+    {footer_links_html(rel)}
     {src_html}
     <p>{escape(footer_text) if footer_text else "試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。"}</p>
   </div>
@@ -476,26 +503,10 @@ def jsonld_event(sp, lg, m):
 
 # ---------------------------------------------------------------- builders
 
-def build_root(sport_stats):
-    cards = ""
-    for key, sp in SPORTS.items():
-        st = sport_stats.get(key)
-        if not st:
-            continue
-        chips = (f'<span class="cat">{st["leagues"]}大会</span> <span class="cat">{st["teams"]}校</span>'
-                 if st.get("form") == "meet" else
-                 f'<span class="cat">{st["leagues"]}大会</span> '
-                 f'<span class="cat">{st["teams"]}チーム</span> '
-                 f'<span class="cat">{st["matches"]}試合</span>')
-        cards += (f'<div class="digest-card sport-card"><span class="icon-tile">{icon(SPORT_ICONS.get(key, "trophy"))}</span>'
-                  f'<h3><a href="{key}/index.html">{escape(sp["name"])}</a></h3>'
-                  f'<p class="cat-line">{chips}</p></div>')
-    body = ('<div class="hero"><p class="hero-kicker">College Sports</p>'
-            '<h1>大学スポーツの試合結果・日程・順位を、競技をまたいで毎日更新</h1>'
-            '<p class="hero-sub">各競技の連盟公式サイトの公開情報をもとにまとめています。</p></div>'
-            '<section><h2>掲載している競技</h2><div class="digest">' + cards + '</div></section>')
-    write_page("", page("", f"{SITE_NAME} | 大学スポーツの試合結果・日程・順位表", body,
-                        desc="大学スポーツの試合結果・日程・順位表を毎日更新。競技ごとに連盟公式サイトの公開情報をまとめています。"))
+def build_root(data):
+    """トップ。data は hub.build_all() の返り値。"""
+    from hub import pages
+    pages.build_root(data)
 
 
 def group_bases(sp, leagues):
@@ -863,10 +874,15 @@ a:hover { color:var(--accent-dark); }
 .icon { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; }
 .icon-tile { display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:10px; background:var(--accent-soft); color:var(--accent-dark); margin-bottom:.5rem; }
 .icon-tile .icon { width:1.3rem; height:1.3rem; }
-.global-nav { display:flex; gap:.2rem; overflow-x:auto; margin-left:auto; }
+.global-nav { display:flex; gap:.2rem; margin-left:auto; }
 .global-nav a { color:var(--navy); text-decoration:none; font-size:.85rem; font-weight:600;
   padding:.35em .7em; border-radius:6px; white-space:nowrap; border-bottom:2px solid transparent; }
 .global-nav a:hover { border-bottom-color:var(--accent); }
+.global-nav a[aria-current] { background:var(--accent-soft); }
+@media (max-width:600px){
+  .global-nav { display:grid; grid-template-columns:repeat(3, 1fr); width:100%; margin-left:0; }
+  .global-nav a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:.2em; }
+}
 .league-nav { background:var(--navy); }
 .league-nav-inner { max-width:960px; margin:0 auto; padding:.3rem 1rem; display:flex;
   gap:.15rem; align-items:center; overflow-x:auto; }
@@ -941,6 +957,31 @@ td.wrap { white-space:normal; }
 .footer-nav { display:flex; gap:1rem; margin:.2rem 0 .8rem; flex-wrap:wrap; }
 .footer-nav a, .site-footer a { color:#c3d1e0; text-decoration:none; }
 .site-footer p a { text-decoration:underline; }
+[hidden] { display:none !important; }
+.digest { grid-template-columns:repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.res-list { list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; }
+.res-list li { padding:.6rem .9rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.res-list li:last-child { border-bottom:none; }
+.res-meta { margin:0; font-size:.75rem; color:var(--sub); }
+.res-main { margin:.15rem 0 0; font-size:.9rem; }
+.res-score { display:inline-block; font-weight:700; color:var(--navy); margin:0 .5em; white-space:nowrap; }
+.filters { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin:1rem 0; font-size:.85rem; }
+.filters label { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; max-width:100%; }
+.filters .note { margin:0; width:100%; }
+select, input[type=search] { font:inherit; font-size:1rem; padding:.35em .5em; border:1px solid var(--line);
+  border-radius:8px; background:var(--surface); color:var(--ink); max-width:100%; min-height:40px; }
+.search { margin:1rem 0 .4rem; }
+.search label { display:block; font-weight:700; font-size:.85rem; }
+.search-row { display:flex; gap:.5rem; max-width:30rem; }
+.search-row input { flex:1; min-width:0; }
+button.cta { font-family:inherit; border:none; cursor:pointer; min-height:40px; }
+.sub-button { font:inherit; font-size:.85rem; padding:.4em .9em; min-height:40px; border:1px solid var(--line);
+  border-radius:8px; background:var(--surface); color:var(--navy); cursor:pointer; }
+.sub-button:disabled { color:var(--sub); cursor:default; }
+.pick-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+.link-row { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.85rem; }
+@media (max-width:600px){ .team-list { columns:1; } }
 """
 
 
@@ -950,6 +991,8 @@ def write_assets_and_sitemap():
     for name in ["ogp.png"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
         if (ASSETS / name).exists():
             shutil.copy(ASSETS / name, SITE / "assets" / name)
+    for f in sorted(ASSETS.glob("*.js")):
+        shutil.copy(f, SITE / "assets" / f.name)
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
     today = date.today().isoformat()
     urls = "".join(f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in _sitemap)
@@ -959,6 +1002,15 @@ def write_assets_and_sitemap():
         encoding="utf-8")
     (SITE / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE}sitemap.xml\n", encoding="utf-8")
+
+
+def build_extra(stats):
+    """読みもの・部の紹介。モジュールがあるときに呼ぶ。"""
+    from importlib import import_module
+    from importlib.util import find_spec
+    for name in ("generate_articles", "generate_clubs"):
+        if find_spec(name):
+            import_module(name).build_all(sys.modules[__name__], stats)
 
 
 def main():
@@ -988,7 +1040,9 @@ def main():
                         "matches": sum(len(lg["matches"]) for lg in leagues)}
         print(f"{sport}: {len(leagues)}大会 / {len(reg)}チーム(性別別) / "
               f"{stats[sport]['matches']}試合 / 大学ページ{n_teams}")
-    build_root(stats)
+    build_extra(stats)
+    import hub
+    build_root(hub.build_all(sys.modules[__name__], stats))
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")
 
