@@ -8,6 +8,7 @@
 SITE_BASE = "https://sports.tunakare.jp/"   # 本番のURL
 SITE_NAME = "ツナカレ大学スポーツ"            # サイト名(2026-12-28 決定)
 GA_MEASUREMENT_ID = "G-4VZD784MP6"                       # 空ならGA4タグを出さない
+SHOW_CLUBS = False   # 部の自己紹介(/clubs/)のページと入口を出すか
 
 # ---- 就活相談の帯（大学ページの末尾にだけ置く） ----
 SHUKATSU_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"

@@ -20,7 +20,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
+from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
 from icons import icon  # noqa: E402
 from mania_names import is_joint  # noqa: E402
@@ -226,7 +226,7 @@ def footer_links_html(rel):
     sports = "".join(f'<a href="{rel}{k}/index.html">{escape(v["name"])}</a>' for k, v in SPORTS.items()
                      if any((DATA / k).glob("*/*/meta.json")))
     entries = (f'<a href="{rel}index.html">トップ</a><a href="{rel}find/index.html">大学を探す</a>'
-               f'<a href="{rel}clubs/index.html">部の紹介</a>')
+               + (f'<a href="{rel}clubs/index.html">部の紹介</a>' if SHOW_CLUBS else ""))
     return (f'<nav class="footer-nav" aria-label="競技">{sports}</nav>'
             f'<nav class="footer-nav" aria-label="入口">{entries}</nav>')
 
@@ -1091,7 +1091,7 @@ def build_extra(stats):
     """読みもの・部の紹介。モジュールがあるときに呼ぶ。"""
     from importlib import import_module
     from importlib.util import find_spec
-    for name in ("generate_articles", "generate_clubs"):
+    for name in ("generate_articles",) + (("generate_clubs",) if SHOW_CLUBS else ()):
         if find_spec(name):
             import_module(name).build_all(sys.modules[__name__], stats)
 

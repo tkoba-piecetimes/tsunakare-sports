@@ -4,7 +4,7 @@ import json
 from datetime import date
 from html import escape
 
-from config import SITE_NAME, SPORTS
+from config import SHOW_CLUBS, SITE_NAME, SPORTS
 from icons import icon
 
 from . import records, store, universities
@@ -292,6 +292,8 @@ def build_root(data):
     entries = [("find/index.html", "高校生の大学選び", "競技・地域・男女・部から運動部を探します。"),
                ("clubs/index.html", "部の紹介", "大学の部の紹介ページの一覧です。"),
                ("my-team/index.html", "マイチーム", "登録した大学の結果をまとめて確認します。")]
+    if not SHOW_CLUBS:
+        entries = [e for e in entries if not e[0].startswith("clubs/")]
     body += ('<section><h2>目的から探す</h2><div class="digest">' + "".join(
         f'<div class="digest-card"><h3><a href="{h}">{t}</a></h3><p class="note">{d}</p></div>'
         for h, t, d in entries) + '</div></section>' + script("", "hub.js"))
