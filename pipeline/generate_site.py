@@ -1105,6 +1105,7 @@ STYLE += """
   .global-nav { width:100%; margin-left:0; overflow-x:auto; padding-bottom:.2rem; }
   .global-nav a { flex:none; }
 }
+@media(max-width:400px) { .home-dashboard .home-intro h1 { font-size:1.45rem; } }
 /* 共通の読みやすさとトップの情報設計 */
 :root { --ink:#14253b; --sub:#495c70; --line:#d5dfe9; --bg:#f3f6f9; }
 body { font-size:16px; }
@@ -1120,6 +1121,7 @@ h2 { font-size:clamp(1.25rem, 2.1vw, 1.65rem); }
 .home-intro { background:var(--navy); color:#fff; padding:clamp(1.25rem, 3vw, 2.5rem); border-radius:18px; }
 .home-kicker { font-size:.74rem; font-weight:800; letter-spacing:.14em; color:var(--accent-dark); margin:0 0 .3rem; }
 .home-intro .home-kicker { color:#a8e8ff; }
+.home-intro h1 span { display:block; }
 .home-intro h1 { color:#fff; margin:.2rem 0 .65rem; font-weight:800; }
 .home-intro-copy > p:last-child { color:#d9e8f6; max-width:48rem; margin:.3rem 0 1.1rem; }
 .home-search { max-width:38rem; }

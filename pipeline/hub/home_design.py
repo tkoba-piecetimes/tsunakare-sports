@@ -15,7 +15,7 @@ def build_root(data):
   <section class="home-intro" aria-labelledby="home-title">
     <div class="home-intro-copy">
       <p class="home-kicker">COLLEGE SPORTS DATA</p>
-      <h1 id="home-title">大学スポーツの試合結果・日程・順位</h1>
+      <h1 id="home-title"><span>大学スポーツの</span><span>試合結果・日程・順位</span></h1>
       <p>競技をまたいで、応援する大学の情報を探せます。各連盟の公開情報をもとに掲載しています。</p>
     </div>
     <figure class="home-photo">
