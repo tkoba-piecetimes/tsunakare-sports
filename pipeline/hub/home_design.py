@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""大学スポーツのトップ。結果確認、大学検索、再訪の入口をまとめる。"""
+from datetime import date
+from html import escape
+
+from config import SHOW_CLUBS, SITE_NAME
+from . import pages, records, store
+
+
+def build_root(data):
+    upcoming = store.scheduled_items(data, date.today().isoformat())[:4]
+    latest = store.latest_across(data, n=4, per_sport=2)
+    body = f"""
+<div class="home-dashboard">
+  <section class="home-intro" aria-labelledby="home-title">
+    <div class="home-intro-copy">
+      <p class="home-kicker">COLLEGE SPORTS DATA</p>
+      <h1 id="home-title">大学スポーツの試合結果・日程・順位</h1>
+      <p>競技をまたいで、応援する大学の情報を探せます。各連盟の公開情報をもとに掲載しています。</p>
+    </div>
+    <form class="home-search" action="universities/index.html" method="get" role="search">
+      <label for="home-q">大学名で探す</label>
+      <div class="search-row"><input id="home-q" type="search" name="q" placeholder="例：早稲田" autocomplete="off">
+      <button type="submit" class="cta">大学を検索</button></div>
+      <a href="universities/index.html">大学の一覧を見る</a>
+    </form>
+    <div class="home-shortcuts" aria-label="すぐに探す">
+      <a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
+      <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a>
+    </div>
+  </section>
+  <div class="home-scoreboard">
+    <section id="home-results" class="home-panel"><div class="home-section-head">
+      <div><p class="home-kicker">RESULTS</p><h2>直近の試合結果</h2></div>
+      <a href="results/index.html">すべて見る <span aria-hidden="true">→</span></a></div>
+"""
+    body += (pages.result_list(data, latest, "") if latest else
+             '<p class="note">日付のある結果はまだありません。競技のページで確認できます。</p>')
+    body += """
+    </section>
+    <section id="home-schedule" class="home-panel"><div class="home-section-head">
+      <div><p class="home-kicker">SCHEDULE</p><h2>今後の予定</h2></div></div>
+"""
+    body += (pages.result_list(data, upcoming, "") if upcoming else
+             '<p class="note">現在、日付のある予定は掲載されていません。</p>')
+    body += """
+    </section>
+  </div>
+  <section id="home-sports"><div class="home-section-head">
+    <div><p class="home-kicker">SPORTS</p><h2>競技から探す</h2></div>
+    <a href="sports/index.html">競技一覧 <span aria-hidden="true">→</span></a></div>
+"""
+    body += pages.sport_cards(data, "")
+    body += "</section>"
+    purposes = [("find/index.html", "高校生の大学選び", "競技や地域から大学の運動部を探す。"),
+                ("my-team/index.html", "マイチーム", "応援する大学を登録して結果をまとめて見る。")]
+    if SHOW_CLUBS:
+        purposes.append(("clubs/index.html", "部の紹介", "大学の部の紹介ページを見る。"))
+    body += ('<section><div class="home-section-head"><div><p class="home-kicker">EXPLORE</p>'
+             '<h2>目的から探す</h2></div></div><div class="digest">' + "".join(
+        f'<div class="digest-card"><h3><a href="{href}">{title} →</a></h3><p>{desc}</p></div>'
+        for href, title, desc in purposes) + '</div></section>')
+    picks = records.highlights(data, 3)
+    if picks:
+        cards = "".join(
+            f'<div class="digest-card"><p class="cat-line"><span class="cat">{escape(data.sport_name(p["sport"]))}</span> '
+            f'{p["year"]}年度</p><h3><a href="records/{p["sport"]}/index.html">{escape(p["title"])}</a></h3>'
+            f'<p>{escape(p["text"])}</p></div>' for p in picks)
+        body += ('<section><div class="home-section-head"><div><p class="home-kicker">RECORDS</p>'
+                 '<h2>数字で見る名勝負</h2></div><a href="records/index.html">記録一覧 →</a></div>'
+                 f'<div class="digest">{cards}</div><p class="note">当サイト掲載分の集計で、公式記録ではありません。</p></section>')
+    articles = pages._latest_articles(3)
+    if articles:
+        body += ('<section><div class="home-section-head"><div><p class="home-kicker">GUIDES</p>'
+                 '<h2>観戦に役立つ読みもの</h2></div><a href="articles/index.html">一覧を見る →</a></div>'
+                 '<div class="digest">' + "".join(pages._article_card(a) for a in articles) + '</div></section>')
+    body += """
+  <section class="home-next"><div class="home-section-head"><div><p class="home-kicker">TSUNAKARE</p>
+    <h2>部活の次の一歩を、ツナカレで</h2></div></div>
+    <div class="home-cta-grid">
+      <div><span class="pr-badge">PR</span><h3>学生向けの就活情報</h3>
+        <p>体育会・学生団体の学生に向けた就活情報や相談はこちら。</p>
+        <a class="cta" data-cta="shukatsu" data-position="home" href="https://shukatsu.tunakare.jp/?utm_source=sports_home&amp;utm_medium=referral">ツナカレ就活を見る →</a></div>
+      <div><span class="pr-badge">PR</span><h3>部活と企業をつなぐツナカレ</h3>
+        <p>部活動・学生団体と企業をつなぐプラットフォームです。</p>
+        <a class="cta" data-cta="platform" data-position="home" href="https://tunakare.jp/?utm_source=sports_home&amp;utm_medium=referral">ツナカレを見る →</a></div>
+    </div>
+  </section>
+</div>
+""" + pages.script("", "hub.js")
+    gs = data.gs
+    gs.write_page("", gs.page("", f"{SITE_NAME} | 大学スポーツの試合結果・日程・順位表", body,
+                              desc="大学スポーツの試合結果・日程・順位表を大学名や競技から探せます。"))

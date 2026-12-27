@@ -1,0 +1,37 @@
+name: Validate site changes
+
+on:
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "assets/**"
+      - "data/**"
+      - ".github/workflows/validate-site.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pykakasi pymupdf pdfplumber openpyxl
+      - name: Generate from checked-in data
+        run: python pipeline/generate_site.py
+      - name: Check links and wording
+        run: python pipeline/check_site.py
+      - name: Check home navigation and CTA
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          home = Path("site/index.html").read_text(encoding="utf-8")
+          for item in ('id="home-q"', 'id="home-results"', 'id="home-schedule"',
+                       'id="home-sports"', 'data-cta="shukatsu"',
+                       'data-cta="platform"', 'find/index.html', 'my-team/index.html'):
+              assert item in home, item
+          PY
