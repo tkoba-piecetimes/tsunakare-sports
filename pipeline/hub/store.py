@@ -4,8 +4,9 @@ import re
 from html import escape
 
 from config import SPORTS
+from mania_names import is_joint, is_placeholder
 
-NOT_UNIVERSITY = ("合同", "混成", "学連選抜")
+NOT_UNIVERSITY = ("合同", "混成", "学連選抜", "高校")
 
 # 出場しているリーグの地域。大会のグループ名・大会名・連盟名の順に見る。
 REGION_WORDS = [
@@ -25,7 +26,13 @@ _DIGITS = str.maketrans("０１２３４５６７８９一二三四五六七八�
 
 
 def is_university(name):
-    return not any(w in name for w in NOT_UNIVERSITY)
+    """大学ごとのページ・大学選び・マイチームに載せる名称か。合同・混成・高校・未定の枠は除く。"""
+    return not (is_placeholder(name) or is_joint(name) or any(w in name for w in NOT_UNIVERSITY))
+
+
+def team_display(name):
+    """対戦の表示に使う名称。大学が決まっていない枠は「対戦校未定」。"""
+    return "対戦校未定" if is_placeholder(name) else name
 
 
 def region_of(meta):
@@ -70,15 +77,13 @@ class Comp:
         self.teams = raw.get("teams") or []
         self.year = self.meta["season_year"] if kind == "league" else self.meta["year"]
         self.name = self.meta.get("name") or self.meta.get("label")
+        self.computed = bool(self.meta.get("standings_computed"))   # 順位は編集部の集計（参考）
         self.path = f"{sport}/{self.code}/"
 
     @property
     def mania_url(self):
         return self.meta.get("mania_url")
 
-    def match_url(self, m):
-        """外部の試合ページがあればその URL、無ければサイト内の試合ページ（site/ 直下からの相対）。"""
-        return m.get("mania_url") or self.mania_url or f"{self.path}matches/{m['id']}/index.html"
 
     @property
     def url(self):
@@ -102,6 +107,25 @@ class Data:
     def uni(self, name):
         return self.unis.setdefault(name, {"name": name, "entries": [], "matches": [], "pages": {}})
 
+    def match_url(self, comp, m):
+        """試合のリンク先（外部の URL か site/ 直下からの相対）。無ければ None。"""
+        return self.gs.match_href({"meta": comp.meta}, m, comp.path) if comp.path else None
+
+    def score_link(self, rel, comp, m, text, cls=""):
+        url = self.match_url(comp, m)
+        attr = f' class="{cls}"' if cls else ""
+        if not url:
+            return f"<span{attr}>{text}</span>"
+        if not url.startswith(("https://", "http://")) and not url.endswith(".html"):
+            url += "index.html"
+        return f'<a{attr} href="{self.href(rel, url)}">{text}</a>'
+
+    def team(self, rel, name):
+        return self.uni_link(rel, team_display(name))
+
+    def gender_label(self, sport, gender):
+        return self.gs.gender_word(SPORTS[sport], gender)
+
     def href(self, rel, url):
         return escape(url) if url.startswith(("https://", "http://")) else rel + escape(url)
 
@@ -121,6 +145,12 @@ def load(gs, stats):
             _load_meet_sport(data, generate_meet, sport)
         else:
             _load_league_sport(data, gs, sport)
+    # 大学は出場校の一覧・順位表・大会の表から集める。試合はその大学に結び付ける。
+    for c in data.comps:
+        for m in c.matches:
+            for name in (m["home"], m["away"]):
+                if name in data.unis:
+                    data.unis[name]["matches"].append((c, m))
     _assign_slugs(data, generate_meet)
     return data
 
@@ -146,7 +176,7 @@ def _load_league_sport(data, gs, sport):
         data.comps.append(c)
         g = c.meta["gender"]
         by_team = {x["team"]: x for x in c.standings}
-        names = list(dict.fromkeys([*c.teams, *by_team, *(t for m in c.matches for t in (m["home"], m["away"]))]))
+        names = list(dict.fromkeys([*c.teams, *by_team]))
         for name in names:
             if not is_university(name):
                 continue
@@ -159,13 +189,10 @@ def _load_league_sport(data, gs, sport):
             u["entries"].append({
                 "sport": sport, "gender": g, "comp": c, "rank": rank,
                 "inferred": bool(st and st.get("rank_inferred")),
+                "reference": c.computed,
                 "record": _record(st, c.matches, name, gs.result_for),
                 "label": c.name, "division": division_of(c.meta.get("label"), c.name),
             })
-        for m in c.matches:
-            for name in (m["home"], m["away"]):
-                if is_university(name):
-                    data.uni(name)["matches"].append((c, m))
 
 
 def _load_meet_sport(data, gm, sport):
@@ -185,7 +212,7 @@ def _load_meet_sport(data, gm, sport):
                 short = c.meta.get("short") or c.name
                 u["entries"].append({
                     "sport": sport, "gender": t.get("gender") or "記載なし", "comp": c, "rank": r.get("rank"),
-                    "inferred": False, "record": gm.result_cell(c.meta, r) or "記載なし",
+                    "inferred": False, "reference": False, "record": gm.result_cell(c.meta, r) or "記載なし",
                     "label": f'{short} {t.get("label") or ""}'.strip(),
                     "division": division_of(t.get("division"), t.get("label"), c.meta.get("label")),
                 })

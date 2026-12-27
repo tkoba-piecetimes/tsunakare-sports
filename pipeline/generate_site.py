@@ -1123,9 +1123,10 @@ def main():
                         "matches": sum(len(lg["matches"]) for lg in leagues)}
         print(f"{sport}: {len(leagues)}大会 / {len(reg)}チーム(性別別) / "
               f"{stats[sport]['matches']}試合 / 大学ページ{n_teams}")
-    build_extra(stats)
     import hub
-    build_root(hub.build_all(sys.modules[__name__], stats))
+    data = hub.build_all(sys.modules[__name__], stats)
+    build_extra(stats)   # 大学・試合結果のページがある状態で呼ぶ（本文からリンクする）
+    build_root(data)
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")
 

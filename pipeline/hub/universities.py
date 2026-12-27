@@ -32,7 +32,7 @@ def recent_matches(u, n=5):
 def rank_label(e):
     if e["rank"] is None:
         return "記載なし"
-    return f'{e["rank"]}位' + ("※" if e["inferred"] else "")
+    return f'{e["rank"]}位' + ("（参考）" if e["reference"] else "※" if e["inferred"] else "")
 
 
 def sorted_entries(data, u):
@@ -65,7 +65,8 @@ def build_page(data, name, u, members):
     rel = "../../"
     entries = sorted_entries(data, u)
     sports = list(dict.fromkeys(e["sport"] for e in entries))
-    firsts = [e for e in entries if e["rank"] == 1 and not e["inferred"]]
+    firsts = [e for e in entries if e["rank"] == 1 and not e["inferred"] and not e["reference"]
+              and "予選" not in e["label"]]
     body = (f'<h1>{escape(name)} 体育会の成績</h1>'
             f'<p class="lead">当サイトに掲載している{len(sports)}競技の順位と勝敗を、年度ごとにまとめています。</p>'
             '<p class="note">この一覧は当サイトに掲載している競技の範囲で、大学の全運動部ではありません。</p>'
@@ -74,7 +75,8 @@ def build_page(data, name, u, members):
     body += f'<p class="cat-line"><span class="cat">掲載{len(sports)}競技</span></p>'
     if firsts:
         items = "".join(
-            f'<li>{escape(data.sport_name(e["sport"]))} {"" if e["gender"] in e["label"] else escape(e["gender"]) + " "}'
+            f'<li>{escape(data.sport_name(e["sport"]))} '
+            f'{"" if e["gender"] in e["label"] else escape(data.gender_label(e["sport"], e["gender"])) + " "}'
             f'{escape(e["label"])}（{e["comp"].year}年度）</li>'
             for e in firsts)
         body += (f'<section><h2>公式順位が1位の大会（{len(firsts)}件）</h2>'
@@ -83,15 +85,19 @@ def build_page(data, name, u, members):
     for sport in sports:
         es = [e for e in entries if e["sport"] == sport]
         rows = "".join(
-            f'<tr><td>{escape(e["gender"])}</td><td><a href="{data.href(rel, e["comp"].mania_url or e["comp"].url)}">'
+            f'<tr><td>{escape(data.gender_label(sport, e["gender"]) or "—")}</td><td><a href="{rel}{e["comp"].url}">'
             f'{escape(e["label"])}</a></td><td>{e["comp"].year}年度</td><td class="rank">{rank_label(e)}</td>'
             f'<td>{escape(e["record"])}</td></tr>' for e in es)
         heading = "勝敗" if all(e["comp"].kind == "league" for e in es) else "勝敗・得点・記録"
         links = " ".join(
-            f'<a href="{rel}{href}">{escape(data.sport_name(sport))}{(" " + g) if g else ""}の大学ページ</a>'
+            f'<a href="{rel}{href}">{escape(data.sport_name(sport))}'
+            f'{(" " + data.gender_label(sport, g)).rstrip() if g else ""}の大学ページ</a>'
             for (s, g), href in sorted(u["pages"].items()) if s == sport)
         note = ('<p class="note">※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。</p>'
                 if any(e["inferred"] for e in es) else "")
+        if any(e["reference"] and e["rank"] is not None for e in es):
+            note += ('<p class="note">（参考）を付けた順位は、公式サイトの試合結果から編集部が集計したものです。'
+                     '確定した順位は連盟の公式サイトでご確認ください。</p>')
         body += (f'<section><h2>{escape(data.sport_name(sport))}</h2><div class="tbl"><table><thead><tr><th>男女</th>'
                  f'<th>大会</th><th>年度</th><th>順位</th><th>{heading}</th></tr></thead><tbody>{rows}</tbody></table></div>'
                  f'{note}<p class="link-row">{links}</p></section>')
@@ -118,13 +124,15 @@ def build_page(data, name, u, members):
 
 
 def write_json(data, name, u):
-    rows = [{"sport": data.sport_name(e["sport"]), "gender": e["gender"], "comp": e["label"],
+    rows = [{"sport": data.sport_name(e["sport"]), "gender": data.gender_label(e["sport"], e["gender"]) or "—",
+             "comp": e["label"],
              "year": e["comp"].year, "rank": rank_label(e), "record": e["record"],
-             "href": e["comp"].mania_url or e["comp"].url} for e in sorted_entries(data, u)]
+             "href": e["comp"].url} for e in sorted_entries(data, u)]
     year, recent = recent_matches(u)
     results = [{"date": data.gs.date_jp(x["date"]), "sport": data.sport_name(x["sport"]), "comp": x["comp"].name,
-                "text": f'{x["m"]["home"]} {x["m"]["home_score"]} - {x["m"]["away_score"]} {x["m"]["away"]}',
-                "href": x["comp"].match_url(x["m"])} for x in recent]
+                "text": f'{store.team_display(x["m"]["home"])} {x["m"]["home_score"]} - {x["m"]["away_score"]}'
+                        f'{data.gs.pk_text(x["m"])} {store.team_display(x["m"]["away"])}',
+                "href": data.match_url(x["comp"], x["m"]) or ""} for x in recent]
     (data.gs.SITE / "data" / "universities" / f'{u["slug"]}.json').write_text(
         json.dumps({"name": name, "slug": u["slug"], "rows": rows, "recent": results, "recentYear": year},
                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

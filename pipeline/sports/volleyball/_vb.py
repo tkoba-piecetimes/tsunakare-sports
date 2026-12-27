@@ -106,6 +106,20 @@ CHAR_FIX = str.maketrans({"館": "舘", "鴎": "鷗", "學": "学"})
 OFFICIAL_FIX = {"國學院大學": "國學院大學"}
 
 
+# 3部以下の星取表の見出しで省略されている名称。同じ連盟のほかの表の表記にそろえる。
+# 同じ大学でも別チームとして同時に出ているもの（野田と神楽坂、帝京大学と帝京大学宇都宮、
+# 日本ウェルネスと日本ウェルネス東京）は、別の名称のままにする。
+HEADING_NAMES = {
+    "白鷗大": "白鷗大学", "帝京宇都宮": "帝京大学宇都宮",
+    "東京理科野田": "東京理科大学野田", "東京理科神楽坂": "東京理科大学神楽坂",
+}
+
+
+def heading_name(s: str) -> str:
+    s = s.translate(CHAR_FIX)
+    return HEADING_NAMES.get(s, s)
+
+
 def canon(s: str) -> str:
     return nfkc(s).replace(" ", "").replace("　", "").translate(CHAR_FIX)
 

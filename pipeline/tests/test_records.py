@@ -83,6 +83,22 @@ class Streaks(unittest.TestCase):
         self.assertEqual((out[("男子", "A")], out[("女子", "A")]), (1, 1))
 
 
+class MarginalData(unittest.TestCase):
+    def test_reversed_duplicate_is_removed(self):
+        ms = [match("A", "B", 9, 10), match("A", "B", 10, 9), match("C", "D", 3, 1), match("C", "D", 3, 1)]
+        self.assertEqual([m["home"] for m in r.drop_reversed(ms)], ["C", "C"])
+
+    def test_pk_counts_as_win_and_overdue_match_excludes_team(self):
+        pk = [match("A", "B", 1, 1, pk=[5, 4])]
+        self.assertEqual(r.win_streaks(pk)[("男子", "A")], 1)
+        ms = [match("A", "B", 2, 1), match("A", "C", None, None, "2026-09-05", status="scheduled")]
+        self.assertNotIn(("男子", "A"), r.win_streaks(ms, today="2026-12-01"))
+
+    def test_winner_gap_when_fewer_points_rank_higher(self):
+        rows = [{"rank": 1, "team": "A", "points": 42}, {"rank": 2, "team": "B", "points": 151}]
+        self.assertEqual(r.winner_gap(rows), (["A"], 42, 109))
+
+
 class Standings(unittest.TestCase):
     def test_unbeaten(self):
         st = [{"team": "A", "wins": 3, "losses": 0, "draws": 0}, {"team": "B", "wins": 3, "losses": 0, "draws": 1},

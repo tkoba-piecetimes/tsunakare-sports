@@ -7,7 +7,7 @@ from html import escape
 from config import SITE_NAME, SPORTS
 from icons import icon
 
-from . import records, store
+from . import records, store, universities
 
 FIND_LIMIT = 900_000     # 大学選びの表をHTMLに入れる上限（バイト）。超えたら JSON を読み込む形にする。
 RESULT_LIMIT = 200
@@ -44,12 +44,12 @@ def result_row(data, x, rel):
                 f'<a href="{href}">大会の成績</a></p>')
     else:
         if m["status"] == "played":
-            score = f'{m["home_score"]} - {m["away_score"]}' + (" " + gs.mark_html("△") if gs.is_draw(m) else "")
+            score = (f'{m["home_score"]} - {m["away_score"]}' + gs.pk_text(m)
+                     + (" " + gs.mark_html("△") if gs.is_draw(m) else ""))
         else:
             score = escape(f'{m.get("time") or ""} 予定'.strip())
-        main = (f'<p class="res-main">{data.uni_link(rel, m["home"])} '
-                f'<a class="res-score" href="{data.href(rel, c.match_url(m))}">{score}</a> '
-                f'{data.uni_link(rel, m["away"])}</p>')
+        main = (f'<p class="res-main">{data.team(rel, m["home"])} '
+                f'{data.score_link(rel, c, m, score, "res-score")} {data.team(rel, m["away"])}</p>')
     return f'<li data-sport="{x["sport"]}">{head}{main}</li>'
 
 
@@ -159,9 +159,10 @@ def find_rows(data):
 
 def find_cells(data, r):
     e = r["entry"]
-    rank = "記載なし" if e["rank"] is None else f'{e["rank"]}位' + ("※" if e["inferred"] else "")
+    rank = universities.rank_label(e)
     region = "全国大会のみ" if r["national_only"] else r["region"]
-    return [r["name"], f'{data.sport_name(r["sport"])} {r["gender"]}', region, e["label"], e["division"], rank,
+    sport = f'{data.sport_name(r["sport"])} {data.gender_label(r["sport"], r["gender"])}'.strip()
+    return [r["name"], sport, region, e["label"], e["division"], rank,
             f'{e["comp"].year}年度']
 
 
@@ -206,7 +207,7 @@ def build_find(data):
     body = ('<h1>大学の運動部を探す（高校生の大学選び）</h1>'
             f'<p class="lead">当サイトに掲載している大会の記録から、{len(rows)}件を競技・地域・男女・部で絞り込めます。</p>'
             '<p class="note">地域は大学の所在地ではなく、出場しているリーグの地域です。部が大会名から読み取れないものは「記載なし」です。'
-            '「全国大会のみ」は、当サイトの掲載分では地域の大会の記録がない大学です。※は編集部が推定した順位です。</p>'
+            '「全国大会のみ」は、当サイトの掲載分では地域の大会の記録がない大学です。※は編集部が推定した順位、（参考）は公式サイトの試合結果から編集部が集計した順位です。</p>'
             '<p class="note">部の募集や入試の条件は、各大学の公式サイトで確認してください。</p>'
             + filters + table + script(rel, "hub.js"))
     write(data, "find/", "高校生の大学選び 競技と所属リーグから運動部を探す", body,
@@ -253,7 +254,7 @@ def _article_card(a):
         url = url.lstrip("/")
         if url.endswith("/"):
             url += "index.html"
-    desc = a.get("desc") or a.get("description") or ""
+    desc = a.get("summary") or a.get("desc") or ""
     return (f'<div class="digest-card"><h3><a href="{escape(url)}">{escape(a["title"])}</a></h3>'
             + (f'<p class="note">{escape(desc)}</p>' if desc else "") + "</div>")
 

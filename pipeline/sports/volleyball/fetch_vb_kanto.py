@@ -220,7 +220,7 @@ def fetch_lower(f, season_label, url, order_base):
         try:
             star = _vb.parse_hoshitori_lower(f.get_bytes(u))
             for i, nm in enumerate(star["names"]):
-                star["names"][i] = nm.translate(_vb.CHAR_FIX)
+                star["names"][i] = _vb.heading_name(nm)
             standings, matches, warns = _vb.combine_lower(star, YEAR)
         except Exception as e:  # noqa: BLE001
             print(f"  [skip] {code} ({sex}{div}部{blk or ''} {season_label}): 読み取れないため載せません: {e}")

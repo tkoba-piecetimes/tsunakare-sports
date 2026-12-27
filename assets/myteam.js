@@ -89,6 +89,7 @@
   }
 
   function link(text, href) {
+    if (!href) { return make('span', text); }
     var a = make('a', text);
     if (/^https:\/\//.test(href)) { a.href = href; a.rel = 'noopener'; }
     else if (/^[a-z0-9]/.test(href) && href.indexOf(':') < 0) { a.href = base + href; }

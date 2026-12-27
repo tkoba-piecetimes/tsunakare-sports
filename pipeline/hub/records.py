@@ -6,6 +6,7 @@
 """
 import re
 from collections import defaultdict
+from datetime import date
 from html import escape
 
 from config import SPORTS
@@ -89,15 +90,42 @@ def _clock(t):
     return (int(h), mm) if h.isdigit() else None
 
 
-def win_streaks(matches):
+def drop_reversed(matches):
+    """同じ日・同じ組み合わせでスコアが左右逆の重複は、どちらが正しいか分からないので両方除く。"""
+    def key(m):
+        return (m.get("date"), m.get("gender"), frozenset((m["home"], m["away"])))
+
+    def points(m):
+        return {m["home"]: m["home_score"], m["away"]: m["away_score"]}
+
+    groups = defaultdict(list)
+    for m in scored(matches):
+        if m.get("date"):
+            groups[key(m)].append(m)
+    bad = set()
+    for ms in groups.values():
+        for i, a in enumerate(ms):
+            for b in ms[i + 1:]:
+                h, w = a["home"], a["away"]
+                p, q = points(a), points(b)
+                if p[h] != p[w] and p[h] == q[w] and p[w] == q[h]:
+                    bad.update((id(a), id(b)))
+    return [m for m in matches if id(m) not in bad]
+
+
+def win_streaks(matches, today=None):
     """同じ性別・同じ大学の連勝。渡した試合（同一年度）に日付のない試合を含む大学は数えない。
 
     同じ日に勝ちと勝ち以外があり、開始時刻で順番が決まらない大学も数えない。
+    予定日を過ぎて結果の記載がない試合がある大学も数えない。引き分けは PK戦の結果があればそれで勝敗を付ける。
     返り値は {(gender, 大学): 最長の連勝数}。
     """
+    today = today or date.today().isoformat()
     by_team = defaultdict(list)
     for m in matches:
-        if m.get("status") in ("scheduled", "cancelled"):
+        if m.get("status") == "cancelled":
+            continue
+        if m.get("status") == "scheduled" and (not m.get("date") or m["date"] >= today):
             continue
         for side in ("home", "away"):
             by_team[(m.get("gender"), m[side])].append((m, side))
@@ -108,6 +136,8 @@ def win_streaks(matches):
         seq, days = [], defaultdict(list)
         for m, side in items:
             mine, other = m[f"{side}_score"], m["away_score" if side == "home" else "home_score"]
+            if mine == other and m.get("pk"):
+                mine, other = m["pk"] if side == "home" else m["pk"][::-1]
             days[m["date"]].append((_clock(m.get("time")), mine > other))
         ambiguous = False
         for day in sorted(days):
@@ -148,9 +178,10 @@ def winner_gap(rows):
         if len(firsts) > 1:
             gap = 0
         elif rest:
-            gap = round(top - max(rest), 2)
-            if gap < 0:          # 順位が得点の順でない表では差を出さない
-                gap = None
+            if max(rest) <= top:          # 得点が多いほうが上位
+                gap = round(top - max(rest), 2)
+            elif min(rest) >= top:        # 得点が少ないほうが上位
+                gap = round(min(rest) - top, 2)
     return [r["team"] for r in firsts], top, gap
 
 
@@ -182,7 +213,7 @@ def year_matches(data, sport, year):
     for c in data.comps_of(sport, year):
         if c.kind == "league":
             out.extend(dict(m, gender=c.meta["gender"], comp=c.code) for m in c.matches)
-    return out
+    return drop_reversed(out)
 
 
 def meet_titles(data, sport):
@@ -263,12 +294,12 @@ class _Ctx:
 
     def cells(self, m):
         c, gs = self.comps[m["comp"]], self.data.gs
+        score = f'{m["home_score"]} - {m["away_score"]}' + gs.pk_text(m)
         return (f'<td>{escape(gs.date_jp(m["date"]) if m.get("date") else "記載なし")}</td>'
                 f'<td><a href="{self.rel}{c.url}">{escape(c.name)}</a></td>'
-                f'<td>{self.data.uni_link(self.rel, m["home"])}</td>'
-                f'<td class="score"><a href="{self.data.href(self.rel, c.match_url(m))}">'
-                f'{m["home_score"]} - {m["away_score"]}</a></td>'
-                f'<td>{self.data.uni_link(self.rel, m["away"])}</td>')
+                f'<td>{self.data.team(self.rel, m["home"])}</td>'
+                f'<td class="score">{self.data.score_link(self.rel, c, m, score)}</td>'
+                f'<td>{self.data.team(self.rel, m["away"])}</td>')
 
 
 MATCH_HEAD = ["日付", "大会", "対戦校", "スコア", "対戦校"]
@@ -326,7 +357,8 @@ def league_year(data, sport, year):
     if best >= 3:
         teams = sorted(((g, t) for (g, t), v in streaks.items() if v == best), key=lambda x: (x[0], x[1]))
         dated = sum(1 for m in ms if m.get("date"))
-        names = "".join(f"<li>{escape(g)} {data.uni_link(ctx.rel, t)}</li>" for g, t in teams[:TIE_LIMIT])
+        names = "".join("<li>" + f"{escape(data.gender_label(sport, g))} {data.uni_link(ctx.rel, t)}".strip() + "</li>"
+                        for g, t in teams[:TIE_LIMIT])
         more = f"ほか{len(teams) - TIE_LIMIT}チーム。" if len(teams) > TIE_LIMIT else ""
         body += (f'<h3>最も長い連勝（{best}連勝）</h3>'
                  f'<p class="note">対象は、{year}年度の試合すべてに試合日の記載がある{len(streaks)}チーム'
@@ -340,10 +372,11 @@ def league_year(data, sport, year):
     if perfect:
         perfect.sort(key=lambda p: (-p[0]["wins"], p[1].meta.get("order", 0)))
         rows = [f'<tr><td>{data.uni_link(ctx.rel, x["team"])}</td><td><a href="{ctx.rel}{c.url}">{escape(c.name)}</a></td>'
-                f'<td>{x["wins"]}勝</td></tr>' for x, c in perfect[:30]]
+                f'<td>{x["wins"]}勝{"（参考）" if c.computed else ""}</td></tr>' for x, c in perfect[:30]]
         more = f"勝ち数の多い順に{len(rows)}件を表示しています。" if len(perfect) > len(rows) else ""
         body += (f'<h3>全勝で終えた大学（{len(perfect)}件）</h3>'
-                 f'<p class="note">{year}年度の順位表で3勝以上・負けと引き分けのないもの。{more}</p>'
+                 f'<p class="note">{year}年度の順位表で3勝以上・負けと引き分けのないもの。（参考）は、'
+                 f'公式サイトの試合結果から編集部が集計した順位表によるものです。{more}</p>'
                  + _table(["大学", "大会", "勝敗"], rows))
     return f'<section><h2>{year}年度の記録</h2>{body}</section>'
 
@@ -363,8 +396,8 @@ def meet_year(data, sport, year):
             first_row = next(r for r in t["rows"] if r.get("rank") == 1)
             label = c.meta.get("short") or c.name
             names = "、".join(data.uni_link(rel, n) for n in firsts)
-            gap_s = "—" if c.meta.get("form") == "ekiden" else "記載なし" if gap is None else gm.fmt_pts(gap)
-            rows.append(f'<tr><td><a href="{data.href(rel, c.mania_url or c.url)}">{escape(label)}</a></td>'
+            gap_s = "—" if c.meta.get("form") in ("ekiden", "record") else "記載なし" if gap is None else gm.fmt_pts(gap)
+            rows.append(f'<tr><td><a href="{rel}{c.url}">{escape(label)}</a></td>'
                         f'<td>{escape(t.get("label") or "")}</td><td>{names}</td>'
                         f'<td class="score">{escape(gm.result_cell(c.meta, first_row) or "記載なし")}</td><td>{gap_s}</td></tr>')
             if gap is not None and gap > 0 and c.meta.get("form") != "ekiden":
@@ -378,7 +411,8 @@ def meet_year(data, sport, year):
         body += ('<h3>1位と2位の得点差</h3><ul>'
                  f'<li>最も小さい差: {gm.fmt_pts(small[0])}（{escape(small[1])} {escape(small[2])}、1位は{data.uni_link(rel, small[3])}）</li>'
                  f'<li>最も大きい差: {gm.fmt_pts(big[0])}（{escape(big[1])} {escape(big[2])}、1位は{data.uni_link(rel, big[3])}）</li>'
-                 '</ul><p class="note">得点の付け方は大会と区分で異なります。</p>')
+                 '</ul><p class="note">得点の付け方は大会と区分で異なります。得点が少ないほうが上位の大会では、'
+                 '2位の得点との差を示します。</p>')
     body += "<h3>大会ごとの1位</h3>" + _table(["大会", "区分", "1位", "得点・記録", "2位との得点差"], rows)
     return f'<section><h2>{year}年度の記録</h2>{body}</section>'
 
