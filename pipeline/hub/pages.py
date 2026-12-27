@@ -260,43 +260,5 @@ def _article_card(a):
 
 
 def build_root(data):
-    body = ('<div class="hero"><h1>大学スポーツの試合結果と順位を、競技をまたいで毎日更新</h1>'
-            '<p class="hero-sub">各競技の連盟公式サイトの公開情報を、大学ごと・競技ごとにまとめています。</p>'
-            '<form class="search" action="universities/index.html" method="get" role="search" hidden data-js>'
-            '<label for="home-q">大学を探す</label>'
-            '<span class="search-row"><input id="home-q" type="search" name="q" placeholder="大学名（例: 早稲田）">'
-            '<button type="submit" class="cta">探す</button></span></form>'
-            '<p><a href="universities/index.html">大学の一覧から探す ' + icon("arrow-right") + '</a></p></div>')
-    latest = store.latest_across(data)
-    if latest:
-        body += ('<section><h2>直近の試合結果</h2>' + result_list(data, latest, "")
-                 + '<p class="more"><a class="cta" href="results/index.html">試合結果をすべて見る '
-                 + icon("arrow-right") + '</a></p></section>')
-    upcoming = store.scheduled_items(data, date.today().isoformat())[:8]
-    if upcoming:
-        body += '<section><h2>今後の予定</h2>' + result_list(data, upcoming, "") + '</section>'
-    body += '<section><h2>競技</h2>' + sport_cards(data, "") + '</section>'
-    picks = records.highlights(data, 3)
-    if picks:
-        cards = "".join(
-            f'<div class="digest-card"><p class="cat-line"><span class="cat">{escape(data.sport_name(p["sport"]))}</span> '
-            f'<span class="cat">{p["year"]}年度</span></p><h3><a href="records/{p["sport"]}/index.html">'
-            f'{escape(p["title"])}</a></h3><p>{escape(p["text"])}</p></div>' for p in picks)
-        body += (f'<section><h2>数字で見る名勝負</h2><div class="digest">{cards}</div>'
-                 '<p class="note">当サイト掲載分の集計で、公式記録ではありません。</p>'
-                 '<p class="more"><a href="records/index.html">記録の一覧へ</a></p></section>')
-    articles = _latest_articles(3)
-    if articles:
-        body += ('<section><h2>読みもの</h2><div class="digest">' + "".join(_article_card(a) for a in articles)
-                 + '</div><p class="more"><a href="articles/index.html">読みものの一覧へ</a></p></section>')
-    entries = [("find/index.html", "高校生の大学選び", "競技・地域・男女・部から運動部を探します。"),
-               ("clubs/index.html", "部の紹介", "大学の部の紹介ページの一覧です。"),
-               ("my-team/index.html", "マイチーム", "登録した大学の結果をまとめて確認します。")]
-    if not SHOW_CLUBS:
-        entries = [e for e in entries if not e[0].startswith("clubs/")]
-    body += ('<section><h2>目的から探す</h2><div class="digest">' + "".join(
-        f'<div class="digest-card"><h3><a href="{h}">{t}</a></h3><p class="note">{d}</p></div>'
-        for h, t, d in entries) + '</div></section>' + script("", "hub.js"))
-    gs = data.gs
-    gs.write_page("", gs.page("", f"{SITE_NAME} | 大学スポーツの試合結果・日程・順位表", body,
-                              desc="大学スポーツの試合結果・日程・順位表を毎日更新。大学ごと・競技ごとに、連盟公式サイトの公開情報をまとめています。"))
+    from . import home_design
+    home_design.build_root(data)
