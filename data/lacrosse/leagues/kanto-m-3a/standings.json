@@ -1,0 +1,80 @@
+[
+ {
+  "team": "神奈川大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 1,
+  "draws": 0,
+  "games": 5,
+  "points": 12,
+  "goals_for": 34,
+  "goals_against": 31,
+  "goal_diff": 3,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京理科大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 2,
+  "draws": 0,
+  "games": 5,
+  "points": 9,
+  "goals_for": 33,
+  "goals_against": 22,
+  "goal_diff": 11,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "慶應義塾高校",
+  "rank": 3,
+  "wins": 3,
+  "losses": 2,
+  "draws": 0,
+  "games": 5,
+  "points": 9,
+  "goals_for": 27,
+  "goals_against": 20,
+  "goal_diff": 7,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "筑波大学",
+  "rank": 4,
+  "wins": 2,
+  "losses": 3,
+  "draws": 0,
+  "games": 5,
+  "points": 6,
+  "goals_for": 32,
+  "goals_against": 32,
+  "goal_diff": 0,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "上智大学",
+  "rank": 5,
+  "wins": 2,
+  "losses": 3,
+  "draws": 0,
+  "games": 5,
+  "points": 6,
+  "goals_for": 23,
+  "goals_against": 31,
+  "goal_diff": -8,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "埼玉大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 4,
+  "draws": 0,
+  "games": 5,
+  "points": 3,
+  "goals_for": 22,
+  "goals_against": 35,
+  "goal_diff": -13,
+  "win_rate_is_computed": false
+ }
+]

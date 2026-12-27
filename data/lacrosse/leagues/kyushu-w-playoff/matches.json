@@ -1,0 +1,62 @@
+[
+ {
+  "no": "2026-09-22-kitakyushu-vs-seinan-gakuin",
+  "id": "2026-09-22-kitakyushu-vs-seinan-gakuin",
+  "date": "2026-09-22",
+  "time": "10:00",
+  "venue": "オクゼン不動産フットボールスタジアム",
+  "home": "北九州市立大学",
+  "away": "西南学院大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 8,
+  "away_score": 5,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/kyushu-w/matches/2026-09-22-kitakyushu-vs-seinan-gakuin/"
+ },
+ {
+  "no": "2026-10-03-kyushu-univ-vs-kitakyushu",
+  "id": "2026-10-03-kyushu-univ-vs-kitakyushu",
+  "date": "2026-10-03",
+  "time": "10:00",
+  "venue": "平和台陸上競技場",
+  "home": "九州大学",
+  "away": "北九州市立大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 16,
+  "away_score": 5,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/kyushu-w/matches/2026-10-03-kyushu-univ-vs-kitakyushu/"
+ },
+ {
+  "no": "2026-10-03-fukuoka-vs-fukuokakyouiku",
+  "id": "2026-10-03-fukuoka-vs-fukuokakyouiku",
+  "date": "2026-10-03",
+  "time": "12:30",
+  "venue": "平和台陸上競技場",
+  "home": "福岡大学",
+  "away": "福岡教育大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 12,
+  "away_score": 11,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/kyushu-w/matches/2026-10-03-fukuoka-vs-fukuokakyouiku/"
+ },
+ {
+  "no": "2026-10-31-kyushu-univ-vs-fukuoka",
+  "id": "2026-10-31-kyushu-univ-vs-fukuoka",
+  "date": "2026-10-31",
+  "time": "11:00",
+  "venue": "平和台陸上競技場",
+  "home": "九州大学",
+  "away": "福岡大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 11,
+  "away_score": 10,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/kyushu-w/matches/2026-10-31-kyushu-univ-vs-fukuoka/"
+ }
+]

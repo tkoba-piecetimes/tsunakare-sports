@@ -1,0 +1,67 @@
+[
+ {
+  "team": "関東学院大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 0,
+  "draws": 0,
+  "games": 4,
+  "points": 12,
+  "goals_for": 84,
+  "goals_against": 9,
+  "goal_diff": 75,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京経済大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 1,
+  "draws": 0,
+  "games": 4,
+  "points": 9,
+  "goals_for": 63,
+  "goals_against": 22,
+  "goal_diff": 41,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "国際基督教大学",
+  "rank": 3,
+  "wins": 2,
+  "losses": 2,
+  "draws": 0,
+  "games": 4,
+  "points": 6,
+  "goals_for": 45,
+  "goals_against": 38,
+  "goal_diff": 7,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "埼玉大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 23,
+  "goals_against": 59,
+  "goal_diff": -36,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "西武文理大学・文教大学",
+  "rank": 5,
+  "wins": 0,
+  "losses": 4,
+  "draws": 0,
+  "games": 4,
+  "points": 0,
+  "goals_for": 11,
+  "goals_against": 98,
+  "goal_diff": -87,
+  "win_rate_is_computed": false
+ }
+]

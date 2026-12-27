@@ -1,0 +1,21 @@
+{
+ "label": "全日本大学アメリカンフットボール選手権",
+ "name": "全日本大学アメリカンフットボール選手権 2026年度",
+ "group": "全国大会",
+ "gender": "男子",
+ "kind": "intercollege",
+ "order": 9010,
+ "season_year": 2026,
+ "federation": "日本学生アメリカンフットボール協会",
+ "federation_url": "https://www.kcfa.jp/",
+ "source_urls": [
+  "https://www.kcfa.jp/playoff/?season=2026"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-26T10:17:40+09:00",
+ "mania_url": "https://amefootmania.jp/national-2026/",
+ "no_standings": true,
+ "no_subpages": true,
+ "code": "national-2026",
+ "mania_name": "アメフトマニア"
+}

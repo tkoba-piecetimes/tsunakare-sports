@@ -1,0 +1,74 @@
+[
+ {
+  "team": "日本ウェルネススポーツ大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 3,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.700",
+  "win_rate_official": "0.700"
+ },
+ {
+  "team": "東京学芸大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 3,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.700",
+  "win_rate_official": "0.700"
+ },
+ {
+  "team": "東洋学園大学",
+  "rank": 3,
+  "wins": 6,
+  "losses": 4,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.600",
+  "win_rate_official": "0.600"
+ },
+ {
+  "team": "高千穂大学",
+  "rank": 4,
+  "wins": 5,
+  "losses": 5,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.500",
+  "win_rate_official": "0.500"
+ },
+ {
+  "team": "工学院大学",
+  "rank": 5,
+  "wins": 3,
+  "losses": 7,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.300",
+  "win_rate_official": "0.300"
+ },
+ {
+  "team": "東京都立大学",
+  "rank": 6,
+  "wins": 2,
+  "losses": 8,
+  "draws": 0,
+  "games": 10,
+  "points": 0,
+  "win_rate_is_computed": false,
+  "win_rate": "0.200",
+  "win_rate_official": "0.200"
+ }
+]

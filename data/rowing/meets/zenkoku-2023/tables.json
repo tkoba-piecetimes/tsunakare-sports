@@ -1,0 +1,812 @@
+[
+ {
+  "id": "m1x",
+  "gender": "男子",
+  "division": "男子シングルスカル",
+  "label": "男子シングルスカル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:06.47"
+   },
+   {
+    "rank": 2,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:11.32"
+   },
+   {
+    "rank": 3,
+    "team": "岐阜協立大学",
+    "raw_team": "岐阜協立大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:12.71"
+   },
+   {
+    "rank": 4,
+    "team": "東海大学",
+    "raw_team": "東海大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:17.33"
+   },
+   {
+    "rank": 5,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:18.92"
+   },
+   {
+    "rank": 6,
+    "team": "広島大学",
+    "raw_team": "広島大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:35.59"
+   }
+  ]
+ },
+ {
+  "id": "m2x",
+  "gender": "男子",
+  "division": "男子ダブルスカル",
+  "label": "男子ダブルスカル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "富山国際大学",
+    "raw_team": "富山国際大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:35.32"
+   },
+   {
+    "rank": 2,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:36.62"
+   },
+   {
+    "rank": 3,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:40.34"
+   },
+   {
+    "rank": 4,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:47.66"
+   },
+   {
+    "rank": 5,
+    "team": "愛媛大学",
+    "raw_team": "愛媛大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:50.44"
+   },
+   {
+    "rank": 6,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:53.61"
+   }
+  ]
+ },
+ {
+  "id": "m2n",
+  "gender": "男子",
+  "division": "男子ペア",
+  "label": "男子ペア",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:01.10"
+   },
+   {
+    "rank": 2,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:03.92"
+   },
+   {
+    "rank": 3,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:04.21"
+   },
+   {
+    "rank": 4,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:07.20"
+   },
+   {
+    "rank": 5,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:12.97"
+   },
+   {
+    "rank": 6,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:20.04"
+   }
+  ]
+ },
+ {
+  "id": "m4x",
+  "gender": "男子",
+  "division": "男子クォドルプル",
+  "label": "男子クォドルプル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:12.73"
+   },
+   {
+    "rank": 2,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:16.02"
+   },
+   {
+    "rank": 3,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:19.39"
+   },
+   {
+    "rank": 4,
+    "team": "東京経済大学",
+    "raw_team": "東京経済大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:21.93"
+   },
+   {
+    "rank": 4,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:21.93"
+   },
+   {
+    "rank": 6,
+    "team": "東海大学",
+    "raw_team": "東海大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:23.37"
+   }
+  ]
+ },
+ {
+  "id": "m4n",
+  "gender": "男子",
+  "division": "男子フォア",
+  "label": "男子フォア",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:20.94"
+   },
+   {
+    "rank": 2,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:21.03"
+   },
+   {
+    "rank": 3,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:22.24"
+   },
+   {
+    "rank": 4,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:33.12"
+   },
+   {
+    "rank": 5,
+    "team": "日本体育大学",
+    "raw_team": "日本体育大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:38.72"
+   },
+   {
+    "rank": 6,
+    "team": "東京経済大学",
+    "raw_team": "東京経済大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:42.47"
+   }
+  ]
+ },
+ {
+  "id": "m4c",
+  "gender": "男子",
+  "division": "男子舵手つきフォア",
+  "label": "男子舵手つきフォア",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "富山国際大学",
+    "raw_team": "富山国際大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:42.64"
+   },
+   {
+    "rank": 2,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:44.61"
+   },
+   {
+    "rank": 3,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:47.57"
+   },
+   {
+    "rank": 4,
+    "team": "大阪公立大学",
+    "raw_team": "大阪公立大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:48.82"
+   },
+   {
+    "rank": 5,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:53.18"
+   },
+   {
+    "rank": 6,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:54.86"
+   }
+  ]
+ },
+ {
+  "id": "m8c",
+  "gender": "男子",
+  "division": "男子エイト",
+  "label": "男子エイト",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本大学",
+    "raw_team": "日本大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "5:57.35"
+   },
+   {
+    "rank": 2,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:00.83"
+   },
+   {
+    "rank": 3,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:04.36"
+   },
+   {
+    "rank": 4,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:07.56"
+   },
+   {
+    "rank": 5,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:08.13"
+   },
+   {
+    "rank": 6,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:18.71"
+   }
+  ]
+ },
+ {
+  "id": "w1x",
+  "gender": "女子",
+  "division": "女子シングルスカル",
+  "label": "女子シングルスカル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:04.91"
+   },
+   {
+    "rank": 2,
+    "team": "岐阜協立大学",
+    "raw_team": "岐阜協立大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:08.63"
+   },
+   {
+    "rank": 3,
+    "team": "鹿屋体育大学",
+    "raw_team": "鹿屋体育大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:10.31"
+   },
+   {
+    "rank": 4,
+    "team": "慶應義塾大学",
+    "raw_team": "慶應義塾大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:16.39"
+   },
+   {
+    "rank": 5,
+    "team": "東京海洋大学",
+    "raw_team": "東京海洋大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:31.98"
+   }
+  ]
+ },
+ {
+  "id": "w2x",
+  "gender": "女子",
+  "division": "女子ダブルスカル",
+  "label": "女子ダブルスカル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:23.78"
+   },
+   {
+    "rank": 2,
+    "team": "富山国際大学",
+    "raw_team": "富山国際大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:29.14"
+   },
+   {
+    "rank": 3,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:29.45"
+   },
+   {
+    "rank": 4,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:37.21"
+   },
+   {
+    "rank": 5,
+    "team": "茨城大学",
+    "raw_team": "茨城大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:38.24"
+   },
+   {
+    "rank": 6,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:51.26"
+   }
+  ]
+ },
+ {
+  "id": "w2n",
+  "gender": "女子",
+  "division": "女子ペア",
+  "label": "女子ペア",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:44.66"
+   },
+   {
+    "rank": 2,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:51.57"
+   },
+   {
+    "rank": 3,
+    "team": "筑波大学",
+    "raw_team": "筑波大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:52.40"
+   },
+   {
+    "rank": 4,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:56.25"
+   },
+   {
+    "rank": 5,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:00.17"
+   },
+   {
+    "rank": 6,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "8:01.34"
+   }
+  ]
+ },
+ {
+  "id": "w4c",
+  "gender": "女子",
+  "division": "女子舵手つきフォア",
+  "label": "女子舵手つきフォア",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:21.97"
+   },
+   {
+    "rank": 2,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:25.69"
+   },
+   {
+    "rank": 3,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:26.70"
+   },
+   {
+    "rank": 4,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:27.29"
+   },
+   {
+    "rank": 5,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:33.14"
+   },
+   {
+    "rank": 6,
+    "team": "神戸大学",
+    "raw_team": "神戸大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:35.72"
+   }
+  ]
+ },
+ {
+  "id": "w4x",
+  "gender": "女子",
+  "division": "女子クォドルプル",
+  "label": "女子クォドルプル",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:48.26"
+   },
+   {
+    "rank": 2,
+    "team": "明治大学",
+    "raw_team": "明治大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:52.34"
+   },
+   {
+    "rank": 3,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:54.65"
+   },
+   {
+    "rank": 4,
+    "team": "中央大学",
+    "raw_team": "中央大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "6:59.01"
+   },
+   {
+    "rank": 5,
+    "team": "富山国際大学",
+    "raw_team": "富山国際大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:05.42"
+   },
+   {
+    "rank": 6,
+    "team": "大阪大学",
+    "raw_team": "大阪大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:16.20"
+   }
+  ]
+ },
+ {
+  "id": "w8c",
+  "gender": "女子",
+  "division": "女子エイト",
+  "label": "女子エイト",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "仙台大学",
+    "raw_team": "仙台大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:06.27"
+   },
+   {
+    "rank": 2,
+    "team": "立教大学",
+    "raw_team": "立教大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:14.75"
+   },
+   {
+    "rank": 3,
+    "team": "法政大学",
+    "raw_team": "法政大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:16.01"
+   },
+   {
+    "rank": 4,
+    "team": "東北大学",
+    "raw_team": "東北大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:20.05"
+   },
+   {
+    "rank": 5,
+    "team": "神戸大学",
+    "raw_team": "神戸大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:23.86"
+   },
+   {
+    "rank": 6,
+    "team": "早稲田大学",
+    "raw_team": "早稲田大学",
+    "points": null,
+    "events": {},
+    "parts": {},
+    "record": "7:37.85"
+   }
+  ]
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "名古屋大学",
+    "raw_team": "名古屋大学",
+    "points": 42,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "愛知大学",
+    "raw_team": "愛知大学",
+    "points": 151,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "愛知工業大学",
+    "raw_team": "愛知工業大学",
+    "points": 204,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "名城大学",
+    "raw_team": "名城大学",
+    "points": 210,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "愛知学院大学",
+    "raw_team": "愛知学院大学",
+    "points": 267,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "東海大学静岡キャンパス",
+    "raw_team": "東海大学静岡キャンパス",
+    "points": 317,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "名古屋大学",
+    "raw_team": "名古屋大学",
+    "points": 87,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "名城大学",
+    "raw_team": "名城大学",
+    "points": 115,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "三重大学",
+    "raw_team": "三重大学",
+    "points": 121,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "南山大学",
+    "raw_team": "南山大学",
+    "points": 226,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "愛知工科大学",
+    "raw_team": "愛知工科大学",
+    "points": 288,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

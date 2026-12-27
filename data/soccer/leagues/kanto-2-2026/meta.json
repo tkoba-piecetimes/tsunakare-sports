@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "関東大学サッカー連盟",
+ "federation_url": "https://www.jufa-kanto.jp/",
+ "source_urls": [
+  "https://www.jufa-kanto.jp/2026_league_report/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:44:23+09:00",
+ "mania_url": "https://soccermania.jp/kanto-2-2026/",
+ "label": "2部",
+ "name": "関東男子 2部",
+ "group": "関東男子リーグ",
+ "kind": "league",
+ "order": 20,
+ "code": "kanto-2-2026",
+ "standings_computed": true,
+ "mania_name": "サッカーマニア"
+}

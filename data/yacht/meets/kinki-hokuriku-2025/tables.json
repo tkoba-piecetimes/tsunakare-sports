@@ -1,0 +1,140 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": 103,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": 192,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "京都大学",
+    "raw_team": "京都大学",
+    "points": 203,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "金沢大学",
+    "raw_team": "金沢大学",
+    "points": 350,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "滋賀大学",
+    "raw_team": "滋賀大学",
+    "points": 492,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "京都産業大学",
+    "raw_team": "京都産業大学",
+    "points": 495,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "富山大学",
+    "raw_team": "富山大学",
+    "points": 660,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "同志社大学",
+    "raw_team": "同志社大学",
+    "points": 117,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "京都大学",
+    "raw_team": "京都大学",
+    "points": 177,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "立命館大学",
+    "raw_team": "立命館大学",
+    "points": 322,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "龍谷大学",
+    "raw_team": "龍谷大学",
+    "points": 415,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "京都産業大学",
+    "raw_team": "京都産業大学",
+    "points": 457,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "富山大学",
+    "raw_team": "富山大学",
+    "points": 478,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 7,
+    "team": "金沢大学",
+    "raw_team": "金沢大学",
+    "points": 478,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 8,
+    "team": "滋賀大学",
+    "raw_team": "滋賀大学",
+    "points": 570,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

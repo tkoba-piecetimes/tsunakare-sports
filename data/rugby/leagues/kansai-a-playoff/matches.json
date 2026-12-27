@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-12-13-setsunan-vs-ryukoku",
+  "id": "2026-12-13-setsunan-vs-ryukoku",
+  "date": "2026-12-13",
+  "time": "11:45",
+  "venue": "鶴見緑地",
+  "home": "摂南大学",
+  "away": "龍谷大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 26,
+  "away_score": 27,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kansai-a/matches/2026-12-13-setsunan-vs-ryukoku/"
+ },
+ {
+  "no": "2026-12-13-kwansei-gakuin-vs-osaka-taiiku",
+  "id": "2026-12-13-kwansei-gakuin-vs-osaka-taiiku",
+  "date": "2026-12-13",
+  "time": "14:00",
+  "venue": "鶴見緑地",
+  "home": "関西学院大学",
+  "away": "大阪体育大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 59,
+  "away_score": 10,
+  "note": "",
+  "mania_url": "https://rugbymania.jp/kansai-a/matches/2026-12-13-kwansei-gakuin-vs-osaka-taiiku/"
+ }
+]

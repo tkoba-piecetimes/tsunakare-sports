@@ -32,6 +32,9 @@ jobs:
         run: pip install pykakasi pymupdf pdfplumber openpyxl
       - name: Fetch data (全競技)
         run: python pipeline/fetch_all.py
+      - name: Import data (マニア7競技)
+        continue-on-error: true   # 取り込みの失敗で公開を止めない（既存データのまま生成する）
+        run: python pipeline/import_mania.py
       - name: Generate site
         run: python pipeline/generate_site.py
       - name: Check site

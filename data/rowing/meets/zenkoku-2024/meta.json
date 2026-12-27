@@ -1,0 +1,31 @@
+{
+ "label": "全日本大学ローイング選手権 2024年度",
+ "short": "全日本大学選手権",
+ "name": "第51回全日本大学ローイング選手権大会",
+ "group": "全日本大学選手権",
+ "kind": "meet",
+ "form": "record",
+ "year": 2024,
+ "edition": 51,
+ "order": 1,
+ "date_start": "2024-09-04",
+ "date_end": "2024-09-08",
+ "venue": null,
+ "federation": "日本ローイング協会",
+ "federation_url": "https://www.jara.or.jp/",
+ "source_urls": [
+  "https://www.jara.or.jp/race/2024/2024intercollege.html"
+ ],
+ "sources": [
+  {
+   "label": "大会の公式結果ページ",
+   "url": "https://www.jara.or.jp/race/2024/2024intercollege.html"
+  }
+ ],
+ "grad_divisions": [],
+ "note": "種目ごとの決勝Aの順位と記録です。",
+ "code": "zenkoku-2024",
+ "fetched_at": "2026-08-14T21:18:08+09:00",
+ "mania_url": "https://rowingmania.jp/years/2024/",
+ "mania_name": "ローイングマニア"
+}

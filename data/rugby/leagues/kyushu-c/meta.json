@@ -1,0 +1,20 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "九州ラグビーフットボール協会",
+ "federation_url": "https://www.rugby-kyushu.jp/",
+ "source_urls": [
+  "https://www.rugby-kyushu.jp/kyushuleague/2026-2027/kyushugakusei.html"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:38:56+09:00",
+ "mania_url": "https://rugbymania.jp/kyushu-c/",
+ "label": "学生リーグC",
+ "name": "九州男子 学生リーグC",
+ "group": "九州男子リーグ",
+ "kind": "league",
+ "order": 800,
+ "code": "kyushu-c",
+ "standings_computed": true,
+ "mania_name": "ラグビーマニア"
+}

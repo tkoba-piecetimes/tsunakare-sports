@@ -1,0 +1,19 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "関西学生サッカー連盟",
+ "federation_url": "https://www.jufa-kansai.jp/",
+ "source_urls": [
+  "https://www.jufa-kansai.jp/"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:42:37+09:00",
+ "mania_url": "https://soccermania.jp/kansai-1-2026/",
+ "label": "1部",
+ "name": "関西男子 1部",
+ "group": "関西男子リーグ",
+ "kind": "league",
+ "order": 1010,
+ "code": "kansai-1-2026",
+ "mania_name": "サッカーマニア"
+}

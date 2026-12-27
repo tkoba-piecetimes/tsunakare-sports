@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-11-06-konan-vs-otemon",
+  "id": "2026-11-06-konan-vs-otemon",
+  "date": "2026-11-06",
+  "time": null,
+  "venue": "ほっともっと",
+  "home": "甲南大学",
+  "away": "追手門学院大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 5,
+  "away_score": 4,
+  "note": "",
+  "mania_url": "https://baseballmania.jp/hanshin1-2026-aki/matches/2026-11-06-konan-vs-otemon/"
+ },
+ {
+  "no": "2026-11-08-otemon-vs-konan",
+  "id": "2026-11-08-otemon-vs-konan",
+  "date": "2026-11-08",
+  "time": null,
+  "venue": "ほっともっと",
+  "home": "追手門学院大学",
+  "away": "甲南大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 4,
+  "away_score": 8,
+  "note": "",
+  "mania_url": "https://baseballmania.jp/hanshin1-2026-aki/matches/2026-11-08-otemon-vs-konan/"
+ }
+]

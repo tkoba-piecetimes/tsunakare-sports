@@ -1,0 +1,76 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "愛媛大学",
+    "raw_team": "愛媛大学",
+    "points": 73,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "高知大学",
+    "raw_team": "高知大学",
+    "points": 75.6,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "徳島大学",
+    "raw_team": "徳島大学",
+    "points": 133,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "愛媛大学",
+    "raw_team": "愛媛大学",
+    "points": 83,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "香川大学",
+    "raw_team": "香川大学",
+    "points": 106,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "高知大学",
+    "raw_team": "高知大学",
+    "points": 122,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "徳島大学",
+    "raw_team": "徳島大学",
+    "points": 176,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

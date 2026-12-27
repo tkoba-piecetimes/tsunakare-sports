@@ -1,0 +1,41 @@
+[
+ {
+  "team": "追手門学院大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 0,
+  "draws": 0,
+  "games": 4,
+  "points": 12,
+  "goals_for": 29,
+  "goals_against": 10,
+  "goal_diff": 19,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大阪公立大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 2,
+  "draws": 0,
+  "games": 4,
+  "points": 6,
+  "goals_for": 18,
+  "goals_against": 20,
+  "goal_diff": -2,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大阪教育大学",
+  "rank": 3,
+  "wins": 0,
+  "losses": 4,
+  "draws": 0,
+  "games": 4,
+  "points": 0,
+  "goals_for": 12,
+  "goals_against": 29,
+  "goal_diff": -17,
+  "win_rate_is_computed": false
+ }
+]

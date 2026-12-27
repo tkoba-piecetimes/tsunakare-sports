@@ -1,0 +1,80 @@
+[
+ {
+  "team": "酪農学園大学",
+  "rank": 1,
+  "wins": 5,
+  "losses": 0,
+  "draws": 0,
+  "games": 5,
+  "points": 15,
+  "goals_for": 94,
+  "goals_against": 17,
+  "goal_diff": 77,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "北海道大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 1,
+  "draws": 1,
+  "games": 5,
+  "points": 10,
+  "goals_for": 65,
+  "goals_against": 32,
+  "goal_diff": 33,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "北星学園大学",
+  "rank": 3,
+  "wins": 3,
+  "losses": 1,
+  "draws": 1,
+  "games": 5,
+  "points": 10,
+  "goals_for": 49,
+  "goals_against": 37,
+  "goal_diff": 12,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "北海学園大学",
+  "rank": 4,
+  "wins": 2,
+  "losses": 3,
+  "draws": 0,
+  "games": 5,
+  "points": 6,
+  "goals_for": 32,
+  "goals_against": 60,
+  "goal_diff": -28,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "藤女子大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 4,
+  "draws": 0,
+  "games": 5,
+  "points": 3,
+  "goals_for": 30,
+  "goals_against": 70,
+  "goal_diff": -40,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "合同",
+  "rank": 6,
+  "wins": 0,
+  "losses": 5,
+  "draws": 0,
+  "games": 5,
+  "points": 0,
+  "goals_for": 24,
+  "goals_against": 78,
+  "goal_diff": -54,
+  "win_rate_is_computed": false
+ }
+]

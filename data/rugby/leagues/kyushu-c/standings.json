@@ -1,0 +1,67 @@
+[
+ {
+  "team": "九州工業大学",
+  "rank": 1,
+  "wins": 4,
+  "losses": 0,
+  "draws": 0,
+  "games": 4,
+  "points": 12,
+  "goals_for": 166,
+  "goals_against": 77,
+  "goal_diff": 89,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "九州産業大学",
+  "rank": 2,
+  "wins": 3,
+  "losses": 1,
+  "draws": 0,
+  "games": 4,
+  "points": 9,
+  "goals_for": 132,
+  "goals_against": 76,
+  "goal_diff": 56,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "九州大学医学部",
+  "rank": 3,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 142,
+  "goals_against": 151,
+  "goal_diff": -9,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "佐賀大学",
+  "rank": 4,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 59,
+  "goals_against": 119,
+  "goal_diff": -60,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "宮崎大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 3,
+  "draws": 0,
+  "games": 4,
+  "points": 3,
+  "goals_for": 96,
+  "goals_against": 172,
+  "goal_diff": -76,
+  "win_rate_is_computed": false
+ }
+]

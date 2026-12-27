@@ -1,0 +1,32 @@
+[
+ {
+  "no": "2026-10-03-fukuoka-vs-kurume",
+  "id": "2026-10-03-fukuoka-vs-kurume",
+  "date": "2026-10-03",
+  "time": "15:30",
+  "venue": "平和台陸上競技場",
+  "home": "福岡大学",
+  "away": "久留米大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 11,
+  "away_score": 3,
+  "note": "",
+  "mania_url": "https://lacrossemania.jp/kyushu-m/matches/2026-10-03-fukuoka-vs-kurume/"
+ },
+ {
+  "no": "2026-10-31-kyushu-univ-vs-fukuoka",
+  "id": "2026-10-31-kyushu-univ-vs-fukuoka",
+  "date": "2026-10-31",
+  "time": "14:00",
+  "venue": "平和台陸上競技場",
+  "home": "九州大学",
+  "away": "福岡大学",
+  "quarters": [],
+  "status": "played",
+  "home_score": 2,
+  "away_score": 4,
+  "note": "福岡大学がアウェイチームです。",
+  "mania_url": "https://lacrossemania.jp/kyushu-m/matches/2026-10-31-kyushu-univ-vs-fukuoka/"
+ }
+]

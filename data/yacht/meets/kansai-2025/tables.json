@@ -1,0 +1,116 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "関西学院大学",
+    "raw_team": "関西学院大学",
+    "points": 125,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "関西大学",
+    "raw_team": "関西大学",
+    "points": 184,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "神戸大学",
+    "raw_team": "神戸大学",
+    "points": 191,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "大阪公立大学",
+    "raw_team": "大阪公立大学",
+    "points": 205,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "近畿大学",
+    "raw_team": "近畿大学",
+    "points": 240,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "大阪大学",
+    "raw_team": "大阪大学",
+    "points": 260,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "関西学院大学",
+    "raw_team": "関西学院大学",
+    "points": 121,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "関西大学",
+    "raw_team": "関西大学",
+    "points": 140,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "大阪公立大学",
+    "raw_team": "大阪公立大学",
+    "points": 219,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "神戸大学",
+    "raw_team": "神戸大学",
+    "points": 230,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "甲南大学",
+    "raw_team": "甲南大学",
+    "points": 238,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "大阪大学",
+    "raw_team": "大阪大学",
+    "points": 261,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

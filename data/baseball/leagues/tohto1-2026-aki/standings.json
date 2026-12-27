@@ -1,0 +1,74 @@
+[
+ {
+  "team": "亜細亜大学",
+  "rank": 1,
+  "wins": 8,
+  "losses": 2,
+  "draws": 0,
+  "games": 10,
+  "points": 4,
+  "win_rate_is_computed": false,
+  "win_rate": "0.800",
+  "win_rate_official": "0.800"
+ },
+ {
+  "team": "中央大学",
+  "rank": 2,
+  "wins": 8,
+  "losses": 5,
+  "draws": 0,
+  "games": 13,
+  "points": 4,
+  "win_rate_is_computed": false,
+  "win_rate": "0.615",
+  "win_rate_official": "0.615"
+ },
+ {
+  "team": "青山学院大学",
+  "rank": 3,
+  "wins": 7,
+  "losses": 5,
+  "draws": 0,
+  "games": 12,
+  "points": 3,
+  "win_rate_is_computed": false,
+  "win_rate": "0.583",
+  "win_rate_official": "0.583"
+ },
+ {
+  "team": "東洋大学",
+  "rank": 4,
+  "wins": 5,
+  "losses": 8,
+  "draws": 0,
+  "games": 13,
+  "points": 2,
+  "win_rate_is_computed": false,
+  "win_rate": "0.385",
+  "win_rate_official": "0.385"
+ },
+ {
+  "team": "國學院大學",
+  "rank": 5,
+  "wins": 5,
+  "losses": 9,
+  "draws": 0,
+  "games": 14,
+  "points": 1,
+  "win_rate_is_computed": false,
+  "win_rate": "0.357",
+  "win_rate_official": "0.357"
+ },
+ {
+  "team": "立正大学",
+  "rank": 6,
+  "wins": 4,
+  "losses": 8,
+  "draws": 0,
+  "games": 12,
+  "points": 1,
+  "win_rate_is_computed": false,
+  "win_rate": "0.333",
+  "win_rate_official": "0.333"
+ }
+]

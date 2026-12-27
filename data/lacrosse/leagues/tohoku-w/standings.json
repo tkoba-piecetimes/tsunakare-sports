@@ -1,0 +1,54 @@
+[
+ {
+  "team": "東北大学",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "draws": 0,
+  "games": 3,
+  "points": 9,
+  "goals_for": 77,
+  "goals_against": 5,
+  "goal_diff": 72,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "福島大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "draws": 0,
+  "games": 3,
+  "points": 6,
+  "goals_for": 56,
+  "goals_against": 25,
+  "goal_diff": 31,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "岩手大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 2,
+  "draws": 0,
+  "games": 3,
+  "points": 3,
+  "goals_for": 11,
+  "goals_against": 53,
+  "goal_diff": -42,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東北学院大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 3,
+  "draws": 0,
+  "games": 3,
+  "points": 0,
+  "goals_for": 8,
+  "goals_against": 69,
+  "goal_diff": -61,
+  "win_rate_is_computed": false
+ }
+]

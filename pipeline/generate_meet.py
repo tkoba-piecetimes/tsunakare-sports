@@ -15,6 +15,7 @@ from datetime import date
 from html import escape
 
 from config import SITE_NAME, SPORTS
+from mania_names import is_joint
 from team_slugs import slug_for
 
 gs = None  # generate_site モジュール（bind() で渡す。共通部品を使うため）
@@ -59,6 +60,8 @@ def build_registry(meets):
     for m in meets:
         for t in m["tables"]:
             for r in t["rows"]:
+                if m["meta"].get("mania_url") and is_joint(r["team"]):
+                    continue  # 合同チーム・混成クルーは大学ごとのページを作らない
                 e = reg.setdefault(r["team"], {"name": r["team"], "entries": []})
                 e["entries"].append((m, t, r))
     used = {}
@@ -123,7 +126,7 @@ def meet_title(meta):
 
 
 def result_cell(meta, row):
-    if meta["form"] == "ekiden":
+    if meta["form"] in ("ekiden", "record"):
         return row.get("record") or "—"
     if row["points"] is None:
         return ""
@@ -132,6 +135,8 @@ def result_cell(meta, row):
 
 def source_list(sport, meta):
     out = [(meta["federation"] + " 公式サイト", meta["federation_url"])]
+    if meta.get("sources"):
+        return out + [(x["label"], x["url"]) for x in meta["sources"]]
     u0 = meta["source_urls"][0]
     if meta["form"] == "ekiden":
         out.append(("総合成績ページ", u0))
@@ -181,11 +186,13 @@ def team_link(reg, rel, name):
 
 
 def score_table(sport, meta, table, reg, rel):
-    if meta["form"] == "ekiden":
+    if meta["form"] in ("ekiden", "record"):
+        rec_head = "総合記録" if meta["form"] == "ekiden" else tx(sport, "record_head")
         rows = "".join(
             f'<tr><td class="rank">{r["rank"]}</td><td>{team_link(reg, rel, r["team"])}</td>'
             f'<td class="score">{escape(r["record"] or "—")}</td></tr>' for r in table["rows"])
-        return ('<div class="tbl"><table><thead><tr><th>順位</th><th>大学</th><th>総合記録</th></tr></thead>'
+        return ('<div class="tbl"><table><thead><tr><th>順位</th><th>大学</th>'
+                f'<th>{escape(rec_head)}</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table></div>')
     kinds = table["part_kinds"]
     scored = has_points([table])
@@ -259,6 +266,7 @@ def build_meet(sport, meet, reg):
     title_name = meet_title(meta)
     scored = has_points(tables)
     ek = meta["form"] == "ekiden"
+    mania = meta.get("mania_url")
     if ek:
         body = f'<h1>{escape(title_name)} {meta["year"]}年度のチーム成績</h1>'
         what = "チームの順位と総合記録"
@@ -285,6 +293,9 @@ def build_meet(sport, meet, reg):
         body += event_table(t, reg, "../")
         body += "</section>"
     body += f'<section><h2>表の見方</h2>{meet_notes(sport, meta, tables, scored)}</section>'
+    if mania:
+        body += (f'<p class="more">試合ごとの詳しい記録は<a href="{escape(mania)}" rel="noopener" target="_blank">'
+                 f'{escape(meta["mania_name"])}</a>へ。</p>')
     body += source_block(sport, meta, scored)
     sfx = "" if scored else "_ranked"
     desc = (f'{name_year(meta)}の' +
@@ -295,7 +306,7 @@ def build_meet(sport, meet, reg):
         base, f'{meta["label"]} {ttail} | {SITE_NAME}', body,
         sport=sport, desc=desc, subnav=meet_subnav(meta, ids, "../"), crumbs=crumbs,
         sources=source_list(sport, meta)[:1], extra_head=jsonld_meet(sp, meta) + "\n",
-        footer_text=footer_note(sport)))
+        footer_text=footer_note(sport), canonical=mania))
 
 
 def build_teams(sport, meets, reg):
@@ -374,6 +385,7 @@ def build_sport(sport, meets, reg):
                      f'<td>{escape(t["label"])}</td><td class="wrap">{cells}</td></tr>')
     body += (f'<section><h2>{latest_year}年度の上位校</h2><div class="tbl"><table><thead><tr><th>大会</th><th>区分</th>'
              f'<th>上位3位（同順位は併記）</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    older = [x for m in meets for x in m["meta"].get("archive_links", [])]
     for grp in sp["groups"]:
         gl = [m for m in meets if m["meta"]["group"] == grp]
         if not gl:
@@ -387,6 +399,11 @@ def build_sport(sport, meets, reg):
                      + (f'<span class="cat">{escape(date_range_jp(mt))}</span> ' if mt.get("date_start") else "") +
                      f'<span class="cat">{len(m["teams"])}校</span></p></div>')
         body += "</div></section>"
+    if older:
+        body += (f'<section><h2>過去の年度の記録</h2><p>ここに載せていない年度は、{escape(meets[0]["meta"]["mania_name"])}の'
+                 '年度ごとのページで確認できます。</p><p class="cat-line">'
+                 + " ".join(f'<a class="cat" href="{escape(u)}" rel="noopener" target="_blank">{escape(l)}</a>'
+                            for l, u in older) + '</p></section>')
     fed = {}
     for m in meets:
         fed[m["meta"]["federation"]] = m["meta"]["federation_url"]

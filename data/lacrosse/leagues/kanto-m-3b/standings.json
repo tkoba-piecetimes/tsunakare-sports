@@ -1,0 +1,93 @@
+[
+ {
+  "team": "明星大学",
+  "rank": 1,
+  "wins": 5,
+  "losses": 1,
+  "draws": 0,
+  "games": 6,
+  "points": 15,
+  "goals_for": 54,
+  "goals_against": 12,
+  "goal_diff": 42,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "駒澤大学",
+  "rank": 2,
+  "wins": 5,
+  "losses": 1,
+  "draws": 0,
+  "games": 6,
+  "points": 15,
+  "goals_for": 47,
+  "goals_against": 26,
+  "goal_diff": 21,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "日本大学",
+  "rank": 3,
+  "wins": 4,
+  "losses": 2,
+  "draws": 0,
+  "games": 6,
+  "points": 12,
+  "goals_for": 39,
+  "goals_against": 20,
+  "goal_diff": 19,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "大東文化大学",
+  "rank": 4,
+  "wins": 3,
+  "losses": 2,
+  "draws": 1,
+  "games": 6,
+  "points": 10,
+  "goals_for": 48,
+  "goals_against": 35,
+  "goal_diff": 13,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "東京経済大学",
+  "rank": 5,
+  "wins": 1,
+  "losses": 3,
+  "draws": 2,
+  "games": 6,
+  "points": 5,
+  "goals_for": 26,
+  "goals_against": 30,
+  "goal_diff": -4,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "専修大学",
+  "rank": 6,
+  "wins": 1,
+  "losses": 4,
+  "draws": 1,
+  "games": 6,
+  "points": 4,
+  "goals_for": 27,
+  "goals_against": 36,
+  "goal_diff": -9,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "城西・関東学院",
+  "rank": 7,
+  "wins": 0,
+  "losses": 6,
+  "draws": 0,
+  "games": 6,
+  "points": 0,
+  "goals_for": 9,
+  "goals_against": 91,
+  "goal_diff": -82,
+  "win_rate_is_computed": false
+ }
+]

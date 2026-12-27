@@ -1,0 +1,80 @@
+[
+ {
+  "team": "流通科学大学",
+  "rank": 1,
+  "wins": 7,
+  "losses": 1,
+  "draws": 2,
+  "games": 10,
+  "points": 23,
+  "win_rate_is_computed": false,
+  "win_rate": "0.875",
+  "win_rate_official": "0.875",
+  "rank_inferred": true
+ },
+ {
+  "team": "神戸国際大学",
+  "rank": 2,
+  "wins": 6,
+  "losses": 3,
+  "draws": 1,
+  "games": 10,
+  "points": 19,
+  "win_rate_is_computed": false,
+  "win_rate": "0.667",
+  "win_rate_official": "0.667",
+  "rank_inferred": true
+ },
+ {
+  "team": "姫路獨協大学",
+  "rank": 3,
+  "wins": 5,
+  "losses": 5,
+  "draws": 0,
+  "games": 10,
+  "points": 15,
+  "win_rate_is_computed": false,
+  "win_rate": "0.500",
+  "win_rate_official": "0.500",
+  "rank_inferred": true
+ },
+ {
+  "team": "関西福祉大学",
+  "rank": 4,
+  "wins": 5,
+  "losses": 5,
+  "draws": 0,
+  "games": 10,
+  "points": 15,
+  "win_rate_is_computed": false,
+  "win_rate": "0.500",
+  "win_rate_official": "0.500",
+  "rank_inferred": true
+ },
+ {
+  "team": "兵庫大学",
+  "rank": 5,
+  "wins": 3,
+  "losses": 6,
+  "draws": 1,
+  "games": 10,
+  "points": 10,
+  "win_rate_is_computed": false,
+  "win_rate": "0.333",
+  "win_rate_official": "0.333",
+  "rank_inferred": true
+ },
+ {
+  "team": "宝塚医療大学",
+  "rank": 6,
+  "wins": 2,
+  "losses": 8,
+  "draws": 0,
+  "games": 10,
+  "points": 6,
+  "win_rate_is_computed": false,
+  "win_rate": "0.200",
+  "win_rate_official": "0.200",
+  "rank_inferred": true
+ }
+]

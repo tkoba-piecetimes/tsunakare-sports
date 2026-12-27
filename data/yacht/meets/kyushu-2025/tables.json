@@ -1,0 +1,100 @@
+[
+ {
+  "id": "470",
+  "gender": "男女",
+  "division": "470級",
+  "label": "470級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本経済大学",
+    "raw_team": "日本経済大学",
+    "points": 25,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "九州大学",
+    "raw_team": "九州大学",
+    "points": 47,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "福岡大学",
+    "raw_team": "福岡大学",
+    "points": 71,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "長崎大学",
+    "raw_team": "長崎大学",
+    "points": 97,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ },
+ {
+  "id": "snipe",
+  "gender": "男女",
+  "division": "スナイプ級",
+  "label": "スナイプ級",
+  "part_kinds": [],
+  "rows": [
+   {
+    "rank": 1,
+    "team": "日本経済大学",
+    "raw_team": "日本経済大学",
+    "points": 54,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 2,
+    "team": "九州大学",
+    "raw_team": "九州大学",
+    "points": 69,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 3,
+    "team": "福岡大学",
+    "raw_team": "福岡大学",
+    "points": 71,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 4,
+    "team": "鹿屋体育大学",
+    "raw_team": "鹿屋体育大学",
+    "points": 84.3,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 5,
+    "team": "鹿児島国際大学",
+    "raw_team": "鹿児島国際大学",
+    "points": 123,
+    "events": {},
+    "parts": {}
+   },
+   {
+    "rank": 6,
+    "team": "鹿児島大学",
+    "raw_team": "鹿児島大学",
+    "points": 135,
+    "events": {},
+    "parts": {}
+   }
+  ]
+ }
+]

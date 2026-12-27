@@ -1,0 +1,54 @@
+[
+ {
+  "team": "成城大学・創価大学合同チーム",
+  "rank": 1,
+  "wins": 3,
+  "losses": 0,
+  "draws": 0,
+  "games": 3,
+  "points": 9,
+  "goals_for": 58,
+  "goals_against": 16,
+  "goal_diff": 42,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "聖心女子大学",
+  "rank": 2,
+  "wins": 2,
+  "losses": 1,
+  "draws": 0,
+  "games": 3,
+  "points": 6,
+  "goals_for": 31,
+  "goals_against": 30,
+  "goal_diff": 1,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "淑徳大学",
+  "rank": 3,
+  "wins": 1,
+  "losses": 2,
+  "draws": 0,
+  "games": 3,
+  "points": 3,
+  "goals_for": 22,
+  "goals_against": 39,
+  "goal_diff": -17,
+  "win_rate_is_computed": false
+ },
+ {
+  "team": "茨城大学",
+  "rank": 4,
+  "wins": 0,
+  "losses": 3,
+  "draws": 0,
+  "games": 3,
+  "points": 0,
+  "goals_for": 17,
+  "goals_against": 43,
+  "goal_diff": -26,
+  "win_rate_is_computed": false
+ }
+]

@@ -1,0 +1,21 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "阪神大学野球連盟",
+ "federation_url": "https://hanshin-bbl.com/",
+ "source_urls": [
+  "https://hanshin-bbl.com/2026-autumn-league-standings.files/sheet001.htm"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:42:32+09:00",
+ "mania_url": "https://baseballmania.jp/hanshin1-2026-aki/",
+ "season": "秋季",
+ "label": "2026年度秋季 1部 入れ替え戦・プレーオフ",
+ "name": "阪神大学野球 2026年度秋季 1部 入れ替え戦・プレーオフ",
+ "group": "阪神大学野球連盟",
+ "kind": "league",
+ "order": 4100,
+ "code": "hanshin1-2026-aki-playoff",
+ "no_standings": true,
+ "mania_name": "ベースボールマニア"
+}

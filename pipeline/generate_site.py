@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
 from icons import icon  # noqa: E402
+from mania_names import is_joint  # noqa: E402
 from team_slugs import slug_for  # noqa: E402
 
 # 競技のアイコン(Lucide)
@@ -70,6 +71,8 @@ def build_registry(leagues):
     reg = {}
     for lg in leagues:
         for t in lg["teams"]:
+            if lg["meta"].get("mania_url") and is_joint(t):
+                continue  # 合同チームは大学ごとのページを作らない
             e = reg.setdefault((lg["meta"]["gender"], t),
                                {"name": t, "gender": lg["meta"]["gender"], "leagues": []})
             e["leagues"].append(lg)
@@ -102,8 +105,13 @@ def date_jp(iso, with_year=True):
     return (f"{d.year}年" if with_year else "") + f"{d.month}月{d.day}日（{WEEKDAYS_JP[d.weekday()]}）"
 
 
+def gender_word(sp, gender):
+    """部の名称に付ける男子・女子。野球のように付けると不自然な競技は空にする。"""
+    return gender if sp.get("gender_in_label", True) else ""
+
+
 def team_label(sp, gender, name):
-    return f"{name} {gender}{sp['team_suffix']}"
+    return f"{name} {gender_word(sp, gender)}{sp['team_suffix']}"
 
 
 def result_for(m, team):
@@ -111,6 +119,8 @@ def result_for(m, team):
         return None
     gf = m["home_score"] if m["home"] == team else m["away_score"]
     ga = m["away_score"] if m["home"] == team else m["home_score"]
+    if gf == ga and m.get("pk"):  # PK戦の結果で勝敗を付ける
+        gf, ga = m["pk"] if m["home"] == team else m["pk"][::-1]
     return "○" if gf > ga else ("△" if gf == ga else "●")
 
 
@@ -121,7 +131,26 @@ def mark_html(mk):
 
 
 def is_draw(m):
-    return m["status"] == "played" and m["home_score"] == m["away_score"]
+    return m["status"] == "played" and m["home_score"] == m["away_score"] and not m.get("pk")
+
+
+STATUS_LABELS = {"cancelled": "中止", "unscored": "結果の記載なし"}
+
+
+def pk_text(m):
+    return f'（PK {m["pk"][0]}-{m["pk"][1]}）' if m.get("pk") else ""
+
+
+def match_href(lg, m, rel_league):
+    """スコアのリンク先。マニアに記録がある大会はマニアの試合ページ（なければ None）、ほかはサイト内の試合ページ。"""
+    if lg["meta"].get("mania_url"):
+        return m.get("mania_url")
+    return f'{rel_league}matches/{m["id"]}/index.html'
+
+
+def score_html(lg, m, rel_league, text):
+    h = match_href(lg, m, rel_league)
+    return f'<a href="{escape(h)}">{text}</a>' if h else text
 
 
 def match_sort_key(m):
@@ -198,13 +227,14 @@ CTA_VIEW_SCRIPT = """<script>
 
 
 def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
-         og_type="website", crumbs=None, sources=None, footer_text=None):
+         og_type="website", crumbs=None, sources=None, footer_text=None, canonical=None):
     """path は 'basketball/kanto-m-1/schedule/' のようにスラッシュ終わり。ルートは ''。"""
     depth = len([p for p in path.split("/") if p])
     rel = "../" * depth
     sp = SPORTS.get(sport) if sport else None
-    _sitemap.append(path)
-    url = SITE_BASE + path
+    if not canonical:  # 正規URLがほかにあるページはサイトマップに載せない
+        _sitemap.append(path)
+    url = canonical or SITE_BASE + path
     desc = desc or f"{SITE_NAME}。大学スポーツの試合結果・日程・順位表を毎日更新。"
     ga = ""
     if GA_MEASUREMENT_ID:
@@ -279,6 +309,8 @@ def league_subnav(lg, rel_to_league):
     L = rel_to_league
     items = [("index.html", "リーグトップ"), ("schedule/index.html", "日程・結果"),
              ("standings/index.html", "順位表"), ("teams/index.html", "大学一覧")]
+    if lg["meta"].get("no_standings"):
+        items.pop(2)
     links = "".join(f'<a href="{L}{h}">{l}</a>' for h, l in items)
     return ('<div class="league-nav"><div class="league-nav-inner">'
             f'<span class="league-name">{escape(lg["meta"]["name"])}</span>{links}</div></div>')
@@ -324,8 +356,11 @@ def source_block(lg, period=None, heading="データの出所", also=()):
     links = "".join(
         f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(l)}</a></li>'
         for l, u in numbered(srcs))
+    what = "試合の日付・会場・対戦校・スコアと順位表"
+    if m.get("standings_computed") or m.get("no_standings"):
+        what = "試合の日付・会場・対戦校・スコア"
     return (f'<section><h2>{escape(heading)}</h2>'
-            f'<p>試合の日付・会場・対戦校・スコアと順位表は、{escape(m["federation"])}の公式サイトに'
+            f'<p>{what}は、{escape(m["federation"])}の公式サイトに'
             f'掲載されている{escape(period)}の情報をもとにしています（情報更新日: {escape(m["fetched_at"][:10])}）。</p>'
             f'<ul>{links}</ul></section>')
 
@@ -349,22 +384,32 @@ def match_table(lg, reg, ms, rel_sport, rel_league):
     g = lg["meta"]["gender"]
     has_date = any(m["date"] for m in ms)
     has_venue = any(m["venue"] for m in ms)
+    has_round = any(m.get("round") for m in ms)
     rows = ""
     for m in ms:
         score = (f'{m["home_score"]} - {m["away_score"]}' if m["status"] == "played"
-                 else escape(m.get("note") or "未実施"))
+                 else escape(m.get("note") or STATUS_LABELS.get(m["status"], "未実施")))
+        if lg["meta"].get("mania_url") and m["status"] != "played":
+            # 備考は中止・延期の知らせのときだけ出す。予定日を過ぎた試合は「未実施」と断定しない
+            note = m.get("note") or ""
+            past = m["date"] and m["date"] < date.today().isoformat()
+            score = (escape(note) if ("中止" in note or "延期" in note)
+                     else STATUS_LABELS.get(m["status"], "記載なし" if past else "未実施"))
+        score += pk_text(m)
         if is_draw(m):
             score += " " + mark_html("△")
         time_s = f' {m["time"]}' if m["time"] else ""
         date_s = escape(date_jp(m["date"], False)) if m["date"] else "—"
         rows += ("<tr>"
                  + (f'<td>{date_s}{time_s}</td>' if has_date else "")
+                 + (f'<td>{escape(m.get("round") or "")}</td>' if has_round else "")
                  + f'<td>{team_link(reg, rel_sport, g, m["home"])}</td>'
-                 f'<td class="score"><a href="{rel_league}matches/{m["id"]}/index.html">{score}</a></td>'
+                 f'<td class="score">{score_html(lg, m, rel_league, score)}</td>'
                  f'<td>{team_link(reg, rel_sport, g, m["away"])}</td>'
                  + (f'<td class="venue">{escape(m["venue"] or "会場の記載なし")}</td>' if has_venue else "")
                  + '</tr>')
     return ('<div class="tbl"><table><thead><tr>' + ("<th>日時</th>" if has_date else "")
+            + ("<th>区分</th>" if has_round else "")
             + '<th>対戦校</th><th>スコア</th><th>対戦校</th>' + ("<th>会場</th>" if has_venue else "")
             + '</tr></thead><tbody>' + rows + '</tbody></table></div>')
 
@@ -419,6 +464,9 @@ def standings_notes(lg):
     if m.get("rank_from_order"):
         notes.append("公式の順位表には順位の数字が表示されていないため、公式の表の並び順を順位として表示しています。同じ成績の大学の並びも公式の表に従っています。")
     notes.extend(m.get("page_notes") or [])
+    computed = m.get("standings_computed")
+    if computed:
+        notes.append("順位表は、公式サイトの試合結果から編集部が集計した参考値です。確定した順位は連盟の公式サイトでご確認ください。")
     # 公式の表と試合一覧の集計が一致しない場合の注記
     w, d, l = {}, {}, {}
     for mt in lg["matches"]:
@@ -432,9 +480,11 @@ def standings_notes(lg):
                      else (mt["away"], mt["home"]))
         w[win] = w.get(win, 0) + 1
         l[lose] = l.get(lose, 0) + 1
-    if any((x["wins"], x.get("draws") or 0, x["losses"])
+    if not computed and any((x["wins"], x.get("draws") or 0, x["losses"])
            != (w.get(x["team"], 0), d.get(x["team"], 0), l.get(x["team"], 0)) for x in s):
         t = "公式の順位表の勝敗には、このページの日程・結果に含まれない試合（前段階の成績の引き継ぎなど）が含まれている場合があります。順位表は公式の表をそのまま掲載しています。"
+        if m.get("mania_url"):
+            t = "順位表の勝敗は、このページの日程・結果の集計と一致しない場合があります（前段階の成績の引き継ぎや、引き分けの扱いなど）。順位表は公式の表をそのまま掲載しています。"
         if m.get("parse_warnings"):
             t += "公式の資料の記載から読み取れなかった試合も、日程・結果には載せていません。"
         notes.append(t)
@@ -445,6 +495,13 @@ def shukatsu_band(sport, rel):
     """就活相談の画像バナー。rel はそのページから site/ 直下への相対パス(例 "../../")。画像は競技ごと。"""
     url = SHUKATSU_BANNER_URL_TMPL.format(sport=sport)
     ev, pos = SHUKATSU_EVENT, SHUKATSU_BANNER_POSITION
+    if not (ASSETS / f"shukatsu-banner-{sport}-pc.webp").exists():
+        return ('<aside class="cta-band" data-cta="%s" data-position="%s" aria-label="PR 就活相談のご案内">'
+                '<p class="cta-band-head"><span class="pr-badge">PR</span>就活の進め方を相談できます</p>'
+                '<p>45分・オンライン・無料。部活に入っていない方も相談できます。</p>'
+                '<p class="more"><a class="cta" href="%s" rel="noopener sponsored" '
+                "onclick=\"window.gtag&&gtag('event','%s',{position:'%s'})\">無料で就活相談する</a></p></aside>"
+                % (ev, pos, escape(url), ev, pos))
     img = f"{rel}assets/shukatsu-banner-{sport}"
     return ('<aside class="shukatsu-banner" data-cta="%s" data-position="%s" aria-label="PR 就活相談のご案内">'
             '<a href="%s" rel="noopener sponsored" '
@@ -552,8 +609,8 @@ def build_sport(sport, leagues, reg):
             "<tr>" + f'<td>{escape(date_jp(m["date"], False))}</td>'
             f'<td><a href="{lg["code"]}/index.html">{escape(lg["meta"]["name"])}</a></td>'
             f'<td>{team_link(reg, "", lg["meta"]["gender"], m["home"])}</td>'
-            f'<td class="score"><a href="{lg["code"]}/matches/{m["id"]}/index.html">{m["home_score"]} - {m["away_score"]}'
-            + (" " + mark_html("△") if is_draw(m) else "") + '</a></td>'
+            '<td class="score">' + score_html(lg, m, lg["code"] + "/", f'{m["home_score"]} - {m["away_score"]}'
+            + pk_text(m) + (" " + mark_html("△") if is_draw(m) else "")) + '</td>'
             f'<td>{team_link(reg, "", lg["meta"]["gender"], m["away"])}</td></tr>'
             for m, lg in recent)
         body += ('<section><h2>最新の結果</h2><div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
@@ -589,6 +646,19 @@ def build_league(sport, lg, leagues, reg):
                     key=match_recent_key, reverse=True)
     scheduled = sorted((m for m in lg["matches"] if m["status"] != "played"), key=match_sort_key)
     crumbs = [("index.html", "トップ"), (f"{sport}/index.html", f"大学{sp['name']}")]
+    mania = meta.get("mania_url")
+
+    def canon(sub_path=""):
+        """マニアに同じ表があるページの正規URL。大会単独のページはマニアの大会ページにそろえる。"""
+        if not mania:
+            return None
+        return mania if meta.get("no_subpages") else mania + sub_path
+
+    overdue = []
+    if mania:  # 予定日を過ぎて結果の記載がない試合は、これからの試合と分けて表示する
+        today = date.today().isoformat()
+        overdue = [m for m in scheduled if m["date"] and m["date"] < today]
+        scheduled = [m for m in scheduled if m not in overdue]
 
     # --- リーグトップ
     past = meta.get("season_year", sp["season_year"]) < sp["season_year"]
@@ -603,6 +673,10 @@ def build_league(sport, lg, leagues, reg):
     if lg["standings"]:
         body += ('<section><h2>順位表</h2>' + standings_table(lg, reg, Rs) + standings_notes(lg)
                  + '<p class="more"><a class="cta" href="standings/index.html">順位表のページへ ' + icon('arrow-right') + '</a></p></section>')
+    elif meta.get("no_standings"):
+        pass
+    elif mania:
+        body += '<section><h2>順位表</h2><p>この大会の順位表は掲載していません。日程・結果をご覧ください。</p></section>'
     else:
         body += ('<section><h2>順位表</h2><p>この大会は、公式サイトで順位表の形では公開されていません'
                  '（組み合わせ表がPDFで公開されています）。日程・結果をご覧ください。</p></section>')
@@ -613,15 +687,21 @@ def build_league(sport, lg, leagues, reg):
                  + match_table(lg, reg, shown, Rs, "")
                  + draw_note(shown) + undated_note(shown)
                  + '<p class="more"><a class="cta" href="schedule/index.html">全試合の日程・結果 ' + icon('arrow-right') + '</a></p></section>')
+    if overdue:
+        body += ('<section><h2>結果の掲載がない試合</h2><p class="note">予定日を過ぎていて、結果の記載がない試合です。</p>'
+                 + match_table(lg, reg, overdue, Rs, "") + '</section>')
     if scheduled:
         body += ('<section><h2>これからの試合</h2>'
                  + match_table(lg, reg, scheduled[:8], Rs, "") + '</section>')
-    else:
+    elif not overdue:
         body += '<section><h2>これからの試合</h2><p>この大会は全試合が終了しており、今後の予定はありません。</p></section>'
+    if mania:
+        body += (f'<p class="more">試合ごとの詳しい記録は<a href="{escape(mania)}" rel="noopener" target="_blank">'
+                 f'{escape(meta["mania_name"])}</a>へ。</p>')
     body += source_block(lg)
     write_page(base, page(base, f"{name}{ytitle} 結果・順位表 | {SITE_NAME}", body, sport=sport,
                           desc=f"{name_with_year(meta)}の試合結果・日程・順位表を毎日更新。出典: {meta['federation']}。",
-                          subnav=sub, crumbs=crumbs, sources=source_list(lg)[:1]))
+                          subnav=sub, crumbs=crumbs, sources=source_list(lg)[:1], canonical=canon()))
 
     # --- 日程・結果
     dated = {}
@@ -629,7 +709,8 @@ def build_league(sport, lg, leagues, reg):
         if m["date"]:
             dated.setdefault(m["date"], []).append(m)
     undated = [m for m in sorted(lg["matches"], key=match_sort_key) if not m["date"]]
-    body = f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。スコアから各試合のページに進めます。</p>'
+    guide = "" if mania else "スコアから各試合のページに進めます。"
+    body = f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。{guide}</p>'
     body += draw_note(lg["matches"]) + undated_note(lg["matches"])
     for d, ms in dated.items():
         body += f'<h3>{escape(date_jp(d))}</h3>' + match_table(lg, reg, ms, "../../", "../")
@@ -642,9 +723,10 @@ def build_league(sport, lg, leagues, reg):
                                         sport=sport, desc=f"{name_with_year(meta)}の全試合の日程と結果。",
                                         subnav=league_subnav(lg, "../"),
                                         crumbs=crumbs + [(f"{base}index.html", name)],
-                                        sources=source_list(lg)[:1]))
+                                        sources=source_list(lg)[:1], canonical=canon("schedule/")))
 
     # --- 順位表
+    how = "試合結果から集計した参考値。" if meta.get("standings_computed") else "公式の表をそのまま掲載。"
     body = f'<h1>{escape(name)} 順位表</h1>'
     if lg["standings"]:
         body += standings_table(lg, reg, Rs.replace("../", "../../")) + standings_notes(lg)
@@ -652,11 +734,12 @@ def build_league(sport, lg, leagues, reg):
         body += ('<p>この大会は、公式サイトで順位表の形では公開されていないため、順位表は掲載していません。'
                  '日程・結果のページをご覧ください。</p>')
     body += source_block(lg)
-    write_page(base + "standings/", page(base + "standings/", f"{name} 順位表 | {SITE_NAME}", body, sport=sport,
-                                         desc=f"{name_with_year(meta)}の順位表。公式の表をそのまま掲載。",
+    if not meta.get("no_standings"):
+        write_page(base + "standings/", page(base + "standings/", f"{name} 順位表 | {SITE_NAME}", body, sport=sport,
+                                         desc=f"{name_with_year(meta)}の順位表。{how}",
                                          subnav=league_subnav(lg, "../"),
                                          crumbs=crumbs + [(f"{base}index.html", name)],
-                                         sources=source_list(lg)[:1]))
+                                         sources=source_list(lg)[:1], canonical=canon("standings/")))
 
     # --- 大学一覧
     items = "".join(f'<li>{team_link(reg, "../../", g, t)}</li>' for t in lg["teams"])
@@ -666,10 +749,10 @@ def build_league(sport, lg, leagues, reg):
                                      desc=f"{name_with_year(meta)}に出場している{len(lg['teams'])}校の一覧。",
                                      subnav=league_subnav(lg, "../"),
                                      crumbs=crumbs + [(f"{base}index.html", name)],
-                                     sources=source_list(lg)[:1]))
+                                     sources=source_list(lg)[:1], canonical=canon()))
 
-    # --- 試合ページ
-    for m in lg["matches"]:
+    # --- 試合ページ（マニアに記録がある大会は作らない）
+    for m in [] if mania else lg["matches"]:
         mp = f"{base}matches/{m['id']}/"
         head = f'{m["home"]} vs {m["away"]}'
         if m["status"] == "played":
@@ -792,9 +875,9 @@ def build_teams(sport, leagues, reg):
                          f'<td><a href="../../../{lg["code"]}/index.html">{escape(lg["meta"]["label"])}</a></td>'
                          f'<td>{mark_html(mk) if mk else "—"}</td>'
                          f'<td>{team_link(reg, "../../../", g, opp)}</td>'
-                         f'<td class="score"><a href="../../../{lg["code"]}/matches/{m["id"]}/index.html">{sc}</a></td></tr>')
+                         f'<td class="score">{score_html(lg, m, "../../../" + lg["code"] + "/", sc + pk_text(m))}</td></tr>')
             year_blocks += (f'<section><h2>{pre}全試合の結果</h2><p class="note">スコアは{escape(name)}の得点を先に表記しています。'
-                            '試合の詳細はスコアのリンク先で確認できます。</p>'
+                            + ('' if home["meta"].get("mania_url") else '試合の詳細はスコアのリンク先で確認できます。') + '</p>'
                             + draw_note([m for _, m in ym]) + undated_note([m for _, m in ym])
                             + '<div class="tbl"><table><thead><tr><th>日付</th><th>大会</th>'
                             '<th>勝敗</th><th>対戦校</th><th>スコア</th></tr></thead><tbody>'
@@ -803,11 +886,11 @@ def build_teams(sport, leagues, reg):
         body = f'<h1>{escape(label)} {ytxt}の戦績</h1>'
         if multi:
             per = "、".join(f"{yr}年度は{n}試合（{rec}）" for yr, n, rec in summaries)
-            body += (f'<p class="lead">{escape(name)}の{g}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果を、'
+            body += (f'<p class="lead">{escape(name)}の{gender_word(sp, g)}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果を、'
                      f'年度ごとに分けて掲載しています。{per}。</p>')
         else:
             yr, n, rec = summaries[0]
-            body += (f'<p class="lead">{escape(name)}の{g}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果です。'
+            body += (f'<p class="lead">{escape(name)}の{gender_word(sp, g)}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果です。'
                      f'{yr}年度は{n}試合を掲載（{rec}）。</p>')
         body += year_blocks
         if multi:

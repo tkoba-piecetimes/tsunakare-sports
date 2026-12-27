@@ -1,0 +1,19 @@
+{
+ "gender": "男子",
+ "season_year": 2026,
+ "federation": "関東学生アメリカンフットボール連盟",
+ "federation_url": "https://www.kcfa.jp/",
+ "source_urls": [
+  "https://www.kcfa.jp/result_team/?season=2026"
+ ],
+ "rank_from_order": false,
+ "fetched_at": "2026-12-27T23:40:10+09:00",
+ "mania_url": "https://amefootmania.jp/big8/",
+ "label": "BIG8 Bブロック",
+ "name": "関東学生 BIG8 Bブロック",
+ "group": "関東学生リーグ",
+ "kind": "league",
+ "order": 101,
+ "code": "big8-b",
+ "mania_name": "アメフトマニア"
+}
