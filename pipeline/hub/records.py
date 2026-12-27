@@ -346,7 +346,6 @@ def league_year(data, sport, year):
     body += _comeback_section(ctx, matches, "q4", "第4クォーター開始時点")
     body += _comeback_section(ctx, matches, "half", "前半終了時点")
     body += _extreme_section(ctx, "得点差が最も小さい試合", extreme(matches, margin, min), "得点差{}")
-    body += _extreme_section(ctx, "得点差が最も大きい試合", extreme(matches, margin, max), "得点差{}", examples=False)
     # セット数で競う競技は、得点の合計を記録にしない
     if not any(x.get("set_ratio") is not None for c in comps for x in c.standings):
         body += _extreme_section(ctx, "両チームの得点の合計が最も多い試合", extreme(matches, total, max), "合計{}",

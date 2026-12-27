@@ -117,7 +117,8 @@ HEADING_NAMES = {
 
 def heading_name(s: str) -> str:
     s = s.translate(CHAR_FIX)
-    return HEADING_NAMES.get(s, s)
+    s = HEADING_NAMES.get(s, s)
+    return OFFICIAL_FIX.get(s, s)
 
 
 def canon(s: str) -> str:

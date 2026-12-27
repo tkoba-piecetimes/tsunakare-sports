@@ -29,7 +29,7 @@ from team_slugs import slug_for  # noqa: E402
 # 競技のアイコン(Lucide)
 SPORT_ICONS = {"basketball": "basketball", "track": "timer", "volleyball": "volleyball", "handball": "hand",
                "badminton": "shuttlecock", "tennis": "tennis-ball", "tabletennis": "table-tennis",
-               "swimming": "waves", "golf": "land-plot", "lacrosse": "swords", "baseball": "circle-dot-dashed",
+               "swimming": "waves", "golf": "land-plot", "lacrosse": "target", "baseball": "circle-dot-dashed",
                "soccer": "goal", "rugby": "shield", "rowing": "ship", "yacht": "sailboat", "amefoot": "flag"}
 
 ROOT = Path(__file__).resolve().parent.parent
