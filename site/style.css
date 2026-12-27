@@ -14,7 +14,10 @@ a:hover { color:var(--accent-dark); }
   display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.5rem; }
 .brand { display:flex; align-items:baseline; gap:.5rem; font-weight:800; color:var(--navy);
   text-decoration:none; font-size:1.25rem; letter-spacing:.02em; }
-.brand-tick { width:.55em; height:.55em; background:var(--accent); border-radius:2px; align-self:center; }
+.brand .icon { color:var(--accent); align-self:center; }
+.icon { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; }
+.icon-tile { display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:10px; background:var(--accent-soft); color:var(--accent-dark); margin-bottom:.5rem; }
+.icon-tile .icon { width:1.3rem; height:1.3rem; }
 .global-nav { display:flex; gap:.2rem; overflow-x:auto; margin-left:auto; }
 .global-nav a { color:var(--navy); text-decoration:none; font-size:.85rem; font-weight:600;
   padding:.35em .7em; border-radius:6px; white-space:nowrap; border-bottom:2px solid transparent; }
@@ -33,7 +36,7 @@ a:hover { color:var(--accent-dark); }
 .hero-sub { color:var(--sub); font-size:.85rem; margin:0; }
 main { max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
 h1 { font-size:1.35rem; line-height:1.45; }
-h2 { font-size:1.08rem; border-left:4px solid var(--accent); padding-left:.55em; margin-top:2.4em; color:var(--navy); }
+h2 { font-size:1.08rem; margin-top:2.4em; color:var(--navy); }
 h3 { font-size:.95rem; margin-top:1.6em; }
 .tbl { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px;
   box-shadow:0 1px 3px rgba(7,26,51,.06); }
@@ -62,7 +65,7 @@ table.detail td { white-space:normal; }
 .cta { display:inline-block; background:var(--accent); color:var(--navy); font-weight:700;
   font-size:.85rem; text-decoration:none; padding:.5em 1.1em; border-radius:8px; }
 .cta:hover { background:var(--accent-dark); color:#fff; }
-.report { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent);
+.report { background:var(--surface); border:1px solid var(--line);
   border-radius:12px; padding:1rem 1.2rem; box-shadow:0 1px 3px rgba(7,26,51,.06); }
 .digest { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:1rem; }
 .digest-card { background:var(--surface); border:1px solid var(--line); border-radius:12px;
@@ -75,7 +78,7 @@ table.detail td { white-space:normal; }
 .team-list li { margin:.25em 0; break-inside:avoid; }
 .pr-badge { display:inline-block; background:#fef3c7; color:#92400e; font-size:.65rem; font-weight:700;
   padding:.15em .45em; border-radius:4px; margin-right:.5em; vertical-align:middle; letter-spacing:.02em; }
-.cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
+.cta-band { background:var(--accent-soft); border:1px solid var(--line);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
 .shukatsu-banner{max-width:720px;margin:1.6rem auto 0}

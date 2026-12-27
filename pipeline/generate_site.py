@@ -22,7 +22,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import (GA_MEASUREMENT_ID, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
+from icons import icon  # noqa: E402
 from team_slugs import slug_for  # noqa: E402
+
+# 競技のアイコン(Lucide)
+SPORT_ICONS = {"basketball": "basketball", "track": "timer", "volleyball": "volleyball", "handball": "hand",
+               "badminton": "shuttlecock", "tennis": "tennis-ball", "tabletennis": "table-tennis",
+               "swimming": "waves", "golf": "land-plot"}
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -241,7 +247,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{rel}index.html"><span class="brand-tick"></span>{escape(SITE_NAME)}</a>
+    <a class="brand" href="{rel}index.html">{icon("trophy")}{escape(SITE_NAME)}</a>
     <nav class="global-nav">{nav}</nav>
   </div>
 </header>
@@ -481,7 +487,7 @@ def build_root(sport_stats):
                  f'<span class="cat">{st["leagues"]}大会</span> '
                  f'<span class="cat">{st["teams"]}チーム</span> '
                  f'<span class="cat">{st["matches"]}試合</span>')
-        cards += (f'<div class="digest-card sport-card" style="border-top:4px solid {sp["accent"]}">'
+        cards += (f'<div class="digest-card sport-card"><span class="icon-tile">{icon(SPORT_ICONS.get(key, "trophy"))}</span>'
                   f'<h3><a href="{key}/index.html">{escape(sp["name"])}</a></h3>'
                   f'<p class="cat-line">{chips}</p></div>')
     body = ('<div class="hero"><p class="hero-kicker">College Sports</p>'
@@ -596,7 +602,7 @@ def build_league(sport, lg, leagues, reg):
                  f'{escape(meta["label"])}の結果です。{len(lg["teams"])}校・全{len(lg["matches"])}試合{upd}</p>')
     if lg["standings"]:
         body += ('<section><h2>順位表</h2>' + standings_table(lg, reg, Rs) + standings_notes(lg)
-                 + '<p class="more"><a class="cta" href="standings/index.html">順位表のページへ →</a></p></section>')
+                 + '<p class="more"><a class="cta" href="standings/index.html">順位表のページへ ' + icon('arrow-right') + '</a></p></section>')
     else:
         body += ('<section><h2>順位表</h2><p>この大会は、公式サイトで順位表の形では公開されていません'
                  '（組み合わせ表がPDFで公開されています）。日程・結果をご覧ください。</p></section>')
@@ -606,7 +612,7 @@ def build_league(sport, lg, leagues, reg):
         body += (f'<section><h2>{head_t}</h2>'
                  + match_table(lg, reg, shown, Rs, "")
                  + draw_note(shown) + undated_note(shown)
-                 + '<p class="more"><a class="cta" href="schedule/index.html">全試合の日程・結果 →</a></p></section>')
+                 + '<p class="more"><a class="cta" href="schedule/index.html">全試合の日程・結果 ' + icon('arrow-right') + '</a></p></section>')
     if scheduled:
         body += ('<section><h2>これからの試合</h2>'
                  + match_table(lg, reg, scheduled[:8], Rs, "") + '</section>')
@@ -853,7 +859,10 @@ a:hover { color:var(--accent-dark); }
   display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.5rem; }
 .brand { display:flex; align-items:baseline; gap:.5rem; font-weight:800; color:var(--navy);
   text-decoration:none; font-size:1.25rem; letter-spacing:.02em; }
-.brand-tick { width:.55em; height:.55em; background:var(--accent); border-radius:2px; align-self:center; }
+.brand .icon { color:var(--accent); align-self:center; }
+.icon { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; }
+.icon-tile { display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:10px; background:var(--accent-soft); color:var(--accent-dark); margin-bottom:.5rem; }
+.icon-tile .icon { width:1.3rem; height:1.3rem; }
 .global-nav { display:flex; gap:.2rem; overflow-x:auto; margin-left:auto; }
 .global-nav a { color:var(--navy); text-decoration:none; font-size:.85rem; font-weight:600;
   padding:.35em .7em; border-radius:6px; white-space:nowrap; border-bottom:2px solid transparent; }
@@ -872,7 +881,7 @@ a:hover { color:var(--accent-dark); }
 .hero-sub { color:var(--sub); font-size:.85rem; margin:0; }
 main { max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
 h1 { font-size:1.35rem; line-height:1.45; }
-h2 { font-size:1.08rem; border-left:4px solid var(--accent); padding-left:.55em; margin-top:2.4em; color:var(--navy); }
+h2 { font-size:1.08rem; margin-top:2.4em; color:var(--navy); }
 h3 { font-size:.95rem; margin-top:1.6em; }
 .tbl { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px;
   box-shadow:0 1px 3px rgba(7,26,51,.06); }
@@ -901,7 +910,7 @@ table.detail td { white-space:normal; }
 .cta { display:inline-block; background:var(--accent); color:var(--navy); font-weight:700;
   font-size:.85rem; text-decoration:none; padding:.5em 1.1em; border-radius:8px; }
 .cta:hover { background:var(--accent-dark); color:#fff; }
-.report { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent);
+.report { background:var(--surface); border:1px solid var(--line);
   border-radius:12px; padding:1rem 1.2rem; box-shadow:0 1px 3px rgba(7,26,51,.06); }
 .digest { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:1rem; }
 .digest-card { background:var(--surface); border:1px solid var(--line); border-radius:12px;
@@ -914,7 +923,7 @@ table.detail td { white-space:normal; }
 .team-list li { margin:.25em 0; break-inside:avoid; }
 .pr-badge { display:inline-block; background:#fef3c7; color:#92400e; font-size:.65rem; font-weight:700;
   padding:.15em .45em; border-radius:4px; margin-right:.5em; vertical-align:middle; letter-spacing:.02em; }
-.cta-band { background:var(--accent-soft); border:1px solid var(--line); border-left:4px solid var(--accent);
+.cta-band { background:var(--accent-soft); border:1px solid var(--line);
   border-radius:12px; padding:1rem 1.2rem; margin-top:2.4rem; }
 .cta-band .cta-band-head { font-weight:700; margin:0 0 .5em; color:var(--ink); }
 .shukatsu-banner{max-width:720px;margin:1.6rem auto 0}
