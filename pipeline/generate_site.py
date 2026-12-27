@@ -239,6 +239,10 @@ def style_override(sp):
 
 CTA_VIEW_SCRIPT = """<script>
 (function () {
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[data-cta][data-position]');
+    if (link && window.gtag) { window.gtag('event', 'cta_click', {cta: link.dataset.cta, position: link.dataset.position}); }
+  });
   if (!('IntersectionObserver' in window)) { return; }
   var seen = new WeakSet();
   var io = new IntersectionObserver(function (entries) {
@@ -1065,6 +1069,68 @@ button.cta { font-family:inherit; border:none; cursor:pointer; min-height:40px; 
 .pick-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
 .link-row { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.85rem; }
 @media (max-width:600px){ .team-list { columns:1; } }
+"""
+
+
+STYLE += """
+
+/* 共通の読みやすさとトップの情報設計 */
+:root { --ink:#14253b; --sub:#495c70; --line:#d5dfe9; --bg:#f3f6f9; }
+body { font-size:16px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #087ca8; outline-offset:3px; }
+.header-inner, main, .footer-inner, .league-nav-inner { max-width:1120px; }
+.site-header { border-bottom:3px solid var(--accent); }
+.header-inner { padding:.8rem 1.25rem; gap:.5rem 1.25rem; }
+.global-nav a { min-height:40px; display:inline-flex; align-items:center; font-size:.94rem; }
+main { padding:0 1.25rem 3rem; }
+h1 { font-size:clamp(1.7rem, 3vw, 2.4rem); }
+h2 { font-size:clamp(1.25rem, 2.1vw, 1.65rem); }
+.home-dashboard { padding-top:1.5rem; }
+.home-intro { background:var(--navy); color:#fff; padding:clamp(1.25rem, 3vw, 2.5rem); border-radius:18px; }
+.home-kicker { font-size:.74rem; font-weight:800; letter-spacing:.14em; color:var(--accent-dark); margin:0 0 .3rem; }
+.home-intro .home-kicker { color:#a8e8ff; }
+.home-intro h1 { color:#fff; margin:.2rem 0 .65rem; font-weight:800; }
+.home-intro-copy > p:last-child { color:#d9e8f6; max-width:48rem; margin:.3rem 0 1.1rem; }
+.home-search { max-width:38rem; }
+.home-search label { display:block; font-weight:700; margin-bottom:.3rem; }
+.home-search input { min-height:48px; background:white; border:1px solid #b6c8d8; }
+.home-search button { min-height:48px; padding:.5rem 1.1rem; }
+.home-search > a { color:#d9e8f6; font-size:.88rem; }
+.home-shortcuts { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+.home-shortcuts a { color:#fff; border:1px solid #6b8199; border-radius:999px; padding:.4rem .85rem; text-decoration:none; font-size:.9rem; }
+.home-shortcuts a:hover { background:#1d3a63; }
+.home-scoreboard { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.home-dashboard section:not(.home-intro) { margin-top:2rem; scroll-margin-top:1rem; }
+.home-section-head { display:flex; justify-content:space-between; align-items:end; gap:.75rem; margin-bottom:.75rem; }
+.home-section-head h2 { margin:0; line-height:1.35; }
+.home-section-head > a { font-size:.88rem; white-space:nowrap; font-weight:700; }
+.home-panel .res-list li { padding:.75rem 1rem; }
+.home-panel .res-meta { font-size:.8rem; }
+.home-panel .res-main { font-size:1rem; font-weight:650; }
+.home-dashboard .digest { grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:.75rem; }
+.home-dashboard .sport-card { padding:1rem; }
+.home-dashboard .sport-card { position:relative; }
+.home-dashboard .sport-card h3 { margin:.1rem 0 .4rem; }
+.home-dashboard .sport-card h3 a::after { content:""; position:absolute; inset:0; border-radius:inherit; }
+.home-dashboard .sport-card:focus-within { outline:3px solid #087ca8; outline-offset:2px; }
+.home-dashboard .home-next { background:#e5f4fa; border:1px solid #b8deed; border-radius:16px; padding:clamp(1rem, 2.5vw, 2rem); }
+.home-cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.home-cta-grid > div { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; }
+.home-cta-grid h3 { margin:.4rem 0; font-size:1.1rem; }
+.home-cta-grid p { color:var(--sub); margin:.3rem 0 .8rem; }
+.home-cta-grid .cta { min-height:44px; background:var(--navy); color:#fff; }
+.tuna-link { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:8px; padding:.4rem .7rem; text-decoration:none; font-size:.88rem; font-weight:700; }
+@media(max-width:760px) {
+  .home-scoreboard, .home-cta-grid { grid-template-columns:1fr; gap:0; }
+  .home-cta-grid { gap:.75rem; }
+  .home-intro { border-radius:12px; }
+  .header-inner, main, .footer-inner { padding-left:1rem; padding-right:1rem; }
+  .home-section-head { align-items:start; }
+  .home-search .search-row { flex-wrap:wrap; }
+  .home-search input { flex:1 1 10rem; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; } }
+
 """
 
 
