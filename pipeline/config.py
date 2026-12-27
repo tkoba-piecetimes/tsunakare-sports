@@ -5,9 +5,9 @@
 """
 
 # ---- サイト全体（仮置き。ここ1行で変えられる） ----
-SITE_BASE = "https://sports.tunakare.jp/"   # 仮のURL（未取得・未設定）
+SITE_BASE = "https://sports.tunakare.jp/"   # 本番のURL
 SITE_NAME = "ツナカレ スポーツ"               # 仮のサイト名
-GA_MEASUREMENT_ID = ""                       # 空ならGA4タグを出さない
+GA_MEASUREMENT_ID = "G-4VZD784MP6"                       # 空ならGA4タグを出さない
 
 # ---- 就活相談の帯（大学ページの末尾にだけ置く） ----
 SHUKATSU_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"
