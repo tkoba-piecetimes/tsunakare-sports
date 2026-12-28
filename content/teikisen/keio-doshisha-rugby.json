@@ -1,0 +1,35 @@
+{
+ "slug": "keio-doshisha-rugby",
+ "name": "慶應義塾大学・同志社大学ラグビー定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "慶應義塾大学",
+  "同志社大学"
+ ],
+ "sports": [
+  "rugby"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "年により異なる（2026年は8月）",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第107回",
+  "result": "同志社大学が59対26で勝利"
+ },
+ "summary": "東西の伝統校が対戦するラグビーの定期戦です。2026年に第107回を迎えました。",
+ "sources": [
+  {
+   "label": "同志社大学ラグビー部",
+   "url": "https://www.doshisha-rugby.com/game/20260829"
+  },
+  {
+   "label": "慶應義塾體育會蹴球部",
+   "url": "https://keiorugby.com/match-results/98253/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

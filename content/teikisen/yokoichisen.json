@@ -1,0 +1,31 @@
+{
+ "slug": "yokoichisen",
+ "name": "横浜市立大学・東京都立大学定期戦",
+ "aka": [
+  "横市戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "横浜市立大学",
+  "東京都立大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": null,
+ "season": "6月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "",
+  "result": "東京都立大学が8対3で勝利"
+ },
+ "summary": "首都圏の公立大学2校が、両校を会場に交互に開いている定期戦です。",
+ "sources": [
+  {
+   "label": "東京都立大学",
+   "url": "https://gs.tmu.ac.jp/activities/yokoichi.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "toshosen-regatta",
+ "name": "東京大学・一橋大学対校競漕大会",
+ "aka": [
+  "東商戦"
+ ],
+ "kind": "single",
+ "universities": [
+  "東京大学",
+  "一橋大学"
+ ],
+ "sports": [
+  "rowing"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "4月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第78回",
+  "result": "東京大学が対校の全4種目で優勝"
+ },
+ "summary": "起源は明治20年代の対校戦にさかのぼる、ボートの対校戦です。",
+ "sources": [
+  {
+   "label": "東京大学",
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/articles/z0602_00090.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

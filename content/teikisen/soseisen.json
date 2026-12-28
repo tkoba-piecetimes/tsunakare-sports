@@ -1,0 +1,31 @@
+{
+ "slug": "soseisen",
+ "name": "東京大学・京都大学総合対校戦（双青戦）",
+ "aka": [
+  "双青戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "東京大学",
+  "京都大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "2009年（総合戦として）",
+ "season": null,
+ "organizer": null,
+ "rule": null,
+ "latest": null,
+ "summary": "両校の運動部がそれぞれ続けてきた対校戦を、2009年に総合戦としてまとめたものです。",
+ "sources": [
+  {
+   "label": "東京大学",
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/articles/z0602_00066.html"
+  },
+  {
+   "label": "東京大学",
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/articles/t_z0602_00075.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-handball",
+ "name": "早慶ハンドボール定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "handball"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は11月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "",
+  "result": "男子は早稲田大学が31対29、女子は早稲田大学が39対9で勝利"
+ },
+ "summary": "男子は2026年に第74回、女子は第23回を迎えました。",
+ "sources": [
+  {
+   "label": "早稲田大学ハンドボール部",
+   "url": "https://wasedahandball.com/archives/8043"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

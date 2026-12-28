@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-lacrosse",
+ "name": "早慶ラクロス定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "lacrosse"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は5月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第34回",
+  "result": "男子は慶應義塾大学が7対4、女子は早稲田大学が6対4で勝利"
+ },
+ "summary": "男女そろって開かれるラクロスの定期戦です。2026年は日吉で第34回を開きました。",
+ "sources": [
+  {
+   "label": "慶應義塾大学男子ラクロス部",
+   "url": "https://www.keiomenslacrosse.com/blog/game-report/9393"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/news/2026/05/27/58045/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

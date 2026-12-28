@@ -12,6 +12,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from config import today_jst
+
 CONTENT = Path(__file__).resolve().parent.parent / "content" / "clubs"
 
 CONTACT_URL = ("https://media.tunakare.jp/contact/student/?utm_source=sports_clubs"
@@ -62,7 +64,7 @@ def validate(club, today=None):
     """掲載できない理由の一覧を返す。空なら掲載できる。"""
     if not isinstance(club, dict):
         return ["内容がオブジェクトではありません"]
-    today = today or datetime.date.today()
+    today = today or today_jst()
     errors = []
     if club.get("consent") is not True:
         errors.append("部の了承(consent: true)がありません")

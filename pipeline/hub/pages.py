@@ -27,6 +27,19 @@ def write(data, path, title, body, desc, *, crumbs=(("index.html", "トップ"),
 
 # ---------------------------------------------------------------- 結果の行
 
+def side_html(data, m, rel, side):
+    """対戦の片側の大学名。勝敗がついた試合は、勝った側に「勝」の印を付けて太くする。引き分けは飾らない。"""
+    name = data.team(rel, m[side])
+    if m["status"] != "played" or m["home_score"] is None or m["away_score"] is None:
+        return name
+    mark = data.gs.result_for(m, m[side])
+    if mark == "○":
+        return f'<span class="res-win"><span class="win-mark">勝</span>{name}</span>'
+    if mark == "●":
+        return f'<span class="res-lose">{name}</span>'
+    return name
+
+
 def result_row(data, x, rel):
     gs, c, m = data.gs, x["comp"], x["m"]
     head = (f'<p class="res-meta"><span>{escape(gs.date_jp(x["date"]))}</span> '
@@ -48,8 +61,8 @@ def result_row(data, x, rel):
                      + (" " + gs.mark_html("△") if gs.is_draw(m) else ""))
         else:
             score = escape(f'{m.get("time") or ""} 予定'.strip())
-        main = (f'<p class="res-main">{data.team(rel, m["home"])} '
-                f'{data.score_link(rel, c, m, score, "res-score")} {data.team(rel, m["away"])}</p>')
+        main = (f'<p class="res-main">{side_html(data, m, rel, "home")} '
+                f'{data.score_link(rel, c, m, score, "res-score")} {side_html(data, m, rel, "away")}</p>')
     return f'<li data-sport="{x["sport"]}">{head}{main}</li>'
 
 

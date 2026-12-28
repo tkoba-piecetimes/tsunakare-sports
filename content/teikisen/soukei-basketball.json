@@ -1,0 +1,39 @@
+{
+ "slug": "soukei-basketball",
+ "name": "早慶バスケットボール定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "basketball"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は6月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第84回",
+  "result": "男子は早稲田大学が86対68、女子は早稲田大学が103対41で勝利"
+ },
+ "summary": "男女の試合を同じ日に行う定期戦です。2026年に第84回を迎えました。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=58949"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=58959"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

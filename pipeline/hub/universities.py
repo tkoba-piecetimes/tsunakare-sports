@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from html import escape
 
-from config import SITE_BASE, SPORTS
+from config import SITE_BASE, SPORTS, today_jst
 
 from . import pages, store
 
@@ -27,6 +27,15 @@ def recent_matches(u, n=5):
                    key=lambda x: (x[1]["date"], (x[1].get("time") or "").zfill(5)), reverse=True)[:n]
     return year, [{"sport": c.sport, "comp": c, "date": m["date"], "time": m.get("time") or "", "m": m}
                   for c, m in items]
+
+
+def next_matches(u, today, n=3):
+    """今日以降の予定。近い順に n 件。"""
+    items = sorted(((c, m) for c, m in u["matches"]
+                    if m["status"] == "scheduled" and m.get("date") and m["date"] >= today),
+                   key=lambda x: (x[1]["date"], (x[1].get("time") or "").zfill(5)))[:n]
+    return [{"sport": c.sport, "comp": c, "date": m["date"], "time": m.get("time") or "", "m": m}
+            for c, m in items]
 
 
 def rank_label(e):
@@ -61,8 +70,86 @@ def band():
             f"onclick=\"window.gtag&&gtag('event','cv_shukatsu_click',{{position:'{pos}'}})\">無料で就活相談する</a></p></aside>")
 
 
-def build_page(data, name, u, members):
+def past_details(count, inner):
+    """前の年度をたたんでおく。"""
+    return f'<details class="past-years"><summary>過去の年度（{count}件）</summary>{inner}</details>'
+
+
+def sport_table(data, sport, es, heading, rel):
+    """1競技の成績の表。狭い画面では CSS で1行ずつのカードにするため、表の役割を role で保つ。"""
+    def cell(cls, label, value, extra=""):
+        return f'<td role="cell" class="{cls}{extra}" data-label="{label}">{value}</td>'
+
+    rows = ""
+    for e in es:
+        gender = data.gender_label(sport, e["gender"])
+        rows += ('<tr role="row">'
+                 + cell("c-gender", "男女", escape(gender or "—"), "" if gender else " is-blank")
+                 + cell("c-name", "大会", f'<a href="{rel}{e["comp"].url}">{escape(e["label"])}</a>')
+                 + cell("c-year", "年度", f'{e["comp"].year}年度')
+                 + cell("rank c-rank", "順位", rank_label(e), "" if e["rank"] is not None else " is-none")
+                 + cell("c-record", heading, escape(e["record"]))
+                 + "</tr>")
+    head = "".join(f'<th role="columnheader" scope="col">{t}</th>' for t in ("男女", "大会", "年度", "順位", heading))
+    return ('<div class="tbl"><table class="uni-table" role="table">'
+            f'<thead role="rowgroup"><tr role="row">{head}</tr></thead>'
+            f'<tbody role="rowgroup">{rows}</tbody></table></div>')
+
+
+def sport_section(data, u, sport, es, rel):
+    latest = {}   # 男女で最新の年度が違うことがあるため、男女ごとに見る
+    for e in es:
+        latest[e["gender"]] = max(e["comp"].year, latest.get(e["gender"], 0))
+    now = [e for e in es if e["comp"].year == latest[e["gender"]]]
+    past = sorted((e for e in es if e["comp"].year != latest[e["gender"]]), key=lambda e: -e["comp"].year)
+    heading = "勝敗" if all(e["comp"].kind == "league" for e in es) else "勝敗・得点・記録"
+    links = " ".join(
+        f'<a href="{rel}{href}">{escape(data.sport_name(sport))}'
+        f'{(" " + data.gender_label(sport, g)).rstrip() if g else ""}の大学ページ</a>'
+        for (s, g), href in sorted(u["pages"].items()) if s == sport)
+    note = ('<p class="note">※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。</p>'
+            if any(e["inferred"] for e in es) else "")
+    if any(e["reference"] and e["rank"] is not None for e in es):
+        note += ('<p class="note">（参考）を付けた順位は、公式サイトの試合結果から編集部が集計したものです。'
+                 '確定した順位は連盟の公式サイトでご確認ください。</p>')
+    table = sport_table(data, sport, now, heading, rel)
+    if past:
+        table += past_details(len(past), sport_table(data, sport, past, heading, rel))
+    return (f'<section class="uni-sport" id="sport-{sport}" data-c="{sport}"><h2 class="sport-head"><span class="icon-tile">'
+            f'{data.gs.icon(data.gs.SPORT_ICONS.get(sport, "trophy"))}</span>{escape(data.sport_name(sport))}</h2>'
+            f'{table}{note}<p class="link-row">{links}</p></section>')
+
+
+def sport_jump(data, sports):
+    """競技の欄へ飛ぶ入口。1競技の大学では出さない。"""
+    if len(sports) < 2:
+        return ""
+    links = "".join(
+        f'<a class="sport-tag" data-c="{k}" href="#sport-{k}">'
+        f'{data.gs.icon(data.gs.SPORT_ICONS.get(k, "trophy"))}{escape(data.sport_name(k))}</a>' for k in sports)
+    return f'<section><h2>競技から見る</h2><nav class="sport-jump" aria-label="競技の欄へ移動">{links}</nav></section>'
+
+
+def firsts_section(data, firsts):
+    """公式順位が1位の大会。最新年度の分を見せ、前の年度はたたむ。"""
+    def items(es):
+        return "<ul>" + "".join(
+            f'<li>{escape(data.sport_name(e["sport"]))} '
+            f'{"" if e["gender"] in e["label"] else escape(data.gender_label(e["sport"], e["gender"])) + " "}'
+            f'{escape(e["label"])}（{e["comp"].year}年度）</li>'
+            for e in es) + "</ul>"
+
+    latest = max(e["comp"].year for e in firsts)
+    now = [e for e in firsts if e["comp"].year == latest]
+    past = sorted((e for e in firsts if e["comp"].year != latest), key=lambda e: -e["comp"].year)
+    return (f'<section><h2>公式順位が1位の大会（{len(firsts)}件）</h2>'
+            '<p class="note">それぞれの部・リーグ・区分の中の順位です。</p>'
+            + items(now) + (past_details(len(past), items(past)) if past else "") + "</section>")
+
+
+def build_page(data, name, u, members, today=None):
     rel = "../../"
+    today = today or today_jst().isoformat()
     entries = sorted_entries(data, u)
     sports = list(dict.fromkeys(e["sport"] for e in entries))
     firsts = [e for e in entries if e["rank"] == 1 and not e["inferred"] and not e["reference"]
@@ -72,39 +159,21 @@ def build_page(data, name, u, members):
             '<p class="note">この一覧は当サイトに掲載している競技の範囲で、大学の全運動部ではありません。</p>'
             f'<p><button type="button" class="cta" data-myteam="{u["slug"]}" data-root="{rel}" hidden>'
             'マイチームに登録する</button> <span class="note" data-myteam-status role="status"></span></p>')
-    body += f'<p class="cat-line"><span class="cat">掲載{len(sports)}競技</span></p>'
-    if firsts:
-        items = "".join(
-            f'<li>{escape(data.sport_name(e["sport"]))} '
-            f'{"" if e["gender"] in e["label"] else escape(data.gender_label(e["sport"], e["gender"])) + " "}'
-            f'{escape(e["label"])}（{e["comp"].year}年度）</li>'
-            for e in firsts)
-        body += (f'<section><h2>公式順位が1位の大会（{len(firsts)}件）</h2>'
-                 '<p class="note">それぞれの部・リーグ・区分の中の順位です。</p>'
-                 f'<ul>{items}</ul></section>')
-    for sport in sports:
-        es = [e for e in entries if e["sport"] == sport]
-        rows = "".join(
-            f'<tr><td>{escape(data.gender_label(sport, e["gender"]) or "—")}</td><td><a href="{rel}{e["comp"].url}">'
-            f'{escape(e["label"])}</a></td><td>{e["comp"].year}年度</td><td class="rank">{rank_label(e)}</td>'
-            f'<td>{escape(e["record"])}</td></tr>' for e in es)
-        heading = "勝敗" if all(e["comp"].kind == "league" for e in es) else "勝敗・得点・記録"
-        links = " ".join(
-            f'<a href="{rel}{href}">{escape(data.sport_name(sport))}'
-            f'{(" " + data.gender_label(sport, g)).rstrip() if g else ""}の大学ページ</a>'
-            for (s, g), href in sorted(u["pages"].items()) if s == sport)
-        note = ('<p class="note">※を付けた順位は、公式の最終順位表に載っていないため、勝敗などから編集部が推定した順位です。</p>'
-                if any(e["inferred"] for e in es) else "")
-        if any(e["reference"] and e["rank"] is not None for e in es):
-            note += ('<p class="note">（参考）を付けた順位は、公式サイトの試合結果から編集部が集計したものです。'
-                     '確定した順位は連盟の公式サイトでご確認ください。</p>')
-        body += (f'<section data-c="{sport}"><h2 class="sport-head"><span class="icon-tile">'
-                 f'{data.gs.icon(data.gs.SPORT_ICONS.get(sport, "trophy"))}</span>{escape(data.sport_name(sport))}</h2><div class="tbl"><table><thead><tr><th>男女</th>'
-                 f'<th>大会</th><th>年度</th><th>順位</th><th>{heading}</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                 f'{note}<p class="link-row">{links}</p></section>')
+    panels = ""
+    upcoming = next_matches(u, today)
+    if upcoming:
+        panels += '<section><h2>次の試合</h2>' + pages.result_list(data, upcoming, rel) + "</section>"
     year, recent = recent_matches(u)
     if recent:
-        body += f'<section><h2>直近の試合結果（{year}年度）</h2>' + pages.result_list(data, recent, rel) + "</section>"
+        panels += f'<section><h2>直近の試合結果（{year}年度）</h2>' + pages.result_list(data, recent, rel) + "</section>"
+    if panels:
+        body += f'<div class="uni-now">{panels}</div>'
+    body += f'<!--versus:{u["slug"]}-->'
+    body += sport_jump(data, sports)
+    for sport in sports:
+        body += sport_section(data, u, sport, [e for e in entries if e["sport"] == sport], rel)
+    if firsts:
+        body += firsts_section(data, firsts)
     others = related_unis(data, name, members)
     if others:
         body += ('<section><h2>同じ大会に出ている大学</h2><ul class="team-list">'

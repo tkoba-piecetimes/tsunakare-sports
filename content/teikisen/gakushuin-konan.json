@@ -1,0 +1,32 @@
+{
+ "slug": "gakushuin-konan",
+ "name": "学習院大学対甲南大学運動競技総合定期戦",
+ "aka": [
+  "甲南戦",
+  "学習院戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "学習院大学",
+  "甲南大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1956",
+ "season": null,
+ "organizer": "両大学が当番校を毎年交互に担当",
+ "rule": null,
+ "latest": {
+  "year": "2024",
+  "label": "第68回",
+  "result": "甲南大学が24.5対7.5で優勝"
+ },
+ "summary": "東京と神戸の2校が、当番校を毎年交代しながら続けている総合定期戦です。",
+ "sources": [
+  {
+   "label": "甲南大学",
+   "url": "https://www.konan-u.ac.jp/news/archives/50711"
+  }
+ ],
+ "checked": "2026-12-28"
+}

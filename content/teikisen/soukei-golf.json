@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-golf",
+ "name": "オール早慶ゴルフ定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "golf"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は6月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第59回",
+  "result": "男女とも早稲田大学が勝利"
+ },
+ "summary": "2026年に第59回を迎えた、ゴルフの定期戦です。",
+ "sources": [
+  {
+   "label": "早稲田大学ゴルフ部",
+   "url": "https://univ.waseda-golf.com/2026/06/07/3064/"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

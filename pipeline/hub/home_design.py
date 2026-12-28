@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
 """大学スポーツのトップ。結果確認、大学検索、再訪の入口をまとめる。"""
-from datetime import date
 from html import escape
 
-from config import SHOW_CLUBS, SITE_NAME
+from config import SHOW_CLUBS, SITE_NAME, today_jst
 from . import pages, records, store
 
 
 def build_root(data):
-    upcoming = store.scheduled_items(data, date.today().isoformat())[:4]
+    upcoming = store.scheduled_items(data, today_jst().isoformat())[:4]
     latest = store.latest_across(data, n=4, per_sport=2)
     body = f"""
 <div class="home-dashboard">
@@ -54,14 +53,7 @@ def build_root(data):
   </div>
   <section class="home-photo-stories" aria-labelledby="photo-stories-title">
     <div class="home-section-head"><div><p class="home-kicker">PHOTO STORIES</p><h2 id="photo-stories-title">写真で見る大学スポーツ</h2></div></div>
-    <div class="photo-story-grid">
-      <figure>
-        <a class="photo-story-link" href="baseball/index.html"><img src="assets/sports-baseball.jpg" alt="" width="1200" height="761" loading="lazy">
-          <span>大学野球の結果・順位を見る →</span></a>
-        <figcaption>早稲田大学野球部 東京六大学秋季大会優勝（2020年）<br>
-          <a href="https://commons.wikimedia.org/wiki/File:Waseda_University_Baseball_Club_201108b.jpg">江戸村のとくぞう / Wikimedia Commons</a> ·
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · サイズ変更</figcaption>
-      </figure>
+    <div class="photo-story-grid is-single">
       <figure>
         <a class="photo-story-link" href="soccer/index.html"><img src="assets/sports-soccer.jpg" alt="" width="1200" height="663" loading="lazy">
           <span>大学サッカーの結果・順位を見る →</span></a>
@@ -79,6 +71,10 @@ def build_root(data):
     body += "</section>"
     purposes = [("find/index.html", "高校生の大学選び", "競技や地域から大学の運動部を探す。"),
                 ("my-team/index.html", "マイチーム", "応援する大学を登録して結果をまとめて見る。")]
+    if getattr(data, "versus", None):
+        purposes.insert(0, ("versus/index.html", "大学対決", "2つの大学の対戦結果を競技ごとに見る。"))
+    if getattr(data, "teikisen", None):
+        purposes.insert(1, ("teikisen/index.html", "大学の定期戦", "大学どうしで続く対抗戦を知る。"))
     if SHOW_CLUBS:
         purposes.append(("clubs/index.html", "部の紹介", "大学の部の紹介ページを見る。"))
     body += ('<section><div class="home-section-head"><div><p class="home-kicker">EXPLORE</p>'

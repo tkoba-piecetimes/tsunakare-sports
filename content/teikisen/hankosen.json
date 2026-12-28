@@ -1,0 +1,27 @@
+{
+ "slug": "hankosen",
+ "name": "大阪公立大学・東京都立大学総合競技大会",
+ "aka": [
+  "阪公戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "大阪公立大学",
+  "東京都立大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": null,
+ "season": "7月初旬",
+ "organizer": null,
+ "rule": "各競技の勝負による総合優勝",
+ "latest": null,
+ "summary": "東西の公立大学2校による総合大会です。会場は大阪と東京で交互に移り、2026年に第74回を開きました。",
+ "sources": [
+  {
+   "label": "東京都立大学",
+   "url": "https://gs.tmu.ac.jp/activities/hankosen.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -6,10 +6,9 @@
 """
 import re
 from collections import defaultdict
-from datetime import date
 from html import escape
 
-from config import SPORTS
+from config import SPORTS, today_jst
 
 SHOW = 5          # 一覧で出す件数
 TIE_LIMIT = 10    # これより多い同点の記録は件数と一部の例を示す
@@ -120,7 +119,7 @@ def win_streaks(matches, today=None):
     予定日を過ぎて結果の記載がない試合がある大学も数えない。引き分けは PK戦の結果があればそれで勝敗を付ける。
     返り値は {(gender, 大学): 最長の連勝数}。
     """
-    today = today or date.today().isoformat()
+    today = today or today_jst().isoformat()
     by_team = defaultdict(list)
     for m in matches:
         if m.get("status") == "cancelled":

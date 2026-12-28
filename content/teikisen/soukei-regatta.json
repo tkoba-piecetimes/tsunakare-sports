@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-regatta",
+ "name": "早慶レガッタ",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "rowing"
+ ],
+ "other_sports": [],
+ "since": "1905",
+ "season": "4月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第95回",
+  "result": "対校エイトは男女とも早稲田大学、男子第二エイトは慶應義塾大学が勝利"
+ },
+ "summary": "隅田川で開かれる、両校のボート部による対抗戦です。戦争などによる中断をはさみ、2026年に第95回を迎えました。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=57409"
+  },
+  {
+   "label": "早慶レガッタ",
+   "url": "https://regattawk.wixsite.com/the-regatta/about-us"
+  }
+ ],
+ "checked": "2026-12-28"
+}

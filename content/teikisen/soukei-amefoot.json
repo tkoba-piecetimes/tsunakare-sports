@@ -1,0 +1,31 @@
+{
+ "slug": "soukei-amefoot",
+ "name": "早慶アメリカンフットボール対校戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "amefoot"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は4月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第74回",
+  "result": "早稲田大学が20対7で勝利"
+ },
+ "summary": "春に行われるアメリカンフットボールの対校戦です。2026年は駒沢で第74回を開きました。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=57630"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "doshisha-rikkyo",
+ "name": "同志社大学・立教大学総合定期戦",
+ "aka": [],
+ "kind": "multi",
+ "universities": [
+  "同志社大学",
+  "立教大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年度の開会式は6月",
+ "organizer": "両校の体育会",
+ "rule": null,
+ "latest": {
+  "year": "",
+  "label": "第74回（2025年度）",
+  "result": "同志社大学が16勝9敗で総合優勝"
+ },
+ "summary": "両校の体育会が競技ごとに対戦する総合定期戦です。2026年度で第75回を迎えました。",
+ "sources": [
+  {
+   "label": "立教大学（第75回 開会式）",
+   "url": "https://www.rikkyo.ac.jp/news/2026/07/mknpps0000052okd.html"
+  },
+  {
+   "label": "立教大学（第74回 閉会式）",
+   "url": "https://www.rikkyo.ac.jp/news/2026/03/mknpps000003tieu.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

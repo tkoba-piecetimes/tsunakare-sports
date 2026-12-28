@@ -1,0 +1,40 @@
+{
+ "slug": "nanadaisen",
+ "name": "全国七大学総合体育大会",
+ "aka": [
+  "七大戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "北海道大学",
+  "東北大学",
+  "東京大学",
+  "名古屋大学",
+  "京都大学",
+  "大阪大学",
+  "九州大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1962",
+ "season": null,
+ "organizer": "主管は7大学の持ち回り",
+ "rule": "競技ごとの順位による総合得点",
+ "latest": {
+  "year": "2026",
+  "label": "第65回",
+  "result": "大阪大学が総合優勝"
+ },
+ "summary": "7つの国立大学が、40を超える競技種目の順位を得点にして競う総合大会です。",
+ "sources": [
+  {
+   "label": "大阪大学",
+   "url": "https://www.osaka-u.ac.jp/ja/news/topics/2026/10/08002"
+  },
+  {
+   "label": "大会公式サイト",
+   "url": "https://7univ-nanadaisen.jp/about/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

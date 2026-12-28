@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-tabletennis",
+ "name": "早慶卓球定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "tabletennis"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は6月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第83回",
+  "result": "男子は早稲田大学が7対2、女子は早稲田大学が4対3で勝利"
+ },
+ "summary": "2026年に第83回を迎えた、卓球の定期戦です。",
+ "sources": [
+  {
+   "label": "早稲田大学卓球部",
+   "url": "http://wasedatt.jp/game-result/"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

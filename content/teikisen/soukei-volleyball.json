@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-volleyball",
+ "name": "早慶バレーボール定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "volleyball"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は6月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第90回",
+  "result": "男子は慶應義塾大学が3対1、女子は早稲田大学が3対0で勝利"
+ },
+ "summary": "2026年に第90回を迎えた、バレーボールの定期戦です。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=58415"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=58469"
+  }
+ ],
+ "checked": "2026-12-28"
+}

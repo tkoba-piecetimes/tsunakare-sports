@@ -1,0 +1,37 @@
+{
+ "slug": "soukei-soccer",
+ "name": "早慶サッカー定期戦",
+ "aka": [
+  "早慶クラシコ"
+ ],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "soccer"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は8月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第77回・男子",
+  "result": "慶應義塾大学が3対1で勝利"
+ },
+ "summary": "2026年の第77回は国立競技場で開かれました。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=59865"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

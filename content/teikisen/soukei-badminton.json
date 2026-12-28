@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-badminton",
+ "name": "早慶バドミントン定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "badminton"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は11月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第74回",
+  "result": "男子は早稲田大学が11対4、女子は早稲田大学が5対0で勝利"
+ },
+ "summary": "2026年に第74回を迎えた、バドミントンの定期戦です。",
+ "sources": [
+  {
+   "label": "早稲田大学バドミントン部",
+   "url": "https://waseda-bad.com/blog/"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

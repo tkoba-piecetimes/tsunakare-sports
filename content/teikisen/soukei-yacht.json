@@ -1,0 +1,31 @@
+{
+ "slug": "soukei-yacht",
+ "name": "早慶戦（ヨット）",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "yacht"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は9月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "",
+  "result": "早稲田大学が勝利"
+ },
+ "summary": "両校のヨット部による定期戦です。2026年は早稲田大学が勝利しました。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

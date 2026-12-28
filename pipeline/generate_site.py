@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
-                    SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS)
+                    SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS, today_jst)
 from icons import icon  # noqa: E402
 from mania_names import is_joint  # noqa: E402
 from team_slugs import slug_for  # noqa: E402
@@ -211,7 +211,7 @@ MENU = [("results", "試合結果"), ("sports", "競技"), ("universities", "大
 def menu_html(path, rel):
     """現在地には aria-current を付ける。競技のページは「競技」、大学選びは「大学」に含める。"""
     top = path.split("/")[0]
-    section = "sports" if top in SPORTS else ("universities" if top == "find" else top)
+    section = "sports" if top in SPORTS else ("universities" if top in ("find", "versus", "teikisen") else top)
     out = ""
     for key, label in MENU:
         cur = ""
@@ -436,7 +436,7 @@ def match_table(lg, reg, ms, rel_sport, rel_league):
         if lg["meta"].get("mania_url") and m["status"] != "played":
             # 備考は中止・延期の知らせのときだけ出す。予定日を過ぎた試合は「未実施」と断定しない
             note = m.get("note") or ""
-            past = m["date"] and m["date"] < date.today().isoformat()
+            past = m["date"] and m["date"] < today_jst().isoformat()
             score = (escape(note) if ("中止" in note or "延期" in note)
                      else STATUS_LABELS.get(m["status"], "記載なし" if past else "未実施"))
         score += pk_text(m)
@@ -684,7 +684,7 @@ def build_league(sport, lg, leagues, reg):
 
     overdue = []
     if mania:  # 予定日を過ぎて結果の記載がない試合は、これからの試合と分けて表示する
-        today = date.today().isoformat()
+        today = today_jst().isoformat()
         overdue = [m for m in scheduled if m["date"] and m["date"] < today]
         scheduled = [m for m in scheduled if m not in overdue]
 
@@ -1193,16 +1193,50 @@ section[data-c] thead th { background:var(--accent-soft); color:var(--navy); }
 """ + sport_color_css()
 
 
+STYLE += """
+.photo-story-grid.is-single { grid-template-columns:minmax(0,560px); }
+/* 勝敗の見分け */
+.res-win { font-weight:900; }
+.res-win a { color:var(--navy); }
+.res-lose, .res-lose a { font-weight:400; color:var(--sub); }
+.win-mark { display:inline-block; font-size:.7rem; font-weight:700; line-height:1.4; padding:0 .3em; margin-right:.3em; border:1px solid var(--navy); border-radius:4px; color:var(--navy); vertical-align:.1em; }
+/* 大学ページ */
+.uni-now { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px,100%), 1fr)); gap:0 1.25rem; align-items:start; }
+.uni-now > section { min-width:0; }
+.sport-jump { display:flex; flex-wrap:wrap; gap:.5rem; }
+.sport-jump .sport-tag { min-height:44px; padding:.3em .9em; font-size:.88rem; border-radius:8px; text-decoration:none; }
+.sport-jump .sport-tag:hover { color:#fff; text-decoration:underline; }
+.uni-sport { scroll-margin-top:1rem; }
+.past-years { margin-top:.6rem; }
+.past-years summary { cursor:pointer; min-height:40px; padding:.5rem 0; color:var(--navy-2); font-size:.88rem; font-weight:700; }
+@media (max-width:600px){
+  .uni-table, .uni-table tbody { display:block; }
+  .uni-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .uni-table tbody tr { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; align-items:center; gap:.1rem .7rem; padding:.55rem .8rem; border-bottom:1px solid var(--line); }
+  .uni-table tbody tr:last-child { border-bottom:none; }
+  .uni-table tbody td { display:block; border:none; padding:0; white-space:normal; min-width:0; overflow-wrap:anywhere; text-align:left; font-size:.82rem; color:var(--sub); }
+  .uni-table tbody td.c-name { grid-area:1/1/2/4; font-size:.92rem; line-height:1.45; font-weight:700; color:var(--ink); }
+  .uni-table tbody td.c-rank { grid-area:1/4/3/5; font-size:1.2rem; text-align:right; color:var(--navy); max-width:7rem; }
+  .uni-table tbody td.c-rank.is-none { font-size:.8rem; font-weight:400; color:var(--sub); }
+  .uni-table tbody td.c-gender { grid-row:2; }
+  .uni-table tbody td.c-year { grid-row:2; }
+  .uni-table tbody td.c-record { grid-row:2; }
+  .uni-table tbody td.is-blank { display:none; }
+  .uni-sport { margin-top:1.6rem; }
+}
+"""
+
+
 def write_assets_and_sitemap():
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
     (SITE / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    for name in ["ogp.png", "sports-rugby-hero.jpg", "sports-baseball.jpg", "sports-soccer.jpg"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
+    for name in ["ogp.png", "sports-rugby-hero.jpg", "sports-soccer.jpg"] + sorted(p.name for p in ASSETS.glob("shukatsu-banner-*.webp")):
         if (ASSETS / name).exists():
             shutil.copy(ASSETS / name, SITE / "assets" / name)
     for f in sorted(ASSETS.glob("*.js")):
         shutil.copy(f, SITE / "assets" / f.name)
     (SITE / "style.css").write_text(STYLE, encoding="utf-8")
-    today = date.today().isoformat()
+    today = today_jst().isoformat()
     urls = "".join(f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in _sitemap)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'

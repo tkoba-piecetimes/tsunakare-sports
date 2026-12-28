@@ -3,6 +3,15 @@
 
 競技を足すときは SPORTS に1項目を追加し、pipeline/sports/<sport>/ に fetch_*.py を置く。
 """
+from datetime import datetime, timedelta, timezone
+
+JST = timezone(timedelta(hours=9))
+
+
+def today_jst(now=None):
+    """日本時間の今日。公開環境は UTC で動くため date.today() は使わない。now はタイムゾーン付きの日時。"""
+    return (now or datetime.now(timezone.utc)).astimezone(JST).date()
+
 
 # ---- サイト全体（仮置き。ここ1行で変えられる） ----
 SITE_BASE = "https://sports.tunakare.jp/"   # 本番のURL

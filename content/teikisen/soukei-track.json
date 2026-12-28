@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-track",
+ "name": "早慶対抗陸上競技会",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "track"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は8月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第102回",
+  "result": "男子は早稲田大学が34対23、女子は早稲田大学が29.5対8.5で勝利"
+ },
+ "summary": "100回を超えて続く陸上の対抗戦で、男女それぞれの得点で競います。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=59854"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

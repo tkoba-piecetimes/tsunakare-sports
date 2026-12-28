@@ -1,0 +1,35 @@
+{
+ "slug": "jonansen",
+ "name": "上智大学・南山大学総合対抗運動競技大会",
+ "aka": [
+  "上南戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "上智大学",
+  "南山大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1960",
+ "season": "7月上旬",
+ "organizer": "上南戦実行委員会",
+ "rule": "各競技の勝敗による総合成績",
+ "latest": {
+  "year": "2026",
+  "label": "第67回",
+  "result": "南山大学が19勝16敗で総合優勝"
+ },
+ "summary": "上南戦実行委員会が運営し、会場を東京と名古屋で交互に移しながら続く総合戦です。",
+ "sources": [
+  {
+   "label": "上智大学",
+   "url": "https://www.sophia.ac.jp/jpn/article/news/topics/johnan2026/"
+  },
+  {
+   "label": "南山大学",
+   "url": "https://www.nanzan-u.ac.jp/Menu/koho/jounan/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

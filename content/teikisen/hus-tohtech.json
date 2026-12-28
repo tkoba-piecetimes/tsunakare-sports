@@ -1,0 +1,25 @@
+{
+ "slug": "hus-tohtech",
+ "name": "北海道科学大学・東北工業大学総合定期戦",
+ "aka": [],
+ "kind": "multi",
+ "universities": [
+  "北海道科学大学",
+  "東北工業大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1986",
+ "season": "2026年は8月",
+ "organizer": null,
+ "rule": null,
+ "latest": null,
+ "summary": "札幌と仙台の2校が13競技で対戦する総合定期戦です。第41回は仙台で開かれました。",
+ "sources": [
+  {
+   "label": "東北工業大学",
+   "url": "https://www.tohtech.ac.jp/teikisen/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

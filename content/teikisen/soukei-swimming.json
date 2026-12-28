@@ -1,0 +1,31 @@
+{
+ "slug": "soukei-swimming",
+ "name": "早慶戦（水泳）",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "swimming"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は4月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "",
+  "result": "競泳は男女とも早稲田大学、水球は早稲田大学が15対13で勝利"
+ },
+ "summary": "競泳と水球などで競う、水泳部どうしの対抗戦です。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

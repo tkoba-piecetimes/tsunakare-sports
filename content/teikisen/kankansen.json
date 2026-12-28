@@ -1,0 +1,35 @@
+{
+ "slug": "kankansen",
+ "name": "総合関関戦",
+ "aka": [
+  "関関戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "関西大学",
+  "関西学院大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1978",
+ "season": "6月中旬（前哨戦は別日程）",
+ "organizer": "奇数年は関西学院大学、偶数年は関西大学",
+ "rule": "勝利数の多い大学が総合優勝",
+ "latest": {
+  "year": "2026",
+  "label": "第49回",
+  "result": "関西大学が19勝17敗1分で勝利"
+ },
+ "summary": "両校の体育会に共通する競技で競う総合定期戦です。2026年は6月の本戦と前哨戦を合わせて37戦の勝敗がつきました。",
+ "sources": [
+  {
+   "label": "関西大学",
+   "url": "https://www.kansai-u.ac.jp/sports/event/game.html"
+  },
+  {
+   "label": "関西学院大学",
+   "url": "https://kgad.kwansei.ac.jp/kankansen/about"
+  }
+ ],
+ "checked": "2026-12-28"
+}

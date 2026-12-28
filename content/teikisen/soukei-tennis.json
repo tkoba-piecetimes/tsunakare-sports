@@ -1,0 +1,35 @@
+{
+ "slug": "soukei-tennis",
+ "name": "早慶対抗庭球試合",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "早稲田大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "tennis"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "春と秋",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "秋",
+  "result": "男子は早稲田大学が6対3、女子は早稲田大学が7対0で勝利"
+ },
+ "summary": "春と秋の年2回行われる硬式テニスの対抗戦です。男子は2026年春で201回を数えます。",
+ "sources": [
+  {
+   "label": "早稲田大学 競技スポーツセンター",
+   "url": "https://www.waseda.jp/inst/athletic/?p=58578"
+  },
+  {
+   "label": "早稲田大学 競技スポーツセンター 早慶戦勝敗一覧",
+   "url": "https://www.waseda.jp/inst/athletic/wasedasports/soukei/?lng=en"
+  }
+ ],
+ "checked": "2026-12-28"
+}

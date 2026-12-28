@@ -1,0 +1,35 @@
+{
+ "slug": "todai-keio-rugby",
+ "name": "東京大学・慶應義塾大学ラグビー定期戦",
+ "aka": [],
+ "kind": "single",
+ "universities": [
+  "東京大学",
+  "慶應義塾大学"
+ ],
+ "sports": [
+  "rugby"
+ ],
+ "other_sports": [],
+ "since": null,
+ "season": "2026年は7月",
+ "organizer": null,
+ "rule": null,
+ "latest": {
+  "year": "2026",
+  "label": "第100回",
+  "result": "慶應義塾大学が71対7で勝利"
+ },
+ "summary": "2026年に第100回を迎えた、ラグビーの定期戦です。",
+ "sources": [
+  {
+   "label": "東京大学ラグビー部",
+   "url": "https://www.turfc.com/gamerugby_detail/id=1003"
+  },
+  {
+   "label": "東京大学",
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/articles/z0602_00092.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}

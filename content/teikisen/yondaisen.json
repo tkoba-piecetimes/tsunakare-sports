@@ -1,0 +1,41 @@
+{
+ "slug": "yondaisen",
+ "name": "四大学運動競技大会",
+ "aka": [
+  "四大戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "学習院大学",
+  "成蹊大学",
+  "成城大学",
+  "武蔵大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": "1950",
+ "season": "10月中旬（正式種目は春から順次）",
+ "organizer": "当番校は4大学の持ち回り",
+ "rule": "正式種目と一般種目の合計得点",
+ "latest": {
+  "year": "2026",
+  "label": "",
+  "result": "成蹊大学が2連覇"
+ },
+ "summary": "体育会の正式種目に加えて、一般の学生が出る種目や教職員の種目もある4大学の大会です。",
+ "sources": [
+  {
+   "label": "成蹊大学（2026年）",
+   "url": "https://www.seikei.ac.jp/university/realife/event/22531.html"
+  },
+  {
+   "label": "成蹊大学（2025年）",
+   "url": "https://www.seikei.ac.jp/university/news_topics/2025/20195.html"
+  },
+  {
+   "label": "学習院大学",
+   "url": "https://www.univ.gakushuin.ac.jp/active/events/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

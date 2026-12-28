@@ -1,0 +1,36 @@
+{
+ "slug": "ritsudosen",
+ "name": "立命館大学・同志社大学総合定期戦",
+ "aka": [
+  "立同戦",
+  "同立戦"
+ ],
+ "kind": "multi",
+ "universities": [
+  "立命館大学",
+  "同志社大学"
+ ],
+ "sports": [],
+ "other_sports": [],
+ "since": null,
+ "season": "5月から12月",
+ "organizer": "両大学の体育会本部",
+ "rule": "2025年度は勝ち3点・引き分け1点のポイント制（一部の競技は2倍）",
+ "latest": {
+  "year": "",
+  "label": "2025年度",
+  "result": "立命館大学が86対65で総合優勝"
+ },
+ "summary": "1995年以来途絶えていた総合定期戦で、2025年に30年ぶりに復活しました。",
+ "sources": [
+  {
+   "label": "立命館大学",
+   "url": "https://www.ritsumei.ac.jp/sports-culture/sports/topics/detail/?id=995"
+  },
+  {
+   "label": "同志社大学",
+   "url": "https://www.doshisha.ac.jp/news/detail/001-NEB3qf.html"
+  }
+ ],
+ "checked": "2026-12-28"
+}
