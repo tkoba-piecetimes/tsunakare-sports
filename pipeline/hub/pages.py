@@ -30,7 +30,7 @@ def write(data, path, title, body, desc, *, crumbs=(("index.html", "トップ"),
 def result_row(data, x, rel):
     gs, c, m = data.gs, x["comp"], x["m"]
     head = (f'<p class="res-meta"><span>{escape(gs.date_jp(x["date"]))}</span> '
-            f'<span class="cat">{escape(data.sport_name(x["sport"]))}</span> '
+            f'{gs.sport_tag(x["sport"])} '
             f'<a href="{rel}{c.url}">{escape(c.name)}</a></p>')
     if c.kind == "meet":
         winners = []
@@ -66,7 +66,7 @@ def sport_cards(data, rel):
         chips = f'<span class="cat">{st["leagues"]}大会</span> <span class="cat">{st["teams"]}{unit}</span>'
         if st.get("matches"):
             chips += f' <span class="cat">{st["matches"]}試合</span>'
-        out += (f'<div class="digest-card sport-card"><span class="icon-tile">'
+        out += (f'<div class="digest-card sport-card" data-c="{key}"><span class="icon-tile">'
                 f'{icon(data.gs.SPORT_ICONS.get(key, "trophy"))}</span>'
                 f'<h3><a href="{rel}{key}/index.html">{escape(sp["name"])}</a></h3>'
                 f'<p class="cat-line">{chips}</p></div>')

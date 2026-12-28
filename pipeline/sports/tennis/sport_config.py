@@ -10,9 +10,9 @@ SPORT = {
     "schema_sport": "Tennis",
     "season_year": 2026,
     # アクセント色（バスケ=オレンジ、陸上=緑、バレー=青紫、ハンド=赤、バドミントン=ティールと区別できる黄緑）。
-    "accent": "#b5d62c",        # ボタン・帯の地色（上にネイビー文字）
-    "accent_dark": "#5a6e0a",   # 白地の上の文字・リンク用
-    "accent_soft": "#f3f8de",
+    "accent": "#b7b66d",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#6a6702",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#f1f2e1",  # 薄い背景
     "fetchers": ["fetch_ten_kanto"],
     "groups": ["関東男子リーグ", "関東女子リーグ"],
 }

@@ -237,6 +237,18 @@ def style_override(sp):
             f"--accent-soft:{sp['accent_soft']};}}</style>\n")
 
 
+def sport_color_css():
+    """競技が混ざるページ用。data-c を付けた要素の中は、その競技の色になる。"""
+    return "".join(f'[data-c="{k}"]{{--accent:{v["accent"]};--accent-dark:{v["accent_dark"]};'
+                   f'--accent-soft:{v["accent_soft"]};}}\n' for k, v in SPORTS.items())
+
+
+def sport_tag(key):
+    """競技名の札。色に頼らず見分けられるよう、アイコンと名前を必ず添える。"""
+    return (f'<span class="sport-tag" data-c="{key}">{icon(SPORT_ICONS.get(key, "trophy"))}'
+            f'{escape(SPORTS[key]["name"])}</span>')
+
+
 CTA_VIEW_SCRIPT = """<script>
 (function () {
   document.addEventListener('click', function (event) {
@@ -596,7 +608,7 @@ def build_sport(sport, leagues, reg):
     rel = "../"
     total_matches = sum(len(lg["matches"]) for lg in leagues)
     scope = sport_scope(sp, leagues)
-    body = (f'<div class="hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
+    body = (f'<div class="hero sport-hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
             f'<h1>大学{escape(sp["name"])}の試合結果・日程・順位を毎日更新</h1>'
             f'<p class="hero-sub">{escape(sp.get("sport_lead") or scope + "の試合結果と順位表。")}'
             f'全{len(leagues)}大会・{len(reg)}チーム・{total_matches}試合を掲載。</p></div>')
@@ -1165,6 +1177,20 @@ h2 { font-size:clamp(1.25rem, 2.1vw, 1.65rem); }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; } }
 
 """
+
+
+STYLE += """
+/* 競技ごとの色 */
+.sport-tag { display:inline-flex; align-items:center; gap:.3em; background:var(--accent-dark); color:#fff; font-size:.75rem; font-weight:700; line-height:1.4; padding:.15em .6em; border-radius:4px; white-space:nowrap; }
+.sport-card[data-c] { background:var(--accent-soft); border-color:transparent; }
+.sport-card[data-c] .icon-tile, .sport-head .icon-tile { background:var(--accent-dark); color:#fff; }
+.sport-card[data-c] .cat { background:#fff; }
+.sport-head { display:flex; align-items:center; gap:.6rem; }
+.sport-head .icon-tile { margin:0; flex:none; }
+section[data-c] thead th { background:var(--accent-soft); color:var(--navy); }
+.sport-hero { max-width:none; background:var(--accent-dark); color:#fff; border-radius:14px; padding:1.5rem; margin-top:1rem; }
+.sport-hero h1, .sport-hero .hero-kicker, .sport-hero .hero-sub { color:#fff; }
+""" + sport_color_css()
 
 
 def write_assets_and_sitemap():

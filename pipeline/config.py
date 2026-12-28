@@ -42,9 +42,9 @@ SPORTS = {
         "schema_sport": "Basketball",
         "season_year": 2026,
         # アクセント色。文字色(navy)との組み合わせでコントラストを確保する。
-        "accent": "#f28c28",        # ボタン・帯の地色（上にネイビー文字: 約7:1）
-        "accent_dark": "#b34700",   # 白地の上の文字・リンク用（約5.8:1）
-        "accent_soft": "#fdf0e0",
+        "accent": "#e0a176",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+        "accent_dark": "#9d571e",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+        "accent_soft": "#fdede3",  # 薄い背景
         # 取得モジュール（pipeline/sports/<sport>/<module>.py の main()）
         "fetchers": ["fetch_kanto_men", "fetch_kanto_women", "fetch_intercollege"],
         # 表示する大会グループの順序（meta.json の group と対応）
@@ -62,9 +62,9 @@ SPORTS = {
         # 競技のページの型。league=順位表と試合（リーグ型）、meet=大会ごとの対校得点（大会型）
         "form": "meet",
         # アクセント色（バスケのオレンジと区別できる緑）。ネイビー文字・白文字との組み合わせでコントラストを確保する。
-        "accent": "#2fb67c",        # ボタン・帯の地色（上にネイビー文字: 約6.7:1）
-        "accent_dark": "#0b7a4b",   # 白地の上の文字・リンク用（約5.4:1）
-        "accent_soft": "#e6f6ee",
+        "accent": "#e79b8b",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+        "accent_dark": "#9a4737",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+        "accent_soft": "#ffebe7",  # 薄い背景
         "fetchers": ["fetch_nihon_ic", "fetch_kanto_ic", "fetch_kansai_ic", "fetch_ekiden"],
         # 表示する大会グループの順序（meta.json の group と対応）
         "groups": ["全国", "関東", "関西", "駅伝"],

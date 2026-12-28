@@ -11,9 +11,9 @@ SPORT = {
     "season_year": 2026,
     "form": "meet",
     # アクセント色（バスケのオレンジ・陸上の緑・水泳の水色と区別できる紫系）。
-    "accent": "#a78bfa",        # ボタン・帯の地色（上にネイビー文字: 約6.4:1）
-    "accent_dark": "#5b3fb0",   # 白地の上の文字・リンク用（約7.5:1）
-    "accent_soft": "#f0ecfd",
+    "accent": "#9dbe7d",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#385800",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#ebf3e4",  # 薄い背景
     "fetchers": ["fetch_ksgu", "fetch_ksga"],
     "groups": ["関西", "関東"],
     # 大会型のページの文言（pipeline/generate_meet.py が読む）。勝ち点の無い表（順位のみ）には _ranked の文言を使う

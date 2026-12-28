@@ -369,7 +369,7 @@ def build_sport(sport, meets, reg):
     n_tables = sum(len(m["tables"]) for m in meets)
     names = uniq_shorts([m["meta"] for m in meets])
     sub = tx(sport, "sport_sub").format(n_meets=len(meets), n_teams=len(reg), n_tables=n_tables, names=names)
-    body = (f'<div class="hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
+    body = (f'<div class="hero sport-hero"><p class="hero-kicker">{escape(sp["kicker"])}</p>'
             f'<h1>{escape(tx(sport, "sport_h1"))}</h1>'
             f'<p class="hero-sub">{escape(sub)}</p></div>')
     # 最新年度の上位3校

@@ -11,9 +11,9 @@ SPORT = {
     "schema_sport": "Volleyball",
     "season_year": 2026,
     # アクセント色（青紫系）。ネイビー文字・白文字との組み合わせでコントラストを確保する。
-    "accent": "#a89bf2",        # ボタン・帯の地色（上にネイビー文字: 約7.2:1）
-    "accent_dark": "#5b46c8",   # 白地の上の文字・リンク用（約6.6:1）。白文字を載せる背景にも使う
-    "accent_soft": "#efecfc",
+    "accent": "#a5abed",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#575aa3",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#edeffe",  # 薄い背景
     # 取得モジュール（pipeline/sports/volleyball/<module>.py の main()）
     "fetchers": ["fetch_vb_kanto", "fetch_vb_kansai"],
     # 表示する大会グループの順序（meta.json の group と対応）

@@ -11,9 +11,9 @@ SPORT = {
     "schema_sport": "Rowing",
     "season_year": 2025,
     # アクセント色。ボタン・帯の地色（上にネイビー文字）、白地の文字・リンク用、薄い背景
-    "accent": "#9ab4cb",
-    "accent_dark": "#345777",
-    "accent_soft": "#ebf1f6",
+    "accent": "#8bb3ed",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#184381",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#e8f1fe",  # 薄い背景
     "fetchers": [],
     "groups": ["全日本大学選手権"],
     # 大会型のページの文言（pipeline/generate_meet.py が読む）

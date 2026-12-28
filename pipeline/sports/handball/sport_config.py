@@ -11,9 +11,9 @@ SPORT = {
     "schema_sport": "Handball",
     "season_year": 2026,
     # 赤系。ネイビー文字・白文字との組み合わせでコントラストを確保する。
-    "accent": "#ee5a5a",        # ボタン・帯の地色（上にネイビー文字: 約5.5:1）
-    "accent_dark": "#b3261e",   # 白地の上の文字・リンク用（約6.5:1）
-    "accent_soft": "#fdeaea",
+    "accent": "#d49bce",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#874882",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#f9ebf7",  # 薄い背景
     "fetchers": ["fetch_kansai", "fetch_kanto_old"],
     # 表示する大会グループの順序（meta.json の group と対応）
     "groups": [

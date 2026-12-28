@@ -11,9 +11,9 @@ SPORT = {
     "schema_sport": "Sailing",
     "season_year": 2025,
     # アクセント色。ボタン・帯の地色（上にネイビー文字）、白地の文字・リンク用、薄い背景
-    "accent": "#93c0c6",
-    "accent_dark": "#275f6a",
-    "accent_soft": "#e8f3f4",
+    "accent": "#5ec4c4",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#017272",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#e0f5f5",  # 薄い背景
     "fetchers": [],
     "groups": ["北海道水域", "東北水域", "関東水域", "中部水域", "近畿北陸水域", "関西水域", "中国水域", "四国水域", "九州水域"],
     # 大会型のページの文言（pipeline/generate_meet.py が読む）

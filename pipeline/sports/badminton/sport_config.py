@@ -10,9 +10,9 @@ SPORT = {
     "schema_sport": "Badminton",
     "season_year": 2026,
     # アクセント色（バスケ=オレンジ、陸上=緑、バレー=青紫、ハンド=赤と区別できる水色寄りのティール）。
-    "accent": "#1fb5c9",        # ボタン・帯の地色（上にネイビー文字）
-    "accent_dark": "#0a6a78",   # 白地の上の文字・リンク用
-    "accent_soft": "#e3f6f9",
+    "accent": "#63c0d8",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#005768",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#e1f4fa",  # 薄い背景
     "fetchers": ["fetch_bad_kanto", "fetch_bad_kansai"],
     "groups": ["関東男子リーグ", "関東女子リーグ", "関西男子リーグ", "関西女子リーグ"],
 }

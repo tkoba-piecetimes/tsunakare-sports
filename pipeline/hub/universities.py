@@ -98,7 +98,8 @@ def build_page(data, name, u, members):
         if any(e["reference"] and e["rank"] is not None for e in es):
             note += ('<p class="note">（参考）を付けた順位は、公式サイトの試合結果から編集部が集計したものです。'
                      '確定した順位は連盟の公式サイトでご確認ください。</p>')
-        body += (f'<section><h2>{escape(data.sport_name(sport))}</h2><div class="tbl"><table><thead><tr><th>男女</th>'
+        body += (f'<section data-c="{sport}"><h2 class="sport-head"><span class="icon-tile">'
+                 f'{data.gs.icon(data.gs.SPORT_ICONS.get(sport, "trophy"))}</span>{escape(data.sport_name(sport))}</h2><div class="tbl"><table><thead><tr><th>男女</th>'
                  f'<th>大会</th><th>年度</th><th>順位</th><th>{heading}</th></tr></thead><tbody>{rows}</tbody></table></div>'
                  f'{note}<p class="link-row">{links}</p></section>')
     year, recent = recent_matches(u)

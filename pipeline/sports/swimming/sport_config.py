@@ -12,9 +12,9 @@ SPORT = {
     # 大会型（大会ごとの学校対抗得点）
     "form": "meet",
     # アクセント色（バスケのオレンジ・陸上の緑と区別できる水色系）。
-    "accent": "#22c3e0",        # ボタン・帯の地色（上にネイビー文字: 約8:1）
-    "accent_dark": "#0b6f86",   # 白地の上の文字・リンク用（約5.8:1）
-    "accent_soft": "#e0f6fa",
+    "accent": "#77b9e8",  # ボタン・帯の地色（上にネイビー文字、4.5:1以上）
+    "accent_dark": "#0d70a4",  # 文字・リンクと、白文字を載せる地色（4.5:1以上）
+    "accent_soft": "#e4f3fe",  # 薄い背景
     "fetchers": ["fetch_swim_g"],
     "groups": ["全国", "関東"],
     # 大会型のページの文言（pipeline/generate_meet.py が読む）

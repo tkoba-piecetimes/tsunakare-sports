@@ -88,7 +88,7 @@ def build_root(data):
     picks = records.highlights(data, 3)
     if picks:
         cards = "".join(
-            f'<div class="digest-card"><p class="cat-line"><span class="cat">{escape(data.sport_name(p["sport"]))}</span> '
+            f'<div class="digest-card"><p class="cat-line">{data.gs.sport_tag(p["sport"])} '
             f'{p["year"]}年度</p><h3><a href="records/{p["sport"]}/index.html">{escape(p["title"])}</a></h3>'
             f'<p>{escape(p["text"])}</p></div>' for p in picks)
         body += ('<section><div class="home-section-head"><div><p class="home-kicker">RECORDS</p>'
