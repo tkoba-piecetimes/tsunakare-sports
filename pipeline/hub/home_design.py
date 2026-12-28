@@ -30,7 +30,7 @@ def build_root(data):
       <a href="universities/index.html">大学の一覧を見る</a>
     </form>
     <div class="home-shortcuts" aria-label="すぐに探す">
-      <a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
+      <a href="week/index.html">今週の試合</a><a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
       <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
     </div>
   </section>
@@ -44,7 +44,8 @@ def build_root(data):
     body += """
     </section>
     <section id="home-schedule" class="home-panel"><div class="home-section-head">
-      <div><p class="home-kicker">SCHEDULE</p><h2>今後の予定</h2></div></div>
+      <div><p class="home-kicker">SCHEDULE</p><h2>今後の予定</h2></div>
+      <a href="week/index.html">今週の試合 <span aria-hidden="true">→</span></a></div>
 """
     body += (pages.result_list(data, upcoming, "") if upcoming else
              '<p class="note">現在、日付のある予定は掲載されていません。</p>')

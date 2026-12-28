@@ -211,7 +211,7 @@ MENU = [("results", "試合結果"), ("sports", "競技"), ("universities", "大
 def menu_html(path, rel):
     """現在地には aria-current を付ける。競技のページは「競技」、大学選びは「大学」に含める。"""
     top = path.split("/")[0]
-    section = "sports" if top in SPORTS else ("universities" if top in ("find", "versus", "teikisen") else top)
+    section = "results" if top == "week" else "sports" if top in SPORTS else ("universities" if top in ("find", "versus", "teikisen") else top)
     out = ""
     for key, label in MENU:
         cur = ""

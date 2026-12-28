@@ -40,9 +40,10 @@ def side_html(data, m, rel, side):
     return name
 
 
-def result_row(data, x, rel):
+def result_row(data, x, rel, venue=False, show_date=True):
     gs, c, m = data.gs, x["comp"], x["m"]
-    head = (f'<p class="res-meta"><span>{escape(gs.date_jp(x["date"]))}</span> '
+    day = f'<span>{escape(gs.date_jp(x["date"]))}</span> ' if show_date else ""
+    head = (f'<p class="res-meta">{day}'
             f'{gs.sport_tag(x["sport"])} '
             f'<a href="{rel}{c.url}">{escape(c.name)}</a></p>')
     if c.kind == "meet":
@@ -63,7 +64,9 @@ def result_row(data, x, rel):
             score = escape(f'{m.get("time") or ""} 予定'.strip())
         main = (f'<p class="res-main">{side_html(data, m, rel, "home")} '
                 f'{data.score_link(rel, c, m, score, "res-score")} {side_html(data, m, rel, "away")}</p>')
-    return f'<li data-sport="{x["sport"]}">{head}{main}</li>'
+    place = (f'<p class="wk-venue">会場: {escape(m["venue"])}</p>'
+             if venue and m and m["status"] == "scheduled" and m.get("venue") else "")
+    return f'<li data-sport="{x["sport"]}">{head}{main}{place}</li>'
 
 
 def result_list(data, items, rel, list_id=""):
@@ -127,6 +130,7 @@ def build_results(data):
     body = ('<h1>大学スポーツの試合結果（新しい順）</h1>'
             f'<p class="lead">各競技の今年度の、試合日の記載がある結果から新しい順に{len(items)}件を掲載しています。'
             '年度は各競技のページで確認できます。</p>'
+            f'<p><a href="{rel}week/index.html">今週の試合の予定と結果を見る</a></p>'
             '<div class="filters" data-filter="results-list" hidden>'
             f'<label>競技 <select data-key="sport"><option value="">すべて</option>{options}</select></label>'
             '<p class="note" data-count aria-live="polite"></p></div>'

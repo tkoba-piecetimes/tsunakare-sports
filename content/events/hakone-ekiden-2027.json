@@ -1,0 +1,13 @@
+{
+ "slug": "hakone-ekiden-2027",
+ "name": "第103回東京箱根間往復大学駅伝競走（箱根駅伝）",
+ "sport": "track",
+ "start": "2027-01-02",
+ "end": "2027-01-03",
+ "summary": "東京・大手町と箱根・芦ノ湖の間を、2日間で往復する大学駅伝です。1日目の往路は午前8時にスタートします。",
+ "sources": [
+  {"label": "関東学生陸上競技連盟", "url": "https://www.kgrr.org/"},
+  {"label": "箱根駅伝公式サイト", "url": "https://www.hakone-ekiden.jp/"}
+ ],
+ "checked": "2026-12-28"
+}
