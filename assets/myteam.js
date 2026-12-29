@@ -45,7 +45,9 @@
     function say(text) { if (status) { status.textContent = text; } }
     function paint() {
       var on = load().indexOf(slug) >= 0;
-      button.textContent = on ? 'マイチームから外す' : 'マイチームに登録する';
+      var short = button.querySelector('[data-myteam-label]');
+      if (short) { short.textContent = on ? '登録済み' : 'マイチーム登録'; }
+      else { button.textContent = on ? 'マイチームから外す' : 'マイチームに登録する'; }
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     button.hidden = false;
@@ -64,6 +66,7 @@
       if (!save(list)) { say(UNAVAILABLE); return; }
       paint();
       say(i >= 0 ? '外しました。' : '登録しました。');
+      if (window.gtag) { window.gtag('event', i >= 0 ? 'myteam_remove' : 'myteam_add'); }
     });
     paint();
   });

@@ -257,7 +257,7 @@ def jsonld_meet(sp, meta):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-def build_meet(sport, meet, reg):
+def build_meet(sport, meet, reg, meets=()):
     sp = SPORTS[sport]
     meta, tables, code = meet["meta"], meet["tables"], meet["code"]
     base = f"{sport}/{code}/"
@@ -276,6 +276,7 @@ def build_meet(sport, meet, reg):
             title=title_name, year=meta["year"], name_year=name_year(meta),
             tail=tx(sport, "tail" + sfx, tx(sport, "tail")))) + "</h1>"
         what = tx(sport, "what" + sfx, tx(sport, "what"))
+    body = gs.switch_html(sport, meet, meets, "", "../") + body
     parts = []
     if meta.get("date_start"):
         parts.append(f'期日は{date_range_jp(meta)}')
@@ -332,13 +333,14 @@ def build_teams(sport, meets, reg):
         kw = dict(name=name, suffix=sp["team_suffix"], n_meets=n_meets, n_entries=len(entries),
                   names=uniq_shorts([m["meta"] for m, _, _ in entries]))
         h1 = tx(sport, "team_h1").format(**kw)
-        body = f'<h1>{escape(h1)}</h1>'
+        body = f'<div class="title-row"><h1>{escape(h1)}</h1><!--journey:reg--></div>'
         body += f'<p class="lead">{escape(tx(sport, "team_lead").format(**kw))}</p>'
+        body += "<!--journey:next-->"   # 目印は hub/journey.py が置き換える
         res_head = f'<th>{escape(tx(sport, "team_result_head"))}</th>' if show_res else ""
         body += ('<section><h2>大会ごとの成績</h2><div class="tbl"><table><thead><tr><th>年度</th><th>大会</th>'
                  f'<th>区分</th><th>順位</th>{res_head}</tr></thead><tbody>' + rows
                  + '</tbody></table></div><p class="note">大会名から、その大会の全校の表に進めます。'
-                 f'区分は公式の表の{tx(sport, "division_term")}です。</p></section>')
+                 f'区分は公式の表の{tx(sport, "division_term")}です。</p></section><!--journey:team-->')
         body += (f'<section><h2>データの出所</h2><p>各連盟の公式サイトに掲載されている{tx(sport, "team_source_what")}をもとにしています。</p><ul>'
                  + "".join(f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(n)} 公式サイト</a></li>'
                            for n, u in feds) + '</ul></section>')
@@ -424,7 +426,7 @@ def build_all(sport):
         return None
     reg = build_registry(meets)
     for m in meets:
-        build_meet(sport, m, reg)
+        build_meet(sport, m, reg, meets)
     n_pages = build_teams(sport, meets, reg)
     build_sport(sport, meets, reg)
     return {"leagues": len(meets), "teams": len(reg), "matches": 0, "form": "meet", "team_pages": n_pages}

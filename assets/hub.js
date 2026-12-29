@@ -37,6 +37,14 @@
 
   function hideUnmatched(items) {
     items.forEach(function (item) { item.el.hidden = !item.match; });
+    /* 日付の見出しは、その日に表示する試合があるときに出す */
+    document.querySelectorAll('[data-day]').forEach(function (head) {
+      var row = head.nextElementSibling;
+      while (row && row.hidden && !row.hasAttribute('data-day')) { row = row.nextElementSibling; }
+      head.hidden = !row || row.hasAttribute('data-day');
+      var link = document.querySelector('#days a[href="#' + head.id + '"]');
+      if (link) { link.parentNode.hidden = head.hidden; }
+    });
   }
 
   /* 大学選びの表を JSON から作る場合。1行: [slug, 競技, 地域, 男女, 部, 表示する7項目] */
@@ -88,7 +96,7 @@
     var target = document.getElementById(box.dataset.filter);
     if (!target) { return; }
     if (target.dataset.src) { fromJson(box, target); return; }
-    var els = target.tagName === 'TABLE' ? target.tBodies[0].rows : target.children;
+    var els = target.tagName === 'TABLE' ? target.tBodies[0].rows : target.querySelectorAll(':scope > :not([data-day])');
     var items = Array.prototype.map.call(els, function (el) {
       var d = el.dataset;
       return { el: el, data: { sport: d.sport, sports: d.sports, region: d.region, gender: d.gender, div: d.div, name: d.name } };

@@ -339,6 +339,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
   </div>
 </footer>
 {CTA_VIEW_SCRIPT}
+<script src="{rel}assets/nav.js" defer></script>
 </body>
 </html>"""
 
@@ -577,6 +578,38 @@ def jsonld_event(sp, lg, m):
 
 # ---------------------------------------------------------------- builders
 
+def switch_html(sport, cur, comps, sub, rel):
+    """ほかの部・男女・地区への切替。順位表からは順位表へ、日程からは日程へ進む。rel は競技トップへの相対パス。"""
+    meta = cur["meta"]
+
+    def link(c, text, on):
+        page_sub = "" if (sub == "standings/" and c["meta"].get("no_standings")) else sub
+        now = ' aria-current="true"' if on else ""
+        return f'<li><a href="{rel}{c["code"]}/{page_sub}index.html"{now}>{escape(text)}</a></li>'
+
+    def plain(c):
+        return re.sub(r"（.*?）", "", c["meta"].get("label") or "")
+
+    groups = {}
+    for c in comps:
+        groups.setdefault(c["meta"]["group"], []).append(c)
+    rows = []
+    if len(groups) > 1:
+        items = ""
+        for name, cs in groups.items():
+            same = next((c for c in cs if plain(c) == plain(cur)), cs[0])    # 同じ部があればそこへ
+            items += link(cur if name == meta["group"] else same, name, name == meta["group"])
+        rows.append(("大会の区分", "switch_group", items))
+    mine = groups.get(meta["group"], [])
+    if len(mine) > 1:
+        rows.append((f'{meta["group"]}の大会', "switch_division",
+                     "".join(link(c, c["meta"].get("label") or c["meta"]["name"], c["code"] == cur["code"]) for c in mine)))
+    if not rows:
+        return ""
+    return '<div class="switch">' + "".join(
+        f'<nav aria-label="{escape(l)}" data-nav="{p}"><ul class="pill-row">{h}</ul></nav>' for l, p, h in rows) + "</div>"
+
+
 def build_root(data):
     """トップ。data は hub.build_all() の返り値。"""
     from hub import pages
@@ -660,6 +693,35 @@ def build_sport(sport, leagues, reg):
         sources=[(n, u) for n, u in fed.items()]))
 
 
+def day_jump(matches):
+    """日程ページの上部。いちばん新しい結果の日と、次の予定の日へ進む。"""
+    today = today_jst().isoformat()
+    days = sorted({m["date"] for m in matches if m["date"]})
+    if len(days) < 2:
+        return ""
+    done = [m["date"] for m in matches if m["date"] and m["status"] == "played"]
+    plan = [m["date"] for m in matches if m["date"] and m["status"] == "scheduled" and m["date"] >= today]
+    links = ""
+    if done:
+        links += f'<a href="#d{max(done)}">最新の結果 {escape(date_jp(max(done), False))}</a>'
+    if plan:
+        links += f'<a href="#d{min(plan)}">次の試合 {escape(date_jp(min(plan), False))}</a>'
+    return f'<nav class="day-nav" aria-label="試合日へ移動" data-nav="schedule_jump">{links}</nav>' if links else ""
+
+
+def day_head(d, prev, nxt):
+    """日付の見出し。右の矢印で、試合のある前後の日へ順に移れる。"""
+    links = ""
+    if prev:
+        links += (f'<a href="#d{prev}" aria-label="前の試合日 {escape(date_jp(prev, False))}">'
+                  f'{icon("arrow-left")}{int(prev[5:7])}/{int(prev[8:])}</a>')
+    if nxt:
+        links += (f'<a href="#d{nxt}" aria-label="次の試合日 {escape(date_jp(nxt, False))}">'
+                  f'{int(nxt[5:7])}/{int(nxt[8:])}{icon("arrow-right")}</a>')
+    nav = f'<nav class="day-nav" aria-label="前後の試合日" data-nav="schedule_day">{links}</nav>' if links else ""
+    return f'<div class="day-head" id="d{d}"><h3>{escape(date_jp(d))}</h3>{nav}</div>'
+
+
 def build_league(sport, lg, leagues, reg):
     sp = SPORTS[sport]
     code, meta = lg["code"], lg["meta"]
@@ -691,7 +753,7 @@ def build_league(sport, lg, leagues, reg):
     # --- リーグトップ
     past = meta.get("season_year", sp["season_year"]) < sp["season_year"]
     upd = "を掲載しています。" if past else "、毎日更新しています。"
-    body = f'<h1>{escape(name)}{yname}の試合結果・順位</h1>'
+    body = switch_html(sport, lg, leagues, "", "../") + f'<h1>{escape(name)}{yname}の試合結果・順位</h1>'
     if year_in_name(meta):
         body += (f'<p class="lead">{escape(meta["federation"])}が公表している{escape(name)}の結果です。'
                  f'{len(lg["teams"])}校・全{len(lg["matches"])}試合{upd}</p>')
@@ -738,10 +800,14 @@ def build_league(sport, lg, leagues, reg):
             dated.setdefault(m["date"], []).append(m)
     undated = [m for m in sorted(lg["matches"], key=match_sort_key) if not m["date"]]
     guide = "" if mania else "スコアから各試合のページに進めます。"
-    body = f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。{guide}</p>'
+    body = switch_html(sport, lg, leagues, "schedule/", "../../")
+    body += f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。{guide}</p>'
+    body += day_jump(lg["matches"])
     body += draw_note(lg["matches"]) + undated_note(lg["matches"])
-    for d, ms in dated.items():
-        body += f'<h3>{escape(date_jp(d))}</h3>' + match_table(lg, reg, ms, "../../", "../")
+    days = list(dated)
+    for i, (d, ms) in enumerate(dated.items()):
+        body += (day_head(d, days[i - 1] if i else None, days[i + 1] if i + 1 < len(days) else None)
+                 + match_table(lg, reg, ms, "../../", "../"))
     if undated:
         if dated:
             body += '<h3>日付の記載がない試合</h3>'
@@ -755,7 +821,7 @@ def build_league(sport, lg, leagues, reg):
 
     # --- 順位表
     how = "試合結果から集計した参考値。" if meta.get("standings_computed") else "公式の表をそのまま掲載。"
-    body = f'<h1>{escape(name)} 順位表</h1>'
+    body = switch_html(sport, lg, leagues, "standings/", "../../") + f'<h1>{escape(name)} 順位表</h1>'
     if lg["standings"]:
         body += standings_table(lg, reg, Rs.replace("../", "../../")) + standings_notes(lg)
     else:
@@ -804,7 +870,10 @@ def build_league(sport, lg, leagues, reg):
             summary = (f'{date_jp(m["date"])}の{name} {m["home"]}対{m["away"]}の試合情報です。' if m["date"]
                        else f'{name} {m["home"]}対{m["away"]}の試合情報です。')
         lead_date = f' ／ {escape(date_jp(m["date"]))}' if m["date"] else ""
-        body = f'<h1>{escape(head)}</h1><p class="lead">{escape(name)}{lead_date}</p>'
+        body = f'<h1>{escape(head)}</h1>'
+        if m["status"] == "played":
+            body += f'<p class="match-score">{m["home_score"]} - {m["away_score"]}{pk_text(m)}</p>'
+        body += f'<p class="lead">{escape(name)}{lead_date}</p>'
         body += f'<section class="report"><p>{escape(summary)}</p></section>'
         periods = m["quarters"] or m.get("halves") or []
         if periods:
@@ -821,6 +890,7 @@ def build_league(sport, lg, leagues, reg):
             body += ('<section><h2>スコア</h2><div class="tbl"><table><thead><tr><th>大学</th>'
                      + "".join(f"<th>{l}</th>" for l in labels) + '<th>合計</th></tr></thead><tbody>'
                      + score_row + '</tbody></table></div></section>')
+        body += "<!--journey:match-->"   # 目印は hub/journey.py が置き換える
         body += ('<section><h2>試合情報</h2><div class="tbl"><table class="detail"><tbody>'
                  f'<tr><th>日付</th><td>{escape(date_jp(m["date"]) if m["date"] else "公式に記載なし")}</td></tr>'
                  f'<tr><th>開始時間</th><td>{escape(m["time"] or "公式に記載なし")}</td></tr>'
@@ -831,7 +901,7 @@ def build_league(sport, lg, leagues, reg):
                  '</tbody></table></div></section>')
         body += source_block(lg)
         write_page(mp, page(mp, f"{title} | {SITE_NAME}", body, sport=sport, desc=summary,
-                            subnav=league_subnav(lg, "../../"), og_type="article",
+                            subnav=league_subnav(lg, "../../") + "<!--journey:strip-->", og_type="article",
                             extra_head=jsonld_event(sp, lg, m) + "\n",
                             crumbs=crumbs + [(f"{base}index.html", name),
                                              (f"{base}schedule/index.html", "日程・結果")],
@@ -911,7 +981,7 @@ def build_teams(sport, leagues, reg):
                             '<th>勝敗</th><th>対戦校</th><th>スコア</th></tr></thead><tbody>'
                             + rows + '</tbody></table></div></section>')
         ytxt = years_text(years)
-        body = f'<h1>{escape(label)} {ytxt}の戦績</h1>'
+        body = f'<div class="title-row"><h1>{escape(label)} {ytxt}の戦績</h1><!--journey:reg--></div>'
         if multi:
             per = "、".join(f"{yr}年度は{n}試合（{rec}）" for yr, n, rec in summaries)
             body += (f'<p class="lead">{escape(name)}の{gender_word(sp, g)}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果を、'
@@ -920,7 +990,7 @@ def build_teams(sport, leagues, reg):
             yr, n, rec = summaries[0]
             body += (f'<p class="lead">{escape(name)}の{gender_word(sp, g)}{escape(sp["team_suffix"])}が出場している大会の成績と全試合の結果です。'
                      f'{yr}年度は{n}試合を掲載（{rec}）。</p>')
-        body += year_blocks
+        body += "<!--journey:next-->" + year_blocks + "<!--journey:team-->"   # hub/journey.py が置き換える
         if multi:
             for yr in years:
                 first = min((lg for lg in e["leagues"] if lg["meta"]["season_year"] == yr),
@@ -1194,6 +1264,26 @@ section[data-c] thead th { background:var(--accent-soft); color:var(--navy); }
 
 
 STYLE += """
+/* 大会の切替と試合日の移動 */
+.match-score { margin:0; font-size:2rem; font-weight:800; line-height:1.3; color:var(--navy); }
+.pill-row, .match-strip { scrollbar-width:thin; }
+#days { margin-bottom:.6rem; }
+.switch { margin:.9rem 0 0; }
+.pill-row { display:flex; gap:.4rem; list-style:none; margin:0; padding:.2rem 0 .4rem; overflow-x:auto; overscroll-behavior-x:contain; }
+.pill-row li { flex:none; }
+.pill-row a { display:inline-flex; align-items:center; min-height:40px; padding:0 .85em; border:1px solid var(--line); border-radius:999px;
+  background:var(--surface); color:var(--navy); font-size:.82rem; text-decoration:none; white-space:nowrap; }
+.pill-row a:hover { background:var(--accent-soft); }
+.pill-row a[aria-current] { background:var(--navy); border-color:var(--navy); color:#fff; font-weight:700; }
+.day-nav { display:flex; flex-wrap:wrap; gap:.4rem; }
+.day-nav a { display:inline-flex; align-items:center; gap:.3em; min-height:40px; padding:0 .7em; border:1px solid var(--line); border-radius:8px;
+  background:var(--surface); color:var(--navy); font-size:.82rem; text-decoration:none; white-space:nowrap; }
+.day-nav a:hover { background:var(--accent-soft); }
+.day-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin:1.4rem 0 .5rem; scroll-margin-top:.5rem; }
+.day-head h3 { margin:0; }
+.res-list .res-day { display:flex; justify-content:space-between; align-items:center; background:var(--bg); scroll-margin-top:.5rem; }
+.res-day h2 { margin:0; font-size:.95rem; }
+.res-day a { font-size:.8rem; }
 .photo-story-grid.is-single { grid-template-columns:minmax(0,560px); }
 /* 勝敗の見分け */
 .res-win { font-weight:900; }

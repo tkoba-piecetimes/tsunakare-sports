@@ -74,6 +74,22 @@ def result_list(data, items, rel, list_id=""):
     return f'<ul class="res-list"{ident}>' + "".join(result_row(data, x, rel) for x in items) + "</ul>"
 
 
+def dated_result_list(data, items, rel, list_id):
+    """日付の見出しで区切った一覧と、上部に置く日付の入口。hub.js の絞り込みで空になった日は隠れる。"""
+    days = list(dict.fromkeys(x["date"] for x in items))
+    links = "".join(f'<li><a href="#d{d}">{int(d[5:7])}/{int(d[8:])}</a></li>' for d in days)
+    nav = ('<nav aria-label="試合日へ移動" data-nav="results_day" id="days">'
+           f'<ul class="pill-row">{links}</ul></nav>') if len(days) > 1 else ""
+    rows, day = "", None
+    for x in items:
+        if x["date"] != day:
+            day = x["date"]
+            rows += (f'<li class="res-day" id="d{day}" data-day><h2>{escape(data.gs.date_jp(day))}</h2>'
+                     '<a href="#days">日付を選ぶ</a></li>')
+        rows += result_row(data, x, rel, show_date=False)
+    return nav, f'<ul class="res-list" id="{list_id}">{rows}</ul>'
+
+
 def sport_cards(data, rel):
     out = ""
     for key in data.sports:
@@ -127,6 +143,7 @@ def build_results(data):
                    key=lambda x: (x["date"], x["time"].zfill(5)), reverse=True)[:RESULT_LIMIT]
     shown = [k for k in data.sports if any(x["sport"] == k for x in items)]
     options = "".join(f'<option value="{k}">{escape(data.sport_name(k))}</option>' for k in shown)
+    days, listing = dated_result_list(data, items, rel, "results-list")
     body = ('<h1>大学スポーツの試合結果（新しい順）</h1>'
             f'<p class="lead">各競技の今年度の、試合日の記載がある結果から新しい順に{len(items)}件を掲載しています。'
             '年度は各競技のページで確認できます。</p>'
@@ -134,7 +151,7 @@ def build_results(data):
             '<div class="filters" data-filter="results-list" hidden>'
             f'<label>競技 <select data-key="sport"><option value="">すべて</option>{options}</select></label>'
             '<p class="note" data-count aria-live="polite"></p></div>'
-            + result_list(data, items, rel, "results-list")
+            + days + listing
             + older_note(data, shown, rel) + dated_notes(data, rel) + script(rel, "hub.js"))
     write(data, "results/", "大学スポーツの試合結果", body,
           "大学スポーツの試合結果を競技をまたいで新しい順に掲載。競技で絞り込めます。")
