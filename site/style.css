@@ -217,3 +217,118 @@ h2 { font-size:clamp(1.25rem, 2.1vw, 1.65rem); }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; } }
 
+
+/* 競技ごとの色 */
+.sport-tag { display:inline-flex; align-items:center; gap:.3em; background:var(--accent-dark); color:#fff; font-size:.75rem; font-weight:700; line-height:1.4; padding:.15em .6em; border-radius:4px; white-space:nowrap; }
+.sport-card[data-c] { background:var(--accent-soft); border-color:transparent; }
+.sport-card[data-c] .icon-tile, .sport-head .icon-tile { background:var(--accent-dark); color:#fff; }
+.sport-card[data-c] .cat { background:#fff; }
+.sport-head { display:flex; align-items:center; gap:.6rem; }
+.sport-head .icon-tile { margin:0; flex:none; }
+section[data-c] thead th { background:var(--accent-soft); color:var(--navy); }
+.sport-hero { max-width:none; background:var(--accent-dark); color:#fff; border-radius:14px; padding:1.5rem; margin-top:1rem; }
+.sport-hero h1, .sport-hero .hero-kicker, .sport-hero .hero-sub { color:#fff; }
+[data-c="basketball"]{--accent:#e0a176;--accent-dark:#9d571e;--accent-soft:#fdede3;}
+[data-c="track"]{--accent:#e79b8b;--accent-dark:#9a4737;--accent-soft:#ffebe7;}
+[data-c="volleyball"]{--accent:#a5abed;--accent-dark:#575aa3;--accent-soft:#edeffe;}
+[data-c="handball"]{--accent:#d49bce;--accent-dark:#874882;--accent-soft:#f9ebf7;}
+[data-c="badminton"]{--accent:#63c0d8;--accent-dark:#005768;--accent-soft:#e1f4fa;}
+[data-c="tennis"]{--accent:#b7b66d;--accent-dark:#6a6702;--accent-soft:#f1f2e1;}
+[data-c="tabletennis"]{--accent:#e298b4;--accent-dark:#a14f72;--accent-soft:#fdeaf1;}
+[data-c="swimming"]{--accent:#77b9e8;--accent-dark:#0d70a4;--accent-soft:#e4f3fe;}
+[data-c="golf"]{--accent:#9dbe7d;--accent-dark:#385800;--accent-soft:#ebf3e4;}
+[data-c="lacrosse"]{--accent:#6cc5aa;--accent-dark:#015543;--accent-soft:#e2f5ee;}
+[data-c="baseball"]{--accent:#d2aa6a;--accent-dark:#6e4b02;--accent-soft:#f8efe0;}
+[data-c="soccer"]{--accent:#85c291;--accent-dark:#23723b;--accent-soft:#e6f5e8;}
+[data-c="rugby"]{--accent:#e698a5;--accent-dark:#78263c;--accent-soft:#feeaed;}
+[data-c="rowing"]{--accent:#8bb3ed;--accent-dark:#184381;--accent-soft:#e8f1fe;}
+[data-c="yacht"]{--accent:#5ec4c4;--accent-dark:#017272;--accent-soft:#e0f5f5;}
+[data-c="amefoot"]{--accent:#bfa2e2;--accent-dark:#59377b;--accent-soft:#f3edfc;}
+
+.photo-story-grid.is-single { grid-template-columns:minmax(0,560px); }
+/* 勝敗の見分け */
+.res-win { font-weight:900; }
+.res-win a { color:var(--navy); }
+.res-lose, .res-lose a { font-weight:400; color:var(--sub); }
+.win-mark { display:inline-block; font-size:.7rem; font-weight:700; line-height:1.4; padding:0 .3em; margin-right:.3em; border:1px solid var(--navy); border-radius:4px; color:var(--navy); vertical-align:.1em; }
+/* 大学ページ */
+.uni-now { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px,100%), 1fr)); gap:0 1.25rem; align-items:start; }
+.uni-now > section { min-width:0; }
+.sport-jump { display:flex; flex-wrap:wrap; gap:.5rem; }
+.sport-jump .sport-tag { min-height:44px; padding:.3em .9em; font-size:.88rem; border-radius:8px; text-decoration:none; }
+.sport-jump .sport-tag:hover { color:#fff; text-decoration:underline; }
+.uni-sport { scroll-margin-top:1rem; }
+.past-years { margin-top:.6rem; }
+.past-years summary { cursor:pointer; min-height:40px; padding:.5rem 0; color:var(--navy-2); font-size:.88rem; font-weight:700; }
+@media (max-width:600px){
+  .uni-table, .uni-table tbody { display:block; }
+  .uni-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .uni-table tbody tr { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; align-items:center; gap:.1rem .7rem; padding:.55rem .8rem; border-bottom:1px solid var(--line); }
+  .uni-table tbody tr:last-child { border-bottom:none; }
+  .uni-table tbody td { display:block; border:none; padding:0; white-space:normal; min-width:0; overflow-wrap:anywhere; text-align:left; font-size:.82rem; color:var(--sub); }
+  .uni-table tbody td.c-name { grid-area:1/1/2/4; font-size:.92rem; line-height:1.45; font-weight:700; color:var(--ink); }
+  .uni-table tbody td.c-rank { grid-area:1/4/3/5; font-size:1.2rem; text-align:right; color:var(--navy); max-width:7rem; }
+  .uni-table tbody td.c-rank.is-none { font-size:.8rem; font-weight:400; color:var(--sub); }
+  .uni-table tbody td.c-gender { grid-row:2; }
+  .uni-table tbody td.c-year { grid-row:2; }
+  .uni-table tbody td.c-record { grid-row:2; }
+  .uni-table tbody td.is-blank { display:none; }
+  .uni-sport { margin-top:1.6rem; }
+}
+
+/* 大学対決・定期戦 */
+.vs-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.75rem; margin:1rem 0; }
+.vs-head p { margin:0; padding:.8rem .6rem; text-align:center; font-weight:700; background:var(--surface);
+  border:1px solid var(--line); border-radius:12px; overflow-wrap:anywhere; }
+.vs-count { color:var(--sub); font-size:.85rem; }
+.vs-tally { font-size:1rem; font-weight:700; color:var(--navy); margin:.4rem 0 .6rem; overflow-wrap:anywhere; }
+.vs-list { list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; }
+.vs-list li { padding:.6rem .7rem; border-bottom:1px solid var(--line); }
+.vs-list li:last-child { border-bottom:none; }
+.vs-meta { margin:0; font-size:.75rem; color:var(--sub); overflow-wrap:anywhere; }
+.vs-match { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.5rem; align-items:center;
+  margin:.2rem 0 0; font-size:.9rem; }
+.vs-team { min-width:0; overflow-wrap:anywhere; }
+.vs-team:first-child { text-align:right; }
+.vs-team strong { color:var(--navy); }
+.vs-mark { display:inline-block; font-size:.7rem; font-weight:700; line-height:1.5; margin:0 .25em; padding:0 .35em;
+  border:1px solid var(--line); border-radius:4px; color:var(--navy); background:var(--accent-soft, var(--surface)); }
+.vs-score { font-weight:700; color:var(--navy); text-align:center; white-space:nowrap; }
+.vs-score small { display:block; font-size:.7rem; }
+.vs-draw { display:block; font-size:.7rem; font-weight:400; color:var(--sub); }
+.vs-pairs { list-style:none; margin:0; padding:0; font-size:.9rem; }
+.vs-pairs li { margin:.35em 0; overflow-wrap:anywhere; }
+.tk-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px,100%),1fr)); gap:1rem; }
+.tk-card { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  padding:.9rem 1rem; overflow-wrap:anywhere; scroll-margin-top:1rem; }
+.tk-card h3 { margin:.1em 0 .5em; }
+.tk-card p { margin:.4rem 0; font-size:.88rem; }
+.tk-card dl { margin:.5rem 0; font-size:.85rem; }
+.tk-card dt { color:var(--sub); font-size:.75rem; margin-top:.4rem; }
+.tk-card dd { margin:0; }
+.tk-latest { background:var(--bg); border-radius:8px; padding:.5rem .7rem; }
+.tk-latest span { display:block; font-size:.75rem; color:var(--sub); }
+.tk-unis { font-size:.82rem; }
+.tk-card summary { cursor:pointer; min-height:40px; padding:.5rem 0; font-size:.82rem; color:var(--navy-2); }
+.tk-tags { display:flex; flex-wrap:wrap; gap:.3rem; }
+
+/* 今週の大学スポーツ */
+.wk-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.35rem; margin:1rem 0 0; padding:0; list-style:none; }
+.wk-days li { background:var(--surface); border:1px solid var(--line); border-radius:10px; text-align:center; overflow:hidden; }
+.wk-days a, .wk-days span.wk-day { display:block; padding:.45rem .1rem; font-size:.78rem; line-height:1.4; text-decoration:none; color:var(--sub); min-height:44px; }
+.wk-days a { color:var(--navy); }
+.wk-days a:hover { background:var(--accent-soft); }
+.wk-days small { font-size:.7rem; white-space:nowrap; }
+.wk-days b { display:block; font-size:1.05rem; }
+.wk-days .is-today { background:var(--accent-soft); }
+.wk-section h3 { scroll-margin-top:1rem; margin:1.4rem 0 .5rem; }
+.wk-venue { margin:.1rem 0 0; font-size:.75rem; color:var(--sub); }
+.wk-sport { background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:.5rem 0; }
+.wk-sport summary { cursor:pointer; min-height:44px; padding:.6rem .9rem; font-size:.88rem; }
+.wk-sport .res-list { border:none; border-top:1px solid var(--line); border-radius:0; }
+.wk-sport > p { padding:0 .9rem; }
+.wk-event { background:var(--accent-soft); border-radius:12px; padding:.9rem 1rem; margin:.6rem 0; }
+.wk-event h3 { margin:.4rem 0 .2rem; }
+.wk-name { margin:.2rem 0 0; font-weight:700; font-size:.92rem; }
+.wk-event p { margin:.3rem 0; font-size:.88rem; }
