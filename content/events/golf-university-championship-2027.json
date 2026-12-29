@@ -1,0 +1,17 @@
+{
+ "slug": "golf-university-championship-2027",
+ "name": "第6回全日本大学ゴルフ選手権競技・第6回全日本女子大学ゴルフ選手権競技",
+ "sport": "golf",
+ "start": "2027-10-19",
+ "end": "2027-10-22",
+ "venue": "片山津ゴルフ倶楽部（石川県）",
+ "summary": "男子は19日から、女子は20日から行われる予定です。",
+ "tentative": true,
+ "sources": [
+  {
+   "label": "日本学生ゴルフ連盟",
+   "url": "https://japan-sga.jp/none/2027%e5%b9%b4%e5%ba%a6%e3%80%80%e7%ab%b6%e6%8a%80%e6%97%a5%e7%a8%8b/"
+  }
+ ],
+ "checked": "2026-12-29"
+}

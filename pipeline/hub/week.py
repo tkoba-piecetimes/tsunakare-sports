@@ -9,6 +9,7 @@ from config import SPORTS, today_jst
 
 from . import pages, store
 
+COMING_LIMIT = 8
 EVENTS = Path(__file__).resolve().parents[2] / "content" / "events"
 OPEN_LIMIT = 12      # 1日の試合がこれより多い日は、競技ごとにたたむ
 SPORT_LIMIT = 30     # たたんだ1競技に並べる件数。残りは競技のページへ
@@ -70,7 +71,14 @@ def _when(d):
 
 
 def _coming(data, events):
-    """来週より先の大きな大会。日付順の短い一覧。"""
+    """来週より先の大きな大会。日付順の短い一覧。近い COMING_LIMIT 件より先は折りたたむ。"""
+    near, far = events[:COMING_LIMIT], events[COMING_LIMIT:]
+    more = (f'<details class="wk-sport"><summary>{far[0]["start"].year}年{far[0]["start"].month}月以降の大会（{len(far)}件）</summary>'
+            f'{_coming_rows(data, far)}</details>') if far else ""
+    return _coming_rows(data, near) + more
+
+
+def _coming_rows(data, events):
     rows = "".join(f'<li data-c="{d["sport"]}"><p class="res-meta">{data.gs.sport_tag(d["sport"])} '
                    f'<span>{d["start"].year}年{_when(d)}</span></p><p class="wk-name">{escape(d["name"])}</p>'
                    + (f'<p class="wk-venue">会場: {escape(d["venue"])}</p>' if d.get("venue") else "") + "</li>"

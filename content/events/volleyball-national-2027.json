@@ -1,0 +1,16 @@
+{
+ "slug": "volleyball-national-2027",
+ "name": "全日本バレーボール大学選手権大会（全日本インカレ、男子第80回・女子第74回）",
+ "sport": "volleyball",
+ "start": "2027-11-29",
+ "end": "2027-12-05",
+ "venue": "東京都",
+ "summary": "大学バレーボールの日本一を決める大会です。男子と女子が同じ日程で行われます。",
+ "sources": [
+  {
+   "label": "日本バレーボール協会",
+   "url": "https://www.jva.or.jp/domestic/2027/"
+  }
+ ],
+ "checked": "2026-12-29"
+}

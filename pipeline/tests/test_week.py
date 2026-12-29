@@ -50,6 +50,13 @@ class Week(unittest.TestCase):
         self.assertTrue(all(e.get("checked") and e.get("venue") for e in events))
         self.assertIn("（予定）", week._when(next(e for e in events if e["slug"] == "izumo-ekiden-2027")))
 
+    def test_coming_folds_events_beyond_limit(self):
+        events = week.load_events()[:week.COMING_LIMIT + 1]
+        self.assertNotIn("<details", week._coming(sample(), events[:-1]))
+        html = week._coming(sample(), events)
+        self.assertIn("（1件）", html)
+        self.assertEqual(html.count("<li "), len(events))
+
 
 if __name__ == "__main__":
     unittest.main()

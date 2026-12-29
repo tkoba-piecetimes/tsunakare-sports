@@ -1,0 +1,17 @@
+{
+ "slug": "badminton-national-2027",
+ "name": "第78回全日本学生バドミントン選手権大会",
+ "sport": "badminton",
+ "start": "2027-10-01",
+ "end": "2027-10-07",
+ "venue": "和歌山ビッグホエールほか（和歌山県和歌山市）",
+ "summary": "学生バドミントンの日本一を決める大会です。",
+ "tentative": true,
+ "sources": [
+  {
+   "label": "日本バドミントン協会",
+   "url": "https://www.badminton.or.jp/storage/uploads/news_images/2273/2/2027Competitionschedule20260911.pdf"
+  }
+ ],
+ "checked": "2026-12-29"
+}

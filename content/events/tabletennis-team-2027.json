@@ -1,0 +1,16 @@
+{
+ "slug": "tabletennis-team-2027",
+ "name": "全日本大学総合卓球選手権大会（団体の部）",
+ "sport": "tabletennis",
+ "start": "2027-07-14",
+ "end": "2027-07-17",
+ "venue": "横浜武道館（神奈川県横浜市）",
+ "summary": "大学ごとのチームで日本一を争う大会です。",
+ "sources": [
+  {
+   "label": "日本卓球協会",
+   "url": "https://jtta.or.jp/news/39831"
+  }
+ ],
+ "checked": "2026-12-29"
+}

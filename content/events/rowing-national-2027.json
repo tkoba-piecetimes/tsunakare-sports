@@ -1,0 +1,16 @@
+{
+ "slug": "rowing-national-2027",
+ "name": "第54回全日本大学ローイング選手権大会",
+ "sport": "rowing",
+ "start": "2027-09-02",
+ "end": "2027-09-05",
+ "venue": "戸田公園漕艇場（埼玉県戸田市）",
+ "summary": "ローイングの大学日本一を決める大会です。第67回オックスフォード盾レガッタも同じ日程で行われます。",
+ "sources": [
+  {
+   "label": "日本ローイング協会",
+   "url": "https://www.jara.or.jp/info/current/race2027.html"
+  }
+ ],
+ "checked": "2026-12-29"
+}
