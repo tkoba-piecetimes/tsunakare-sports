@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """競技をまたぐページ（試合結果・競技・大学・記録・大学選び・マイチーム・トップ）。"""
-from . import journey, pages, records, store, teikisen, universities, versus, week
+from . import highlight, journey, pages, records, store, teikisen, universities, versus, week
 
 
 def build_all(gs, stats):
@@ -20,7 +20,7 @@ def build_all(gs, stats):
         gs.STYLE += week.STYLE
     journey.inject(data)
     if journey.STYLE not in gs.STYLE:
-        gs.STYLE += journey.STYLE
+        gs.STYLE += journey.STYLE + highlight.STYLE
     records.build(data)
     pages.build_find(data)
     pages.build_my_team(data)

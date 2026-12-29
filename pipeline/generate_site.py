@@ -874,7 +874,8 @@ def build_league(sport, lg, leagues, reg):
         if m["status"] == "played":
             body += f'<p class="match-score">{m["home_score"]} - {m["away_score"]}{pk_text(m)}</p>'
         body += f'<p class="lead">{escape(name)}{lead_date}</p>'
-        body += f'<section class="report"><p>{escape(summary)}</p></section>'
+        # 目印の間は hub/journey.py が見どころに置き換える（対象外の大会は説明文のまま）
+        body += f'<!--journey:hook--><section class="report"><p>{escape(summary)}</p></section><!--/journey:hook-->'
         periods = m["quarters"] or m.get("halves") or []
         if periods:
             score_row = (f'<tr><td>{escape(m["home"])}</td>'

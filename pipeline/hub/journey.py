@@ -7,13 +7,14 @@ from html import escape
 
 from config import SPORTS, today_jst
 
-from . import pages, store, universities, versus, week
+from . import highlight, pages, store, universities, versus, week
 
 MATCH_MARK = "<!--journey:match-->"
 NEXT_MARK = "<!--journey:next-->"
 TEAM_MARK = "<!--journey:team-->"
 STRIP_MARK = "<!--journey:strip-->"
 REG_MARK = "<!--journey:reg-->"
+HOOK_MARK, HOOK_END = "<!--journey:hook-->", "<!--/journey:hook-->"
 NEXT_LIMIT, RECENT_LIMIT, PAIR_LIMIT, STANDING_LIMIT, OTHER_LIMIT = 2, 3, 3, 2, 3
 STRIP_SIDE = 5      # 表示中の試合の前後に並べる数
 
@@ -203,8 +204,10 @@ def _card(ix, c, m, name, rel):
     if page:
         label = f'{data.gender_label(sport, g)}{SPORTS[sport]["team_suffix"]}の全試合'
         links += f'<a href="{rel}{page}">{escape(label)}</a>'
-    links += f'<a href="{rel}universities/{u["slug"]}/index.html">{escape(_uni_label(name, u))}</a>'
-    return (f'<article class="jr-card"><div class="title-row"><h3>{escape(name)}</h3>{_reg_button(ix, u, rel)}</div>'
+    if not highlight.is_target(c):      # 試作の大会は、ボタンを1校1つに絞る（大学のページは校名から）
+        links += f'<a href="{rel}universities/{u["slug"]}/index.html">{escape(_uni_label(name, u))}</a>'
+    return (f'<article class="jr-card"><div class="title-row"><h3>{data.uni_link(rel, name) if highlight.is_target(c) else escape(name)}</h3>'
+            f'{_reg_button(ix, u, rel)}</div>'
             f'{_standing_lines(ix, name, sport, g)}<p class="jr-links">{links}</p></article>')
 
 
@@ -285,7 +288,7 @@ def team_block(ix, name, sport, g, rel):
             + versus.uni_links(ix.data, name, rel))
 
 
-def _replace(path, blocks):
+def _replace(path, blocks, hook=None):
     if not path.exists():
         return
     html = path.read_text(encoding="utf-8")
@@ -293,6 +296,10 @@ def _replace(path, blocks):
     for mark, make in blocks:
         if mark in new:
             new = new.replace(mark, make())
+    if HOOK_MARK in new:
+        start, rest = new.split(HOOK_MARK, 1)
+        text, end = rest.split(HOOK_END, 1)
+        new = start + (hook(text) if hook else text) + end
     if new != html:
         path.write_text(new, encoding="utf-8")
 
@@ -309,7 +316,8 @@ def inject(data, today=None, folder=None):
         for m in c.matches:
             _replace(site / c.path / "matches" / str(m["id"]) / "index.html",
                      [(STRIP_MARK, lambda: strip_block(ix, c, m, "../../../../")),
-                      (MATCH_MARK, lambda: match_block(ix, c, m, "../../../../"))])
+                      (MATCH_MARK, lambda: match_block(ix, c, m, "../../../../"))],
+                     (lambda text: highlight.block(ix, c, m, "../../../../", text)) if highlight.is_target(c) else None)
     for name, u in data.unis.items():
         for (sport, g), page in u["pages"].items():
             rel = "../" * page.count("/")
