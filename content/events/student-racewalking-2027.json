@@ -1,0 +1,16 @@
+{
+ "slug": "student-racewalking-2027",
+ "name": "第21回日本学生競歩選手権大会",
+ "sport": "track",
+ "start": "2027-03-21",
+ "end": "2027-03-21",
+ "venue": "石川県能美市",
+ "summary": "全日本競歩能美大会とあわせて開かれる、学生の競歩の選手権です。",
+ "sources": [
+  {
+   "label": "日本陸上競技連盟",
+   "url": "https://www.jaaf.or.jp/competition/detail/2102/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -44,6 +44,12 @@ class Week(unittest.TestCase):
             Path(d, "b.json").write_text(json.dumps(dict(base, sources=[{"label": "L", "url": "https://example.com/"}])), encoding="utf-8")
             self.assertEqual(len(week.load_events(d)), 1)
 
+    def test_registered_events_are_all_valid(self):
+        events = week.load_events()
+        self.assertEqual(len(events), len(list(week.EVENTS.glob("*.json"))))
+        self.assertTrue(all(e.get("checked") and e.get("venue") for e in events))
+        self.assertIn("（予定）", week._when(next(e for e in events if e["slug"] == "izumo-ekiden-2027")))
+
 
 if __name__ == "__main__":
     unittest.main()

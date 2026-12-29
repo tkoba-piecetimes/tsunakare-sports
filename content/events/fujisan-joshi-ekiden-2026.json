@@ -1,0 +1,16 @@
+{
+ "slug": "fujisan-joshi-ekiden-2026",
+ "name": "2026全日本大学女子選抜駅伝競走（富士山女子駅伝）",
+ "sport": "track",
+ "start": "2026-12-30",
+ "end": "2026-12-30",
+ "venue": "静岡県富士宮市・富士市",
+ "summary": "23チームが、富士山本宮浅間大社前から富士総合運動公園陸上競技場までの7区間43.4キロを走ります。午前10時にスタートします。",
+ "sources": [
+  {
+   "label": "富士山女子駅伝公式サイト",
+   "url": "https://www.fujisan-joshiekiden.jp/outline/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

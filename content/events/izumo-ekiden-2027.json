@@ -1,0 +1,17 @@
+{
+ "slug": "izumo-ekiden-2027",
+ "name": "第39回出雲全日本大学選抜駅伝競走（出雲駅伝）",
+ "sport": "track",
+ "start": "2027-10-11",
+ "end": "2027-10-11",
+ "venue": "島根県出雲市",
+ "summary": "出雲大社をスタートする、大学駅伝の全国大会です。",
+ "tentative": true,
+ "sources": [
+  {
+   "label": "日本陸上競技連盟",
+   "url": "https://www.jaaf.or.jp/competition/detail/2168/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

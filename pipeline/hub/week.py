@@ -31,6 +31,7 @@ STYLE = """
 .wk-sport > p { padding:0 .9rem; }
 .wk-event { background:var(--accent-soft); border-radius:12px; padding:.9rem 1rem; margin:.6rem 0; }
 .wk-event h3 { margin:.4rem 0 .2rem; }
+.wk-name { margin:.2rem 0 0; font-weight:700; font-size:.92rem; }
 .wk-event p { margin:.3rem 0; font-size:.88rem; }
 """
 
@@ -64,11 +65,25 @@ def _span(a, b):
     return f"{a.month}月{a.day}日" if a == b else f"{a.month}月{a.day}日〜{b.month}月{b.day}日"
 
 
+def _when(d):
+    return _span(d["start"], d["end"]) + ("（予定）" if d.get("tentative") else "")
+
+
+def _coming(data, events):
+    """来週より先の大きな大会。日付順の短い一覧。"""
+    rows = "".join(f'<li data-c="{d["sport"]}"><p class="res-meta">{data.gs.sport_tag(d["sport"])} '
+                   f'<span>{d["start"].year}年{_when(d)}</span></p><p class="wk-name">{escape(d["name"])}</p>'
+                   + (f'<p class="wk-venue">会場: {escape(d["venue"])}</p>' if d.get("venue") else "") + "</li>"
+                   for d in events)
+    return f'<ul class="res-list">{rows}</ul>'
+
+
 def _event(data, d):
     links = "、".join(f'<a href="{escape(s["url"])}" rel="noopener" target="_blank">{escape(s["label"])}</a>'
                      for s in d["sources"])
+    place = f' {escape(d["venue"])}' if d.get("venue") else ""
     return (f'<article class="wk-event" data-c="{d["sport"]}">{data.gs.sport_tag(d["sport"])}'
-            f'<h3>{escape(d["name"])}</h3><p>{_span(d["start"], d["end"])}</p><p>{escape(d["summary"])}</p>'
+            f'<h3>{escape(d["name"])}</h3><p>{_when(d)}{place}</p><p>{escape(d["summary"])}</p>'
             f'<p class="note">出典: {links}</p></article>')
 
 
@@ -138,6 +153,7 @@ def build(data, today=None, folder=None):
     events = load_events(folder)
     now_events = [e for e in events if e["start"] <= sunday and e["end"] >= monday]
     next_events = [e for e in events if sunday < e["start"] <= sunday + timedelta(days=7)]
+    later = [e for e in events if e["start"] > sunday + timedelta(days=7)]
     week = items_between(data, monday, sunday, today)
     ahead = [x for x in week if x["date"] >= today.isoformat()]
     past = [x for x in week if x["date"] < today.isoformat()]
@@ -159,6 +175,8 @@ def build(data, today=None, folder=None):
     if following or next_events:
         body += ('<section class="wk-section"><h2>来週の予定</h2>' + "".join(_event(data, e) for e in next_events)
                  + _days(data, following, rel) + "</section>")
+    if later:
+        body += f'<section class="wk-section"><h2>この先の大きな大会</h2>{_coming(data, later)}</section>'
     if last:
         body += (f'<section class="wk-section"><h2>先週の結果（{len(last)}件）</h2>' + _by_sport(data, last, rel, show_date=True) + "</section>")
     body += ('<p class="note">当サイトに掲載している大会の範囲です。日時や会場は変わることがあるため、'

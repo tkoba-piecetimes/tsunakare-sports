@@ -1,0 +1,17 @@
+{
+ "slug": "student-individual-athletics-2027",
+ "name": "2027日本学生陸上競技個人選手権大会",
+ "sport": "track",
+ "start": "2027-04-23",
+ "end": "2027-04-25",
+ "venue": "レモンガススタジアム平塚（神奈川県）",
+ "summary": "全国の学生が種目ごとに競う、陸上競技の個人選手権です。",
+ "tentative": true,
+ "sources": [
+  {
+   "label": "日本陸上競技連盟",
+   "url": "https://www.jaaf.or.jp/competition/detail/2131/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

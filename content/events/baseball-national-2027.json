@@ -1,0 +1,16 @@
+{
+ "slug": "baseball-national-2027",
+ "name": "第76回全日本大学野球選手権大会",
+ "sport": "baseball",
+ "start": "2027-06-07",
+ "end": "2027-06-13",
+ "venue": "明治神宮野球場、東京ドーム（7日〜9日）",
+ "summary": "大学野球の日本一を決める大会です。試合は6月7日から7日間の日程です。",
+ "sources": [
+  {
+   "label": "全日本大学野球連盟",
+   "url": "https://www.jubf.net/schedule/"
+  }
+ ],
+ "checked": "2026-12-28"
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "student-women-half-marathon-2027",
+ "name": "第30回日本学生女子ハーフマラソン選手権大会",
+ "sport": "track",
+ "start": "2027-03-21",
+ "end": "2027-03-21",
+ "venue": "島根県松江市",
+ "summary": "女子学生のハーフマラソン日本一を決める大会です。ワールドユニバーシティゲームズの日本代表選考を兼ねます。",
+ "tentative": true,
+ "sources": [
+  {
+   "label": "日本陸上競技連盟",
+   "url": "https://www.jaaf.or.jp/competition/detail/2103/"
+  },
+  {
+   "label": "日本学生陸上競技連合",
+   "url": "https://www.iuau.jp/jigyo/2026/30whalf.pdf"
+  }
+ ],
+ "checked": "2026-12-28"
+}
