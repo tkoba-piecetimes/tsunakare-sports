@@ -2,7 +2,7 @@
 """大学スポーツのトップ。結果確認、大学検索、再訪の入口をまとめる。"""
 from html import escape
 
-from config import SHOW_CLUBS, SITE_NAME, today_jst
+from config import SHOW_CLUBS, SHOW_HIGHSCHOOL, SITE_NAME, today_jst
 from . import pages, records, store
 
 
@@ -76,6 +76,8 @@ def build_root(data):
         purposes.insert(0, ("versus/index.html", "大学対決", "2つの大学の対戦結果を競技ごとに見る。"))
     if getattr(data, "teikisen", None):
         purposes.insert(1, ("teikisen/index.html", "大学の定期戦", "大学どうしで続く対抗戦を知る。"))
+    if SHOW_HIGHSCHOOL:
+        purposes.insert(0, ("highschool/index.html", "高校スポーツ", "高校の全国大会の結果と勝ち上がりを見る。"))
     if SHOW_CLUBS:
         purposes.append(("clubs/index.html", "部の紹介", "大学の部の紹介ページを見る。"))
     body += ('<section><div class="home-section-head"><div><p class="home-kicker">EXPLORE</p>'

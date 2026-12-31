@@ -20,7 +20,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
+from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHOW_HIGHSCHOOL, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS, today_jst)
 from icons import icon  # noqa: E402
 from mania_names import is_joint  # noqa: E402
@@ -271,7 +271,7 @@ CTA_VIEW_SCRIPT = """<script>
 
 
 def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
-         og_type="website", crumbs=None, sources=None, footer_text=None, canonical=None):
+         og_type="website", crumbs=None, sources=None, footer_text=None, canonical=None, footer_contact=""):
     """path は 'basketball/kanto-m-1/schedule/' のようにスラッシュ終わり。ルートは ''。"""
     depth = len([p for p in path.split("/") if p])
     rel = "../" * depth
@@ -335,7 +335,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
     <nav class="footer-nav" aria-label="メニュー">{nav}</nav>
     {footer_links_html(rel)}
     {src_html}
-    <p>{escape(footer_text) if footer_text else "試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。"}</p>
+    <p>{escape(footer_text) if footer_text else "試合結果・順位表は各連盟の公式サイトの公開情報をもとに毎日更新しています。掲載内容の確定情報は、各連盟の公式サイトでご確認ください。"}</p>{footer_contact}
   </div>
 </footer>
 {CTA_VIEW_SCRIPT}
@@ -1376,6 +1376,9 @@ def main():
     import hub
     data = hub.build_all(sys.modules[__name__], stats)
     build_extra(stats)   # 大学・試合結果のページがある状態で呼ぶ（本文からリンクする）
+    if SHOW_HIGHSCHOOL:   # 大学の集計のあとに呼ぶ（高校の試合は大学側に混ぜない）
+        from highschool import build as highschool
+        highschool.build_all(sys.modules[__name__])
     build_root(data)
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")
