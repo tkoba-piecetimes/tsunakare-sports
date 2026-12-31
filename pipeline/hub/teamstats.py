@@ -195,12 +195,12 @@ def hub_page(data, built, highschool):
                 "大学のリーグ戦と高校の全国大会の、チーム別の得点・失点・得失点差を大会ごとに掲載。")
 
 
-def add_link(path, html):
+def add_link(path, html, mark="stats_entry"):
     """見出しのまとまりのあと、最初の節の前に入口を足す。"""
     if not path.exists():
         return False
     text = path.read_text(encoding="utf-8")
-    if 'data-nav="stats_entry"' in text or "</h1>" not in text:
+    if f'data-nav="{mark}"' in text or "</h1>" not in text:
         return False
     i = text.index("</h1>") + 5
     nxt = text.find("<section", i)

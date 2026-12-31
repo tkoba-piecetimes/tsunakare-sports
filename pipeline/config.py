@@ -18,6 +18,7 @@ SITE_BASE = "https://sports.tunakare.jp/"   # 本番のURL
 SITE_NAME = "ツナカレ大学スポーツ"            # サイト名(2026-12-28 決定)
 GA_MEASUREMENT_ID = "G-4VZD784MP6"                       # 空ならGA4タグを出さない
 SHOW_CLUBS = False   # 部の自己紹介(/clubs/)のページと入口を出すか
+SHOW_INDIVIDUAL = True   # 大学の個人成績（選手名つき）のページと入口を出すか。申し入れが来たら False にして push するとすべて下がる
 SHOW_HIGHSCHOOL = True   # 高校スポーツ(/highschool/)のページと入口を出すか。申し入れが来たら False にして push するとすべて下がる
 
 # ---- 就活相談の帯（大学ページの末尾にだけ置く） ----

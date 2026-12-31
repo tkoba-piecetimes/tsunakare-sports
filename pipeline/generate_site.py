@@ -20,7 +20,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHOW_HIGHSCHOOL, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
+from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHOW_HIGHSCHOOL, SHOW_INDIVIDUAL, SHUKATSU_BANNER_ALT, SHUKATSU_BANNER_POSITION, SHUKATSU_BANNER_URL_TMPL,  # noqa: E402
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS, today_jst)
 from icons import icon  # noqa: E402
 from mania_names import is_joint  # noqa: E402
@@ -1385,6 +1385,10 @@ def main():
     global STYLE
     STYLE += teamstats.STYLE
     teamstats.build(data, hs)
+    if SHOW_INDIVIDUAL:   # チーム成績のページに入口を足すので、そのあとに呼ぶ
+        from hub import individual
+        STYLE += individual.STYLE
+        individual.build(data)
     build_root(data)
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")
