@@ -98,8 +98,9 @@ def check(games):
         names = [g[k] for g in ms for k in ("home", "away")]
         assert len(names) == len(set(names)) and not lost & set(names), r
         for g in ms:
-            assert g["home_score"] != g["away_score"], g["id"]
-            lost.add(g["home"] if g["home_score"] < g["away_score"] else g["away"])
+            a, b = g.get("pk") or (g["home_score"], g["away_score"])
+            assert a != b and (not g.get("pk") or g["home_score"] == g["away_score"]), g["id"]
+            lost.add(g["home"] if a < b else g["away"])
     assert len(lost) == n - 1
 
 

@@ -23,7 +23,15 @@ BASE = "highschool/"
 ROUNDS = ["1回戦", "2回戦", "3回戦", "準々決勝", "準決勝", "決勝"]
 BEST = {"準々決勝": "ベスト8", "準決勝": "ベスト4", "決勝": "準優勝"}
 NEXT_STAGE = {"1回戦": "2回戦", "2回戦": "3回戦", "3回戦": "準々決勝", "準々決勝": "準決勝", "準決勝": "決勝"}
-CLOSE = 3
+CLOSE = {"basketball": 3, "soccer": 0, "baseball": 1}    # 接戦とみなす点差
+UNIV = {"basketball": ("大学のバスケットボールを見る", "大学バスケのリーグ・インカレ"),
+        "soccer": ("大学のサッカーを見る", "大学サッカーのリーグ・大会"),
+        "baseball": ("大学の野球を見る", "大学野球のリーグ・大会")}
+KIND = {"basketball": "バスケットボール", "soccer": "サッカー", "baseball": "野球"}
+KIND_SHORT = {"basketball": "バスケ", "soccer": "サッカー", "baseball": "野球"}
+# 一覧で長くなりすぎる学校の、報道でも使われる呼び方
+NICK = {"早稲田大学系属早稲田実業学校高等部": "早稲田実業", "神村学園高等部": "神村学園",
+        "高崎健康福祉大学高崎高等学校": "健大高崎", "東日本国際大学附属昌平高等学校": "東日大昌平"}
 REGIONS = [("北海道・東北", "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県"),
            ("関東", "茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県"),
            ("北信越", "新潟県 富山県 石川県 福井県 長野県"),
@@ -71,6 +79,8 @@ STYLE = """
 
 def short(name):
     """一覧用の短い校名。設置者と「高等学校」を外す。"""
+    if name in NICK:
+        return NICK[name]
     return re.sub(r"^(都|道|府|県|市|町|村|私)立(?=.{2})", "", name.replace("高等学校", "").replace(" ", ""))
 
 
@@ -78,6 +88,7 @@ class Cup:
     def __init__(self, d):
         self.__dict__.update({k: v for k, v in d.items()})
         self.path = f"{BASE}{self.sport}/{self.code}/"
+        self.tag = self.gender or KIND_SHORT[self.sport]    # 短い呼び分け（男子・女子・サッカー・野球）
         self.by_team = defaultdict(list)
         for m in self.matches:
             for k in ("home", "away"):
@@ -102,22 +113,35 @@ class Cup:
 
 
 def sides(m):
-    """(勝った学校, 負けた学校, 勝った側の得点, 負けた側の得点)"""
+    """(勝った学校, 負けた学校, 勝った側の得点, 負けた側の得点)。PK戦は勝敗に使い、得点には入れない。"""
     a, b = m["home_score"], m["away_score"]
-    return (m["home"], m["away"], a, b) if a > b else (m["away"], m["home"], b, a)
+    pa, pb = m.get("pk") or (a, b)
+    return (m["home"], m["away"], a, b) if pa > pb else (m["away"], m["home"], b, a)
+
+
+def pk_of(m, k):
+    """PK戦の得点の添え書き"""
+    return f' ({m["pk"][k == "away"]})' if m.get("pk") else ""
+
+
+def score(m):
+    s = f'{m["home_score"]}-{m["away_score"]}'
+    return s + (f'（PK {m["pk"][0]}-{m["pk"][1]}）' if m.get("pk") else "")
 
 
 def fact(cup, m):
     """見どころの1文。掲載している得点と勝ち上がりから言えることに限る。(種類, 文)"""
     win, lose, a, b = sides(m)
     w, l, diff, rnd = short(win), short(lose), a - b, m["round"]
+    if cup.sport != "basketball":
+        return fact_low(cup, m)
     if rnd == "決勝":
-        if diff <= CLOSE:
+        if diff <= CLOSE["basketball"]:
             return "決勝", f"{diff}点差の決勝を{w}が制し、優勝。"
         return "決勝", f"{w}が{l}を{a}-{b}で下し、優勝。"
     if m["ot"]:
         return "延長", f"延長にもつれた{rnd}を、{w}が{diff}点差で制しました。"
-    if diff <= CLOSE:
+    if diff <= CLOSE["basketball"]:
         return "接戦", f"{diff}点差の接戦を、{w}が制しました。"
     mine = cup.by_team[win]
     run = 0
@@ -140,10 +164,41 @@ def fact(cup, m):
     return "勝ち上がり", f"{w}が{l}に{diff}点差で勝ち、{NEXT_STAGE[rnd]}へ。"
 
 
+def fact_low(cup, m):
+    """サッカーと野球の見どころの1文。"""
+    win, lose, a, b = sides(m)
+    w, l, diff, rnd = short(win), short(lose), a - b, m["round"]
+    to = "優勝" if rnd == "決勝" else NEXT_STAGE[rnd] + "へ"
+    if m.get("pk"):
+        return "PK戦", f"{a}-{b}からのPK戦を{w}が{max(m['pk'])}-{min(m['pk'])}で制し、{to}。"
+    if m["ot"]:
+        return "延長", f"延長{m['innings']}回の末、{w}が{l}に{a}-{b}で勝ち、{to}。"
+    if rnd == "決勝":
+        return "決勝", f"{diff}点差の決勝を{w}が制し、優勝。" if diff == 1 else f"{w}が{l}を{a}-{b}で下し、優勝。"
+    if diff == 1:
+        kind = "接戦" if cup.sport == "baseball" else "1点差"
+        return kind, f"1点差の試合を{w}が{a}-{b}で制し、{to}。"
+    if a == max(sides(x)[2] for x in cup.matches):
+        return "最多得点", f"{w}の{a}得点は、今大会の1試合で最も多い得点。"
+    clean = 0
+    mine = cup.by_team[win]
+    for x in mine[:mine.index(m) + 1][::-1]:
+        if sides(x)[3] or sides(x)[0] != win:
+            break
+        clean += 1
+    if clean >= 2:
+        return "無失点", f"{w}が{clean}試合続けて無失点で勝ち、{to}。"
+    if cup.result(win) in ("優勝", "準優勝") and rnd != "準決勝":
+        first = "初戦" if mine[0] is m else rnd
+        return "のちの決勝進出校", f"{cup.result(win)}した{w}の{first}。{a}-{b}で勝利しました。"
+    return "勝ち上がり", f"{w}が{l}に{a}-{b}で勝ち、{to}。"
+
+
 class Builder:
     def __init__(self, gs):
         self.gs = gs
         self.cups = [Cup(json.loads(p.read_text(encoding="utf-8"))) for p in sorted(DATA.glob("*.json"))]
+        self.cups.sort(key=lambda c: (c.final["date"], c.gender == "男子"), reverse=True)     # 新しい大会から
         self.schools = {}       # 正式名 -> {"pref", "slug", "cups"}
         for c in self.cups:
             for name in c.by_team:
@@ -161,7 +216,7 @@ class Builder:
         """1試合の札。全体が試合ページへのリンク。"""
         meta = meta or f'{m["round"]}　{self.gs.date_jp(m["date"], False)}'
         body = "".join(f'<span class="hs-side{" is-win" if m[k] == sides(m)[0] else ""}"><span>{escape(short(m[k]))}</span>'
-                       f'<span>{m[k + "_score"]}</span></span>' for k in ("home", "away"))
+                       f'<span>{m[k + "_score"]}{pk_of(m, k)}</span></span>' for k in ("home", "away"))
         return f'<a class="hs-game" href="{rel}{c.url(m)}"{attrs}><small>{escape(meta)}</small>{body}</a>'
 
     def games(self, c, ms, rel):
@@ -177,37 +232,40 @@ class Builder:
         for x in ms[start:start + 9]:
             inner = f'<small>{x["round"]}</small>' + "".join(
                 f'<span class="st-side{" st-win" if x[k] == sides(x)[0] else ""}"><span>{escape(short(x[k]))}</span>'
-                f'<span>{x[k + "_score"]}</span></span>' for k in ("home", "away"))
+                f'<span>{x[k + "_score"]}{pk_of(x, k)}</span></span>' for k in ("home", "away"))
             out += (f'<li><span class="st-box" aria-current="true">{inner}</span></li>' if x is m
                     else f'<li><a href="{rel}{c.url(x)}">{inner}</a></li>')
         return (f'<nav class="strip-wrap" aria-label="{escape(c.name)}のほかの試合" data-nav="hs_strip">'
                 f'<ul class="match-strip">{out}</ul></nav>')
 
     def switch(self, c, rel):
+        same = [x for x in self.cups if x.sport == c.sport and x.year == c.year]
+        if len(same) < 2:
+            return ""
         links = "".join(f'<li><a href="{rel}{x.path}index.html"{" aria-current=" + chr(34) + "true" + chr(34) if x is c else ""}>'
-                        f'{x.gender}</a></li>' for x in self.cups)
+                        f'{x.gender}</a></li>' for x in same)
         return f'<div class="switch"><nav aria-label="男女の切り替え" data-nav="hs_gender"><ul class="pill-row">{links}</ul></nav></div>'
 
-    def to_university(self, rel, name=None):
+    def to_university(self, rel, name=None, sports=("basketball",)):
         """大学のページへの入口。校名と同じ大学の部があれば先に出す。"""
         links = ""
-        m = re.match(r"(.+?大学)(?:附属|付属)", name or "")
+        m = re.match(r"(.+?大学)(?:附属|付属|系属)", name or "")
         if m:
             slug = slug_for(m.group(1))
             page = self.gs.SITE / "universities" / slug / "index.html"
             if page.exists() and f"<h1>{m.group(1)}" in page.read_text(encoding="utf-8"):
                 links += f'<a href="{rel}universities/{slug}/index.html">{escape(m.group(1))}の体育会</a>'
-        links += (f'<a href="{rel}basketball/index.html">大学バスケのリーグ・インカレ</a>'
+        links += ("".join(f'<a href="{rel}{x}/index.html">{UNIV[x][1]}</a>' for x in sports) +
                   f'<a href="{rel}find/index.html">競技と地域から大学の運動部を探す</a>')
-        return ('<section data-nav="hs_university"><h2>大学のバスケットボールを見る</h2>'
+        return ('<section data-nav="hs_university"><h2>' + (UNIV[sports[0]][0] if len(sports) == 1 else "大学の試合を見る") + '</h2>'
                 f'<p class="jr-links">{links}</p></section>')
 
-    def write(self, path, title, body, desc, c=None, crumbs=(), subnav=""):
+    def write(self, path, title, body, desc, c=None, crumbs=(), subnav="", sources=None):
         gs = self.gs
         gs.write_page(path, gs.page(
-            path, f"{title} | {gs.SITE_NAME}", body, sport="basketball" if c else None, desc=desc, subnav=subnav,
+            path, f"{title} | {gs.SITE_NAME}", body, sport=c.sport if c else None, desc=desc, subnav=subnav,
             crumbs=[("index.html", "トップ")] + ([(BASE + "index.html", "高校スポーツ")] if path != BASE else []) + list(crumbs),
-            sources=[tuple(x) for x in (c or self.cups[0]).sources], footer_text=FOOTER,
+            sources=sources or [tuple(x) for x in c.sources], footer_text=FOOTER,
             footer_contact=CONTACT))
 
     # ---- ページ
@@ -217,12 +275,27 @@ class Builder:
             win, lose, a, b = sides(c.final)
             cards += (f'<article class="jr-card" data-c="{c.sport}"><p class="cat-line">{self.gs.sport_tag(c.sport)}</p>'
                       f'<h3>{escape(c.name)}</h3><p class="hs-champ">優勝 {escape(short(win))}</p>'
-                      f'<p>決勝 {a}-{b} {escape(short(lose))}</p><p class="jr-links">'
+                      f'<p>{self.gs.date_jp(c.final["date"], False)} 決勝 {a}-{b} {escape(short(lose))}</p><p class="jr-links">'
                       f'<a href="{rel}{c.path}index.html">勝ち上がりを見る</a><a href="{rel}{c.url(c.final)}">決勝を見る</a></p></article>')
         body = ('<h1>高校スポーツ</h1><p class="lead">高校の全国大会の結果と勝ち上がりを、学校や都道府県から探せます。</p>'
                 f'<section data-nav="hs_cups"><h2>大会から見る</h2><div class="jr-grid">{cards}</div></section>'
-                f'<section data-nav="hs_prefs"><h2>都道府県から探す</h2>{self.prefs(rel)}</section>' + self.to_university(rel))
-        self.write(BASE, "高校スポーツ 全国大会の結果と勝ち上がり", body, "高校スポーツの全国大会の試合結果と勝ち上がりを、学校や都道府県から探せます。")
+                f'<section data-nav="hs_prefs"><h2>都道府県から探す</h2>{self.prefs(rel)}</section>'
+                + self.to_university(rel, sports=self.sports(self.cups)))
+        self.write(BASE, "高校スポーツ 全国大会の結果と勝ち上がり", body,
+                   "高校バスケ・サッカー・野球の全国大会の試合結果と勝ち上がりを、学校や都道府県から探せます。", sources=self.all_sources(self.cups))
+
+    @staticmethod
+    def sports(cups):
+        return tuple(dict.fromkeys(c.sport for c in cups))
+
+    @staticmethod
+    def all_sources(cups):
+        """出典をまとめる。大会記事は大会ごとに名前を分ける。"""
+        out = {}
+        for c in cups:
+            for label, url in c.sources:
+                out[url] = f"{label}（{KIND_SHORT[c.sport]}）" if "ウィキペディア" in label and len(Builder.sports(cups)) > 1 else label
+        return [(v, k) for k, v in out.items()]
 
     def prefs(self, rel, cup=None):
         by = defaultdict(list)
@@ -264,21 +337,23 @@ class Builder:
             inner = "".join(f"<h3>{t}</h3>{self.games(c, ms, rel)}" for t, ms in (("3回戦", [third]), ("2回戦", second), ("1回戦", first)) if ms)
             blocks += f'<details class="hs-block"><summary>{escape(short(top))}<span>{c.result(top)}</span></summary><div>{inner}</div></details>'
         body = (self.switch(c, rel) + f'<h1>{escape(c.name)} 結果・勝ち上がり</h1>'
-                f'<p class="lead">{escape(c.full_name)}（{c.gender}）　{len(c.by_team)}校・{len(c.matches)}試合</p>'
+                f'<p class="lead">{escape(c.full_name)}{f"（{c.gender}）" if c.gender else ""}　{len(c.by_team)}校・{len(c.matches)}試合</p>'
                 f'<section class="hook" data-nav="hs_champion"><p class="hook-text">{escape(fact(c, c.final)[1])}</p>'
                 f'<a class="hook-next" href="{rel}{self.school_url(win)}"><span><small>優勝 {escape(short(win))}</small>'
                 f'<strong>初戦から決勝までの{len(c.by_team[win])}試合を見る</strong></span>{self.gs.icon("arrow-right")}</a></section>'
                 f'<section data-nav="hs_bracket"><h2>準々決勝から決勝</h2>{bracket}</section>'
-                f'<section data-nav="hs_blocks"><h2>ベスト8までの勝ち上がり</h2><p class="note">学校名を押すと、1回戦からの試合を表示します。</p>{blocks}</section>')
+                f'<section data-nav="hs_blocks"><h2>ベスト8までの勝ち上がり</h2><p class="note">学校名を押すと、初戦からの試合を表示します。</p>{blocks}</section>')
         picks = self.picks(c)
-        body += f'<section data-nav="hs_picks"><h2>延長・接戦の試合</h2>{self.games(c, picks, rel)}</section>'
-        body += f'<section data-nav="hs_prefs"><h2>出場校を都道府県から探す</h2>{self.prefs(rel, c)}</section>' + self.to_university(rel)
+        body += f'<section data-nav="hs_picks"><h2>{"PK戦になった試合" if c.sport == "soccer" else "延長・接戦の試合"}</h2>{self.games(c, picks, rel)}</section>'
+        body += f'<section data-nav="hs_prefs"><h2>出場校を都道府県から探す</h2>{self.prefs(rel, c)}</section>' + self.to_university(rel, sports=(c.sport,))
         self.write(c.path, f"{c.name} 結果・勝ち上がり", body,
                    f"{c.name}（{c.full_name}）の全{len(c.matches)}試合の結果と勝ち上がり。優勝は{short(win)}。", c)
 
     def picks(self, c):
         """延長と接戦。点差の小さい順に6試合。"""
-        ms = [m for m in c.matches if fact(c, m)[0] in ("延長", "接戦")]
+        ms = [m for m in c.matches if fact(c, m)[0] in ("延長", "接戦", "PK戦")]
+        if c.sport != "basketball":     # 1点差が多いので、延長・PK戦を先に、決勝に近い順
+            return sorted(ms, key=lambda m: (not (m["ot"] or m.get("pk")), -ROUNDS.index(m["round"]), m["id"]))[:6]
         return sorted(ms, key=lambda m: (sides(m)[2] - sides(m)[3], m["date"], m["id"]))[:6]
 
     def match_page(self, c, m):
@@ -297,30 +372,36 @@ class Builder:
             n = m[k]
             others = [x for x in c.by_team[n] if x is not m]
             cards += (f'<article class="jr-card"><h3><a href="{rel}{self.school_url(n)}">{escape(short(n))}</a></h3>'
-                      f'<p>{m[k + "_pref"]}　{c.gender} {c.result(n)}</p>'
+                      f'<p>{m[k + "_pref"]}　{c.gender}{" " if c.gender else ""}{c.result(n)}</p>'
                       + (self.games(c, others, rel) if others else "<p>この大会の試合は、この1試合です。</p>")
                       + "</article>")
         body = (f'<h1>{escape(head)}</h1><p class="match-score">{m["home_score"]} - {m["away_score"]}</p>'
+                + (f'<p class="lead">PK戦 {m["pk"][0]} - {m["pk"][1]}</p>' if m.get("pk") else "") +
+                
                 f'<p class="lead">{escape(c.name)} {m["round"]} ／ {self.gs.date_jp(m["date"])}</p>'
                 f'<section class="hook" data-nav="hs_hook"><p class="hook-text">{escape(fact(c, m)[1])}</p>'
                 f'<a class="hook-next" href="{rel}{to[2]}"><span><small>{escape(to[0])}</small><strong>{escape(to[1])}</strong></span>'
                 f'{self.gs.icon("arrow-right")}</a></section>'
                 f'<section data-nav="hs_teams"><h2>両校の今大会の試合</h2><div class="jr-grid">{cards}</div></section>'
                 '<section><h2>試合情報</h2><div class="tbl"><table class="detail"><tbody>'
-                f'<tr><th>日付</th><td>{self.gs.date_jp(m["date"])}</td></tr><tr><th>回戦</th><td>{m["round"]}{"（延長）" if m["ot"] else ""}</td></tr>'
+                f'<tr><th>日付</th><td>{self.gs.date_jp(m["date"])}</td></tr><tr><th>回戦</th><td>{m["round"]}{f"（延長{m['innings']}回）" if m.get("innings") else "（延長）" if m["ot"] else ""}{"（PK戦）" if m.get("pk") else ""}</td></tr>'
                 f'<tr><th>大会</th><td><a href="{rel}{c.path}index.html">{escape(c.name)}</a></td></tr></tbody></table></div></section>'
-                + self.to_university(rel))
-        self.write(path, f'{c.name} {m["round"]} {head} 結果 {m["home_score"]}-{m["away_score"]}', body,
-                   f'{self.gs.date_jp(m["date"])}の{c.name} {m["round"]}。{short(win)}が{short(lose)}に{a}-{b}で勝ちました。', c,
+                + self.to_university(rel, sports=(c.sport,)))
+        won = (f'{a}-{b}からのPK戦の末に' if m.get("pk") else f'{a}-{b}で') + "勝ちました。"
+        self.write(path, f'{c.name} {m["round"]} {head} 結果 {score(m)}', body,
+                   f'{self.gs.date_jp(m["date"])}の{c.name} {m["round"]}。{short(win)}が{short(lose)}に{won}', c,
                    [(c.path + "index.html", c.name)], self.strip(c, m, rel))
 
     def school_page(self, name):
         rel, s = "../" * 3, self.schools[name]
-        body = f'<h1>{escape(name)}</h1><p class="lead">{s["pref"]}　高校バスケットボール</p>'
+        sports = self.sports(s["cups"])
+        body = f'<h1>{escape(name)}</h1><p class="lead">{s["pref"]}　高校{"・".join(KIND[x] for x in sports)}</p>'
         for c in s["cups"]:
             ms = c.by_team[name]
             pts = [(m["home_score"], m["away_score"]) if m["home"] == name else (m["away_score"], m["home_score"]) for m in ms]
-            avg = f'1試合平均 {sum(p[0] for p in pts) / len(pts):.1f}得点・{sum(p[1] for p in pts) / len(pts):.1f}失点' if len(pts) > 1 else ""
+            avg = f'1試合平均 {sum(p[0] for p in pts) / len(pts):.1f}得点・{sum(p[1] for p in pts) / len(pts):.1f}失点' if c.sport == "basketball" else \
+                f'{sum(p[0] for p in pts)}得点・{sum(p[1] for p in pts)}失点'
+            avg = avg if len(pts) > 1 else ""
             body += (f'<section data-nav="hs_school_games"><h2>{escape(c.name)}</h2><p class="hs-result">{c.result(name)}</p>'
                      + (f'<p class="note">{len(ms)}試合　{avg}</p>' if avg else "") + self.games(c, ms, rel))
             last = ms[-1]
@@ -334,12 +415,12 @@ class Builder:
         near = [n for n in sorted(self.schools) if n != name and self.schools[n]["pref"] == s["pref"]]
         if near:
             body += (f'<section data-nav="hs_school_pref"><h2>{s["pref"]}のほかの出場校</h2><p class="jr-links">' + "".join(
-                f'<a href="{rel}{self.school_url(n)}">{escape(short(n))}（{"・".join(c.gender + " " + c.result(n) for c in self.schools[n]["cups"])}）</a>'
+                f'<a href="{rel}{self.school_url(n)}">{escape(short(n))}（{"・".join(c.tag + " " + c.result(n) for c in self.schools[n]["cups"])}）</a>'
                 for n in near) + "</p></section>")
-        body += self.to_university(rel, name)
+        body += self.to_university(rel, name, sports)
         what = "、".join(f"{c.name}は{c.result(name)}" for c in s["cups"])
-        self.write(f'{BASE}schools/{s["slug"]}/', f"{short(name)} 高校バスケの試合結果", body, f'{name}（{s["pref"]}）の試合結果。{what}。',
-                   s["cups"][0])
+        self.write(f'{BASE}schools/{s["slug"]}/', f"{short(name)} 高校{"・".join(KIND_SHORT[x] for x in sports)}の試合結果", body, f'{name}（{s["pref"]}）の試合結果。{what}。',
+                   s["cups"][0], sources=self.all_sources(s["cups"]))
 
     def build(self):
         self.hub()
