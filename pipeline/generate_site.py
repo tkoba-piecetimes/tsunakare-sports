@@ -1378,7 +1378,13 @@ def main():
     build_extra(stats)   # 大学・試合結果のページがある状態で呼ぶ（本文からリンクする）
     if SHOW_HIGHSCHOOL:   # 大学の集計のあとに呼ぶ（高校の試合は大学側に混ぜない）
         from highschool import build as highschool
-        highschool.build_all(sys.modules[__name__])
+        hs = highschool.build_all(sys.modules[__name__]).stats_links()
+    else:
+        hs = []
+    from hub import teamstats
+    global STYLE
+    STYLE += teamstats.STYLE
+    teamstats.build(data, hs)
     build_root(data)
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")

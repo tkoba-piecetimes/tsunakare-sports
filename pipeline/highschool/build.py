@@ -15,6 +15,7 @@ from pathlib import Path
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from highschool import school_slugs
+from hub import teamstats
 from team_slugs import slug_for
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -238,11 +239,11 @@ class Builder:
         return (f'<nav class="strip-wrap" aria-label="{escape(c.name)}のほかの試合" data-nav="hs_strip">'
                 f'<ul class="match-strip">{out}</ul></nav>')
 
-    def switch(self, c, rel):
+    def switch(self, c, rel, sub=""):
         same = [x for x in self.cups if x.sport == c.sport and x.year == c.year]
         if len(same) < 2:
             return ""
-        links = "".join(f'<li><a href="{rel}{x.path}index.html"{" aria-current=" + chr(34) + "true" + chr(34) if x is c else ""}>'
+        links = "".join(f'<li><a href="{rel}{x.path}{sub}index.html"{" aria-current=" + chr(34) + "true" + chr(34) if x is c else ""}>'
                         f'{x.gender}</a></li>' for x in same)
         return f'<div class="switch"><nav aria-label="男女の切り替え" data-nav="hs_gender"><ul class="pill-row">{links}</ul></nav></div>'
 
@@ -341,6 +342,7 @@ class Builder:
                 f'<section class="hook" data-nav="hs_champion"><p class="hook-text">{escape(fact(c, c.final)[1])}</p>'
                 f'<a class="hook-next" href="{rel}{self.school_url(win)}"><span><small>優勝 {escape(short(win))}</small>'
                 f'<strong>初戦から決勝までの{len(c.by_team[win])}試合を見る</strong></span>{self.gs.icon("arrow-right")}</a></section>'
+                f'<p class="jr-links" data-nav="stats_entry"><a href="{rel}{c.path}stats/index.html">学校別の得点・失点ランキング</a></p>'
                 f'<section data-nav="hs_bracket"><h2>準々決勝から決勝</h2>{bracket}</section>'
                 f'<section data-nav="hs_blocks"><h2>ベスト8までの勝ち上がり</h2><p class="note">学校名を押すと、初戦からの試合を表示します。</p>{blocks}</section>')
         picks = self.picks(c)
@@ -348,6 +350,35 @@ class Builder:
         body += f'<section data-nav="hs_prefs"><h2>出場校を都道府県から探す</h2>{self.prefs(rel, c)}</section>' + self.to_university(rel, sports=(c.sport,))
         self.write(c.path, f"{c.name} 結果・勝ち上がり", body,
                    f"{c.name}（{c.full_name}）の全{len(c.matches)}試合の結果と勝ち上がり。優勝は{short(win)}。", c)
+
+    def stats_links(self):
+        return [(c.sport, c.name, c.path + "stats/") for c in self.cups]
+
+    def stats_page(self, c):
+        """学校別の得点・失点。勝ち抜き戦で試合数が違うため、平均は2試合以上の学校を比べる。"""
+        rel = "../" * 4
+        link = lambda n: f'<a href="{rel}{self.school_url(n)}">{escape(short(n))}</a>'
+        rows = [dict(t, team=n, avg_gf=t["gf"] / t["games"], avg_ga=t["ga"] / t["games"]) for n, t in teamstats.tally(c.matches).items()]
+        most = max(len(ms) for ms in c.by_team.values())
+        multi = [r for r in rows if r["games"] >= 2]
+        clean = c.sport != "basketball"
+        top = lambda key: sorted(c.matches, key=lambda m: (-key(m), ROUNDS.index(m["round"]) * -1, m["id"]))[:6]
+        n, goals = len(c.matches), sum(m["home_score"] + m["away_score"] for m in c.matches)
+        body = (self.switch(c, rel, "stats/") + f'<h1>{escape(c.name)} 学校別の得点・失点ランキング</h1>'
+                f'<p class="lead">全{n}試合の総得点は{goals}点、1試合平均は両校合わせて{goals / n:.1f}点でした。</p>'
+                + ('<p class="note">PK戦の得点は含みません。</p>' if c.sport == "soccer" else "")
+                + '<section data-nav="hs_stats_top"><h2>上位の学校</h2>'
+                f'<p class="note">1試合平均は、2試合以上戦った{len(multi)}校が対象です。</p>'
+                + teamstats.tops(multi, clean, link, teamstats.top_list("大会を通した総得点", rows, lambda r: r["gf"], link, "{:.0f}点")) + "</section>"
+                f'<section data-nav="hs_stats_games"><h2>1校の得点が多かった試合</h2>{self.games(c, top(lambda m: max(m["home_score"], m["away_score"])), rel)}</section>'
+                f'<section data-nav="hs_stats_games"><h2>両校の合計得点が多かった試合</h2>{self.games(c, top(lambda m: m["home_score"] + m["away_score"]), rel)}</section>'
+                f'<section data-nav="hs_stats_table"><h2>2試合以上戦った学校の成績</h2><p class="note">1試合平均の得点が多い順です。勝ち進んだ学校ほど試合数が多く、最多は{most}試合です。</p>'
+                + teamstats.table(multi, clean, link, "学校", ("成績", lambda r: c.result(r["team"]))) + "</section>"
+                + f'<p class="jr-links"><a href="{rel}{c.path}index.html">{escape(c.name)}の勝ち上がり</a></p>'
+                + self.to_university(rel, sports=(c.sport,)))
+        self.write(c.path + "stats/", f"{c.name} 学校別の得点・失点ランキング", body,
+                   f"{c.name}の全{n}試合から計算した、学校別の平均得点・平均失点・総得点と、得点の多かった試合。", c,
+                   [(c.path + "index.html", c.name)])
 
     def picks(self, c):
         """延長と接戦。点差の小さい順に6試合。"""
@@ -426,6 +457,7 @@ class Builder:
         self.hub()
         for c in self.cups:
             self.cup_page(c)
+            self.stats_page(c)
             for m in c.matches:
                 self.match_page(c, m)
         for name in self.schools:
