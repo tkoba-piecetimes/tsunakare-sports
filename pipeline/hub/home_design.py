@@ -13,9 +13,9 @@ def build_root(data):
 <div class="home-dashboard">
   <section class="home-intro" aria-labelledby="home-title">
     <div class="home-intro-copy">
-      <p class="home-kicker">COLLEGE SPORTS DATA</p>
-      <h1 id="home-title"><span>大学スポーツの</span><span>試合結果・日程・順位</span></h1>
-      <p>競技をまたいで、応援する大学の情報を探せます。各連盟の公開情報をもとに掲載しています。</p>
+      <p class="home-kicker">STUDENT SPORTS DATA</p>
+      <h1 id="home-title"><span>大学・高校スポーツの</span><span>試合結果・日程・順位</span></h1>
+      <p>応援する大学や高校の試合を、競技をまたいで探せます。大学は各連盟の公開情報、高校は大会の記事と報道をもとに掲載しています。</p>
     </div>
     <figure class="home-photo">
       <img src="assets/sports-rugby-hero.jpg" alt="全国大学ラグビー選手権の決勝で競り合う選手たち" width="1200" height="876" fetchpriority="high">
@@ -31,6 +31,7 @@ def build_root(data):
     </form>
     <div class="home-shortcuts" aria-label="すぐに探す">
       <a href="week/index.html">今週の試合</a><a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
+      <a href="highschool/index.html">高校スポーツ</a>
       <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
     </div>
   </section>
@@ -113,5 +114,5 @@ def build_root(data):
 </div>
 """ + pages.script("", "hub.js")
     gs = data.gs
-    gs.write_page("", gs.page("", f"{SITE_NAME} | 大学スポーツの試合結果・日程・順位表", body,
-                              desc="大学スポーツの試合結果・日程・順位表を大学名や競技から探せます。"))
+    gs.write_page("", gs.page("", f"{SITE_NAME} | 大学・高校スポーツの試合結果・日程・順位表", body,
+                              desc="大学と高校のスポーツの試合結果・日程・順位表を、学校名や競技から探せます。"))

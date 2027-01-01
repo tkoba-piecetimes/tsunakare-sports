@@ -226,6 +226,7 @@ def footer_links_html(rel):
     sports = "".join(f'<a href="{rel}{k}/index.html">{escape(v["name"])}</a>' for k, v in SPORTS.items()
                      if any((DATA / k).glob("*/*/meta.json")))
     entries = (f'<a href="{rel}index.html">トップ</a><a href="{rel}find/index.html">大学を探す</a>'
+               + (f'<a href="{rel}highschool/index.html">高校スポーツ</a>' if SHOW_HIGHSCHOOL else "")
                + (f'<a href="{rel}clubs/index.html">部の紹介</a>' if SHOW_CLUBS else ""))
     return (f'<nav class="footer-nav" aria-label="競技">{sports}</nav>'
             f'<nav class="footer-nav" aria-label="入口">{entries}</nav>')
@@ -279,7 +280,7 @@ def page(path, title, body, *, sport=None, desc="", extra_head="", subnav="",
     if not canonical:  # 正規URLがほかにあるページはサイトマップに載せない
         _sitemap.append(path)
     url = canonical or SITE_BASE + path
-    desc = desc or f"{SITE_NAME}。大学スポーツの試合結果・日程・順位表を毎日更新。"
+    desc = desc or f"{SITE_NAME}。大学・高校スポーツの試合結果・日程・順位表を掲載。"
     ga = ""
     if GA_MEASUREMENT_ID:
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
