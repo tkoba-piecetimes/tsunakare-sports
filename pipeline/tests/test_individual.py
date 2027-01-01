@@ -36,6 +36,16 @@ class Individual(unittest.TestCase):
             for c in json.loads(text)["categories"]:
                 self.assertTrue(c["rows"])
                 self.assertEqual(c["rows"][0]["rank"], 1)
+    def test_awards_must_match_box_scores(self):
+        cell = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"
+        box = lambda p: cell("甲大学", "60", "", "50", "乙大学") + cell("No.", "PLAYER") + cell("1", "山田 一", "●", p, "3", *["0"] * 8, "9", "1", "7", "0", "0", "40:00") + cell("No.", "PLAYER")
+        totals = ind.box_totals([box("20"), box("15")])
+        self.assertEqual(totals["山田 一", "甲大学"], {"PTS": 35, "3PM": 6, "REB": 18, "AST": 14})
+        page = lambda pts: "".join(cell(t, "", "山田 一（甲大学）", "4年", v) for t, v in
+                                   (("得点王", pts), ("3P王", "6本"), ("リバウンド王", "OF8 DF10 TOT18"), ("アシスト王", "14本")))
+        self.assertEqual([a["value"] for a in ind.awards(page("35点"), totals)], ["35点", "6本", "18本", "14本"])
+        with self.assertRaises(ValueError):
+            ind.awards(page("36点"), totals)
 
 
 if __name__ == "__main__":

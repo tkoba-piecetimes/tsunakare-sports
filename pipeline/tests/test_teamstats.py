@@ -39,6 +39,9 @@ class TeamStats(unittest.TestCase):
         rows = [{"team": t, "v": v} for t, v in (("A", 1.04), ("B", 1.01), ("C", 0.5))]
         self.assertEqual([n for n, _ in ts.ranked(rows, lambda r: r["v"])], [1, 1, 3])
 
+    def test_round_half_up(self):
+        self.assertEqual([ts.r1(x) for x in (61 / 4, 9 / 4, 4.24, 0, 1.05)], [15.3, 2.3, 4.2, 0, 1.1])
+
     def test_highschool_totals(self):
         for p in hs.DATA.glob("*.json"):
             ms = json.loads(p.read_text(encoding="utf-8"))["matches"]

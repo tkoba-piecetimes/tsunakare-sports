@@ -6,6 +6,7 @@
 - 不戦勝・不戦敗とみられる試合は、得点が実力を表さないので計算から外す。
 手元での確認: python -m hub.teamstats （pipeline/ で実行。site/stats/ を書き出す）
 """
+import math
 from collections import defaultdict
 from html import escape
 
@@ -39,6 +40,11 @@ STYLE = """
 .ts-comp > div { padding:0 1rem 1rem; }
 .ts-comp .ts-top > div { background:none; }
 """
+
+
+def r1(x):
+    """小数1桁に四捨五入する（round や :.1f は 15.25 を 15.2 にする）。"""
+    return math.floor(x * 10 + 0.5 + 1e-9) / 10
 
 
 def is_forfeit(m):
@@ -96,7 +102,7 @@ def comp_rows(matches, standings):
 
 def ranked(rows, key, reverse=True):
     """[(順位, 行)]。表示する小数1桁（合計は整数）が同じなら同順位。"""
-    val = lambda r: round(key(r), 1)
+    val = lambda r: r1(key(r))
     rows = sorted(rows, key=lambda r: (-val(r) if reverse else val(r), r["team"]))
     out = []
     for i, r in enumerate(rows):
@@ -112,7 +118,7 @@ def top_list(title, rows, key, link, fmt="{:.1f}", reverse=True):
     if not items:
         return ""
     return (f"<div><h3>{title}</h3><ol>" + "".join(
-        f"<li><span>{n}位</span><span>{link(r['team'])}</span><strong>{fmt.format(key(r))}</strong></li>" for n, r in items) + "</ol></div>")
+        f"<li><span>{n}位</span><span>{link(r['team'])}</span><strong>{fmt.format(r1(key(r)))}</strong></li>" for n, r in items) + "</ol></div>")
 
 
 def tops(rows, clean, link, more=""):
@@ -127,7 +133,7 @@ def table(rows, clean, link, head="大学", extra=None):
     ths = ["順位", head, "試合", "平均得点", "平均失点", "総得点", "総失点", "得失点差", "最多得点"] + (["無失点"] if clean else [])
     body = ""
     for n, r in ranked(rows, lambda r: r["avg_gf"]):
-        cells = [n, link(r["team"]), r["games"], f'{r["avg_gf"]:.1f}', f'{r["avg_ga"]:.1f}', r["gf"], r["ga"],
+        cells = [n, link(r["team"]), r["games"], f'{r1(r["avg_gf"]):.1f}', f'{r1(r["avg_ga"]):.1f}', r["gf"], r["ga"],
                  f'{r["gf"] - r["ga"]:+d}'.replace("+0", "0"), r["best"]] + ([r["clean"]] if clean else [])
         if extra:
             cells.append(extra[1](r))

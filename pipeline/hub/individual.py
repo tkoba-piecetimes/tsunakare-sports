@@ -18,10 +18,14 @@ from fractions import Fraction
 from html import escape
 from pathlib import Path
 
+from hub.teamstats import r1
+
 DATA = Path(__file__).resolve().parents[2] / "data" / "individual"
 TOP = 5
 BIG6 = "https://www.big6.gr.jp/system/prog/kojinseiseki_season.php?m=pc"
 BIG6_TEAMS = {"W": "早稲田大学", "K": "慶應義塾大学", "M": "明治大学", "H": "法政大学", "T": "東京大学", "R": "立教大学"}
+JUBF = "https://jubf.jp/game/%s/type/intercollege/y/2026/s/%s"
+TITLES = {"得点王": "PTS", "3P王": "3PM", "リバウンド王": "REB", "アシスト王": "AST"}
 KCBBF = "https://www.kcbbf.jp/game/stats/type/league/year/2026/league_id/408"
 
 STYLE = """
@@ -37,6 +41,8 @@ STYLE = """
 .in-card li b { color:var(--navy); overflow-wrap:anywhere; }
 .in-card li strong { color:var(--navy); font-size:1.1rem; font-variant-numeric:tabular-nums; text-align:right; }
 .in-card li strong small { font-weight:400; }
+.in-prize { max-width:560px; }
+.in-prize li { grid-template-columns:6.5em minmax(0,1fr) auto; }
 """
 
 
@@ -115,24 +121,81 @@ def fetch_big6(season, code, load=get):
             "name_note": "選手名は連盟の表記（姓、同姓の選手は名の1字を加えたもの）のままです。"}, totals, (q_bat, q_pit)
 
 
-def fetch_kcbbf(load=get):
+def basket(base, load):
+    """kcbbf.jp と jubf.jp が共通で使う部門別の表から、6部門の上位を作る。"""
     def rows(sort):
         out = []
-        for r in table_rows(load(KCBBF + (f"/search/player/sort/{sort}" if sort else ""))):
+        for r in table_rows(load(base + (f"/search/player/sort/{sort}" if sort else ""))):
             m = re.fullmatch(r"(.+?)\s*[(（]([^()（）]+)[)）]", r[1]) if len(r) == 19 else None
             if m and r[0].isdigit():
                 keys = ["順位", "選手", "G", "PTS", "3PM", "3PA", "2PM", "2PA", "FTM", "FTA", "F", "OR", "DR", "REB", "TO", "AST", "STL", "BLK", "MIN"]
                 out.append(dict(zip(keys, r), 氏名=m[1], team=m[2]))
         for x in out:
-            if int(x["PTS"]) != 3 * int(x["3PM"]) + 2 * int(x["2PM"]) + int(x["FTM"]) or int(x["REB"]) != int(x["OR"]) + int(x["DR"]):
-                raise ValueError(f"内訳と合計が合わない: {x}")
+            # 公式の記録に内訳の合わない選手がまれにいる。載せる数字に関わるときは止める
+            x["ng"] = ({"PTS", "3PM"} if int(x["PTS"]) != 3 * int(x["3PM"]) + 2 * int(x["2PM"]) + int(x["FTM"]) else set()) | (
+                {"REB"} if int(x["REB"]) != int(x["OR"]) + int(x["DR"]) else set())
         return out
     cats = []
     for title, sort, key, unit in (("得点", "", "PTS", "点"), ("3ポイント成功", "3fg_m", "3PM", "本"), ("リバウンド", "reb_tot", "REB", "本"),
                                    ("アシスト", "as", "AST", "本"), ("スティール", "st", "STL", "本"), ("ブロック", "bs", "BLK", "本")):
-        cats.append(category(title, "", rank(rows(sort), lambda x: int(x[key])), lambda x: f"{x[key]}{unit}",
-                             lambda x: f'{x["G"]}試合・平均{int(x[key]) / int(x["G"]):.1f}'))
-    return {"sport": "basketball", "code": "kanto-m-1", "categories": cats, "source": ["関東大学バスケットボール連盟", "https://www.kcbbf.jp/"], "name_note": ""}
+        ranked = rank(rows(sort), lambda x: int(x[key]))
+        if any(key in x["ng"] for *_, x in ranked):
+            raise ValueError(f"{title}: 内訳と合計が合わない選手が上位にいる")
+        cats.append(category(title, "", ranked, lambda x: f"{x[key]}{unit}",
+                             lambda x: f'{x["G"]}試合・平均{r1(int(x[key]) / int(x["G"])):.1f}'))
+    return cats
+
+
+def box_totals(pages):
+    """試合記録のページから、{(選手, 大学): {PTS, 3PM, REB, AST}} の合計を作る。"""
+    out = {}
+    for text in pages:
+        rows = table_rows(text)
+        teams = [next(r for r in rows if len(r) == 5)[i] for i in (0, 4)]
+        part = -1
+        for r in rows:
+            if r and r[0] == "No.":
+                part += 1
+            elif len(r) == 19 and r[3].isdigit() and r[1] != "チーム":
+                t = out.setdefault((r[1], teams[part]), dict.fromkeys(TITLES.values(), 0))
+                for k, i in (("PTS", 3), ("3PM", 4), ("REB", 13), ("AST", 15)):
+                    t[k] += int(r[i])
+    return out
+
+
+def awards(result_page, totals):
+    """個人賞の4部門。準決勝以降の2試合の合計と同じで、その部門の最多でなければ止める。"""
+    out = []
+    for r in table_rows(result_page):
+        m = re.fullmatch(r"(.+?)（(.+?)）", r[2]) if len(r) == 5 and r[0] in TITLES else None
+        if not m:
+            continue
+        key, n = TITLES[r[0]], int(re.search(r"(\d+)\D*$", r[4])[1])
+        if totals[m[1], m[2]][key] != n or n != max(t[key] for t in totals.values()):
+            raise ValueError(f"個人賞が試合記録と合わない: {r} {totals[m[1], m[2]]}")
+        out.append({"title": r[0], "name": m[1], "team": m[2], "value": f'{n}{"点" if key == "PTS" else "本"}'})
+    if {x["title"] for x in out} != set(TITLES):
+        raise ValueError("個人賞がそろわない")
+    return out
+
+
+def fetch_intercollege(sex, code, load=get):
+    """インカレ。通算は全試合、個人賞は準決勝・3位決定戦・決勝の合計で決まっている。"""
+    games = {}
+    for r in re.findall(r'<tr class="game-row.*?</tr>', load(JUBF % ("index", sex)), re.S):
+        m = re.search(r"/game/detail/id/(\d+)", r)
+        if m:
+            games[int(re.search(r"<td>\s*(\d+)", r)[1])] = m[1]
+    last = [load(f"https://jubf.jp/game/detail/id/{games[n]}/type/intercollege/s/{sex}") for n in sorted(games)[-4:]]
+    return {"sport": "basketball", "code": code, "categories": basket(JUBF % ("stats", sex), load),
+            "awards": awards(load(JUBF % ("result", sex)), box_totals(last)),
+            "awards_note": "個人賞の数字は、準決勝と、決勝または3位決定戦の2試合の合計と一致します。下の大会通算とは対象の試合が違うため、数字や順位が異なります。",
+            "category_note": "大会の全試合の合計です。勝ち進んだ大学の選手ほど試合数が多くなります。",
+            "source": ["全日本大学バスケットボール連盟", "https://jubf.jp/"], "name_note": ""}
+
+
+def fetch_kcbbf(load=get):
+    return {"sport": "basketball", "code": "kanto-m-1", "categories": basket(KCBBF, load), "source": ["関東大学バスケットボール連盟", "https://www.kcbbf.jp/"], "name_note": ""}
 
 
 def check_big6(totals, matches):
@@ -146,12 +209,15 @@ def check_big6(totals, matches):
 def fetch_all():
     from config import today_jst
     DATA.mkdir(parents=True, exist_ok=True)
-    big6, totals, _ = fetch_big6("2026a", "rikudai-2026-aki")
-    ms = json.loads((DATA.parent / "baseball/leagues/rikudai-2026-aki/matches.json").read_text(encoding="utf-8"))
-    bad = check_big6(totals, ms)
-    if bad:
-        raise SystemExit(f"試合結果と合わないので保存しません: {bad}")
-    for d in (big6, fetch_kcbbf()):
+    big6 = []
+    for season, code in (("2026a", "rikudai-2026-aki"), ("2026s", "rikudai-2026-haru")):
+        d, totals, _ = fetch_big6(season, code)
+        ms = json.loads((DATA.parent / f"baseball/leagues/{code}/matches.json").read_text(encoding="utf-8"))
+        bad = check_big6(totals, ms)
+        if bad:
+            raise SystemExit(f"試合結果と合わないので保存しません: {code} {bad}")
+        big6.append(d)
+    for d in (*big6, fetch_kcbbf(), fetch_intercollege("men", "inca-m"), fetch_intercollege("women", "inca-w")):
         d["fetched"] = today_jst().isoformat()
         (DATA / f'{d["sport"]}-{d["code"]}.json').write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(d["code"], [(c["title"], len(c["rows"])) for c in d["categories"]])
@@ -162,7 +228,7 @@ def fetch_all():
 def build(data):
     from . import pages
     from .teamstats import BASE, add_link
-    gs, built = data.gs, []
+    gs, built, entries = data.gs, [], {}
     comps = {(c.sport, c.code): c for c in data.comps}
     for p in sorted(DATA.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -178,14 +244,26 @@ def build(data):
             cards += f'<div class="in-card"><h3>{escape(cat["title"])}</h3>{note}<ol>{items}</ol></div>'
         src, url = d["source"]
         full = c.name if data.sport_name(d["sport"])[:2] in c.name else f'大学{data.sport_name(d["sport"])} {c.name}'
+        if str(c.year) not in full:
+            full += f" {c.year}年度"
+        prize = ""
+        if d.get("awards"):
+            items = "".join(f'<li><span>{escape(a["title"])}</span><span><b>{escape(a["name"])}</b><small>{data.uni_link(rel, a["team"])}</small></span>'
+                            f'<strong>{escape(a["value"])}</strong></li>' for a in d["awards"])
+            prize = (f'<section data-nav="stats_awards"><h2>個人賞</h2><p class="note">{escape(d["awards_note"])}</p>'
+                     f'<div class="in-card in-prize"><ol>{items}</ol></div></section>')
+        scope = f'<p class="note">{escape(d["category_note"])}</p>' if d.get("category_note") else ""
+        team_page = gs.SITE / BASE / d["sport"] / "index.html"
+        to_team = (f'<a href="{rel}{BASE}{d["sport"]}/index.html#{escape(c.code)}">チーム別の得点・失点ランキング</a>'
+                   if team_page.exists() and f'id="{escape(c.code)}"' in team_page.read_text(encoding="utf-8") else "")
         body = (f'<h1>{escape(full)} 個人成績ランキング</h1>'
                 f'<p class="lead">{"・".join(x["title"] for x in d["categories"][:4])}など{len(d["categories"])}部門の上位の選手です。</p>'
-                f'<section data-nav="stats_players"><h2>部門別の上位</h2><div class="in-grid">{cards}</div></section>'
+                f'{prize}<section data-nav="stats_players"><h2>{"大会通算の部門別上位" if prize else "部門別の上位"}</h2>{scope}<div class="in-grid">{cards}</div></section>'
                 f'<p class="note">{escape(src)}が<a href="{url}" rel="noopener" target="_blank">公式サイト</a>で公表している成績をもとに、'
                 f'{gs.date_jp(d["fetched"])}に確認して作成しました。{escape(d["name_note"])}同じ数字の選手は同順位で、該当者が多い順位は載せていません。確定情報は公式サイトでご確認ください。</p>'
                 '<p class="note">選手ご本人や大学からの訂正・削除のご連絡は、<a href="https://piecetimes.jp/contact/" rel="noopener" target="_blank">お問い合わせフォーム</a>'
                 'からお送りください。</p>'
-                f'<p class="jr-links"><a href="{rel}{BASE}{d["sport"]}/index.html#{escape(c.code)}">チーム別の得点・失点ランキング</a>'
+                f'<p class="jr-links">{to_team}'
                 f'<a href="{rel}{c.url}">順位表と試合結果</a></p>')
         pages.write(data, path, f"{full} 個人成績ランキング", body,
                     f'{full}の個人成績。{"・".join(x["title"] for x in d["categories"])}の上位の選手を掲載。',
@@ -193,8 +271,11 @@ def build(data):
                             (f'{BASE}{d["sport"]}/index.html', f'大学{data.sport_name(d["sport"])}')])
         link = '<p class="jr-links" data-nav="{}"><a href="{}">{}</a></p>'
         add_link(gs.SITE / c.path / "index.html", link.format("players_entry", f"../../{path}index.html", "この大会の個人成績ランキング"), "players_entry")
-        add_link(gs.SITE / BASE / d["sport"] / "index.html", link.format("players_entry", f'{d["code"]}-players/index.html', f"{escape(c.name)}の個人成績ランキング"), "players_entry")
+        entries.setdefault(d["sport"], []).append((c.meta.get("order", 0), f'<a href="{d["code"]}-players/index.html">{escape(c.name)}の個人成績</a>'))
         built.append(path)
+    for sport, links in entries.items():
+        add_link(gs.SITE / BASE / sport / "index.html",
+                 f'<p class="jr-links" data-nav="players_entry">{"".join(x for _, x in sorted(links))}</p>', "players_entry")
     return built
 
 
