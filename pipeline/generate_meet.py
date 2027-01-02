@@ -16,6 +16,7 @@ from html import escape
 
 from config import SITE_NAME, SPORTS
 from mania_names import is_joint
+from search_names import meet_label
 from team_slugs import slug_for
 
 gs = None  # generate_site モジュール（bind() で渡す。共通部品を使うため）
@@ -273,7 +274,7 @@ def build_meet(sport, meet, reg, meets=()):
     else:
         sfx = "" if scored else "_ranked"
         body = "<h1>" + escape(tx(sport, "h1_fmt").format(
-            title=title_name, year=meta["year"], name_year=name_year(meta),
+            title=title_name, year=meta["year"], name_year=meet_label(sport, name_year(meta)) if sport == "golf" else name_year(meta),
             tail=tx(sport, "tail" + sfx, tx(sport, "tail")))) + "</h1>"
         what = tx(sport, "what" + sfx, tx(sport, "what"))
     body = gs.switch_html(sport, meet, meets, "", "../") + body
@@ -304,7 +305,7 @@ def build_meet(sport, meet, reg, meets=()):
             f'。出典: {meta["federation"]}。')
     ttail = "チーム成績" if ek else tx(sport, "title_tail" + sfx, tx(sport, "title_tail"))
     gs.write_page(base, gs.page(
-        base, f'{meta["label"]} {ttail} | {SITE_NAME}', body,
+        base, f'{meet_label(sport, meta["label"])} {ttail} | {SITE_NAME}', body,
         sport=sport, desc=desc, subnav=meet_subnav(meta, ids, "../"), crumbs=crumbs,
         sources=source_list(sport, meta)[:1], extra_head=jsonld_meet(sp, meta) + "\n",
         footer_text=footer_note(sport), canonical=mania))
