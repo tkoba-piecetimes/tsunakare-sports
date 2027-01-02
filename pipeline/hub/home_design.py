@@ -9,7 +9,7 @@ from . import curiosity, pages, store
 def build_root(data):
     upcoming = store.scheduled_items(data, today_jst().isoformat())[:4]
     latest = store.latest_across(data, n=4, per_sport=2)
-    discover_link = '<a href="#home-discover">記録の問い</a>' if data.curiosity_picks else ""
+    discover_link = '<a href="#home-discover">逆転の記録</a>' if data.curiosity_stories else ""
     body = f"""
 <div class="home-dashboard">
   <section class="home-intro" aria-labelledby="home-title">

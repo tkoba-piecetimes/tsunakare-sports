@@ -22,7 +22,7 @@ def build_all(gs, stats):
     if journey.STYLE not in gs.STYLE:
         gs.STYLE += journey.STYLE + highlight.STYLE
     records.build(data)
-    data.curiosity_picks = records.highlights(data, 3)
+    data.curiosity_stories = curiosity.stories(data)
     curiosity.build(data)
     gs.STYLE += curiosity.STYLE
     pages.build_find(data)
