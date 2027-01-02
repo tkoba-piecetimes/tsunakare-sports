@@ -35,3 +35,19 @@ jobs:
                        'data-cta="platform"', 'find/index.html', 'my-team/index.html'):
               assert item in home, item
           PY
+      - name: Check discovery page
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "pipeline")
+          from hub.curiosity import prompt_for
+          assert "最終スコア" in prompt_for({"title": "18点差を逆転", "text": "大学は第4クォーター開始時点で50-68。最終は79-77でした。"})
+          assert "大学" in prompt_for({"title": "10連勝", "text": "記録"})
+          home = Path("site/index.html").read_text(encoding="utf-8")
+          page = Path("site/discover/index.html").read_text(encoding="utf-8")
+          assert 'data-position="discover"' in page
+          if 'id="home-discover"' in home:
+              assert 'class="curiosity-answer"' in home
+              assert 'class="curiosity-answer"' in page
+          PY

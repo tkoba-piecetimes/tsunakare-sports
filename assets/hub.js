@@ -103,4 +103,21 @@
     });
     setup(box, items, hideUnmatched);
   });
+
+  // 記録の内訳を開いた操作と、競技別の記録への遷移を集計する。
+  var revealed = new WeakSet();
+  document.addEventListener('toggle', function (event) {
+    var el = event.target;
+    if (!el.matches || !el.matches('details.curiosity-answer') || !el.open || revealed.has(el)) { return; }
+    revealed.add(el);
+    if (window.gtag) {
+      window.gtag('event', 'curiosity_reveal', {sport: el.dataset.sport, position: el.dataset.position});
+    }
+  }, true);
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('[data-curiosity-link]');
+    if (link && window.gtag) {
+      window.gtag('event', 'curiosity_detail', {sport: link.dataset.sport, position: link.dataset.position});
+    }
+  });
 })();
