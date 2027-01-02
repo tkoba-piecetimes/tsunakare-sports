@@ -10,6 +10,7 @@ def build_root(data):
     upcoming = store.scheduled_items(data, today_jst().isoformat())[:4]
     latest = store.latest_across(data, n=4, per_sport=2)
     discover_link = '<a href="#home-discover">逆転の記録</a>' if data.curiosity_stories else ""
+    hs_link = '<a href="highschool/index.html">高校スポーツ</a>\n      ' if SHOW_HIGHSCHOOL else ""   # 切り替えで下げたときは入口も消す
     body = f"""
 <div class="home-dashboard">
   <section class="home-intro" aria-labelledby="home-title">
@@ -32,8 +33,7 @@ def build_root(data):
     </form>
     <div class="home-shortcuts" aria-label="すぐに探す">
       <a href="week/index.html">今週の試合</a><a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
-      <a href="highschool/index.html">高校スポーツ</a>
-      {discover_link}<a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
+      {hs_link}{discover_link}<a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
     </div>
   </section>
   <div class="home-scoreboard">

@@ -115,6 +115,14 @@ class HighschoolTest(unittest.TestCase):
                            ("福岡大学附属大濠高等学校", "福岡大学附属大濠"), ("桐生市立商業高等学校", "桐生市立商業")):
             self.assertEqual(build.short(name), want)
 
+    def test_home_links_follow_switch(self):
+        """トップの高校への入口は、どれも SHOW_HIGHSCHOOL の切り替えに従う（残るとリンク切れで公開が止まる）。"""
+        lines = (Path(__file__).resolve().parents[1] / "hub" / "home_design.py").read_text(encoding="utf-8").splitlines()
+        hits = [i for i, l in enumerate(lines) if "highschool/index.html" in l]
+        self.assertTrue(hits)
+        for i in hits:
+            self.assertIn("SHOW_HIGHSCHOOL", lines[i - 1] + lines[i])
+
 
 if __name__ == "__main__":
     unittest.main()
