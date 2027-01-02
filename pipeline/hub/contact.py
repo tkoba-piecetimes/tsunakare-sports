@@ -12,6 +12,7 @@ from . import pages
 
 PATH = "contact/"
 PRIVACY_URL = "https://piecetimes.jp/privacy/"
+FALLBACK_URL = "https://piecetimes.jp/contact/"   # 送れなかったときに案内する、会社のフォーム
 ROLES = ("部員・選手", "主将・主務・マネージャー", "監督・コーチ・スタッフ", "卒業生", "保護者",
          "大学・学校の職員", "連盟・大会の関係者", "その他")
 
@@ -49,7 +50,7 @@ STYLE = """
 def form_html():
     sports = "".join(f'<option>{escape(v["name"])}</option>' for v in SPORTS.values())
     roles = "".join(f"<option>{r}</option>" for r in ROLES)
-    return f"""<form class="ct" id="contact-form" action="{escape(CONTACT_API)}" method="post" novalidate>
+    return f"""<form class="ct" id="contact-form" data-api="{escape(CONTACT_API)}" novalidate>
 <fieldset><legend>ご用件</legend>
 <label class="ct-type"><input type="radio" name="type" value="fix" required><span><b>掲載内容の訂正・削除</b>
 <small>スコアや大学名の誤り、お名前の削除など</small></span></label>
@@ -70,7 +71,8 @@ def form_html():
 <p class="ct-help ct-row">いただいた情報は、ご連絡への返信と掲載内容の確認に使います。
 <a href="{PRIVACY_URL}" rel="noopener" target="_blank">プライバシーポリシー</a></p>
 <p class="ct-error" id="ct-error" role="alert" hidden></p>
-<p class="ct-send"><button type="submit" class="cta">送信する</button></p>
+<p class="ct-help" id="ct-fallback" hidden>続けて送れないときは、<a href="{FALLBACK_URL}" rel="noopener" target="_blank">運営会社のお問い合わせフォーム</a>からご連絡ください。</p>
+<p class="ct-send"><button type="submit" class="cta" disabled>送信する</button></p>
 </form>
 <section class="ct-done" id="contact-done" tabindex="-1" hidden><h2>送信しました</h2>
 <p>ご連絡ありがとうございます。内容を確認し、ご記入のメールアドレスにお返事します。</p>

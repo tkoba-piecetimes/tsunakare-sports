@@ -5,7 +5,9 @@
   if (!form) { return; }
   var box = document.getElementById('ct-error');
   var done = document.getElementById('contact-done');
+  var fallback = document.getElementById('ct-fallback');
   var button = form.querySelector('button[type="submit"]');
+  button.disabled = false;   /* JSが動くまでは押せないようにしておく */
   var consult = document.getElementById('ct-consult');
   var field = form.elements;
   var LABEL = { school: '大学・学校・団体名', name: 'お名前', role: 'お立場', email: 'メールアドレス', message: '内容' };
@@ -13,6 +15,7 @@
   /* このサイトのURLなら、パスを返す */
   function sitePath(value) {
     if (!value) { return ''; }
+    value = value.replace(/^(https?:\/\/)?sports\.tunakare\.jp(?=\/|$)/i, 'https://sports.tunakare.jp');
     try {
       var url = new URL(value, location.origin);
       return url.origin === location.origin || url.hostname === 'sports.tunakare.jp' ? url.pathname : '';
@@ -57,11 +60,12 @@
     var bad = check();
     if (bad) { fail(bad[0], bad[1]); return; }
     box.hidden = true;
+    fallback.hidden = true;
     button.disabled = true;
     button.textContent = '送信しています';
     var data = {};
     new FormData(form).forEach(function (value, key) { data[key] = value; });
-    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch(form.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (json) {
           if (res.ok && json.ok) { return; }
@@ -75,6 +79,7 @@
         if (window.gtag) { window.gtag('event', 'contact_submit', { contact_type: data.type }); }
       })
       .catch(function (e) {
+        fallback.hidden = !!(e && e.shown);
         fail(e && e.shown ? e.shown : '送信できませんでした。入力した内容は残っています。時間をおいて、もう一度お試しください。');
         button.disabled = false;
         button.textContent = '送信する';

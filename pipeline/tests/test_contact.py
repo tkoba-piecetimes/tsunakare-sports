@@ -20,7 +20,7 @@ class Contact(unittest.TestCase):
     def test_sends_to_own_api(self):
         """部活メディア7媒体の中継を使わない（同じ送信先が両方に残らないようにする）。"""
         html = contact.form_html()
-        self.assertIn(f'action="{config.CONTACT_API}"', html)
+        self.assertIn(f'data-api="{config.CONTACT_API}"', html)
         self.assertNotIn("mania", html + (gs.ASSETS / "contact.js").read_text(encoding="utf-8"))
 
     def test_every_field_has_label(self):
