@@ -3,12 +3,13 @@
 from html import escape
 
 from config import SHOW_CLUBS, SHOW_HIGHSCHOOL, SITE_NAME, today_jst
-from . import pages, records, store
+from . import curiosity, pages, store
 
 
 def build_root(data):
     upcoming = store.scheduled_items(data, today_jst().isoformat())[:4]
     latest = store.latest_across(data, n=4, per_sport=2)
+    discover_link = '<a href="#home-discover">記録の問い</a>' if data.curiosity_picks else ""
     body = f"""
 <div class="home-dashboard">
   <section class="home-intro" aria-labelledby="home-title">
@@ -32,7 +33,7 @@ def build_root(data):
     <div class="home-shortcuts" aria-label="すぐに探す">
       <a href="week/index.html">今週の試合</a><a href="#home-results">直近の結果</a><a href="#home-schedule">今後の予定</a>
       <a href="highschool/index.html">高校スポーツ</a>
-      <a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
+      {discover_link}<a href="#home-sports">競技から探す</a><a href="my-team/index.html">マイチーム</a><a href="#home-next">ツナカレの案内</a>
     </div>
   </section>
   <div class="home-scoreboard">
@@ -53,6 +54,9 @@ def build_root(data):
     body += """
     </section>
   </div>
+"""
+    body += curiosity.home_section(data)
+    body += """
   <section class="home-photo-stories" aria-labelledby="photo-stories-title">
     <div class="home-section-head"><div><p class="home-kicker">PHOTO STORIES</p><h2 id="photo-stories-title">写真で見る大学スポーツ</h2></div></div>
     <div class="photo-story-grid is-single">
@@ -85,15 +89,6 @@ def build_root(data):
              '<h2>目的から探す</h2></div></div><div class="digest">' + "".join(
         f'<div class="digest-card"><h3><a href="{href}">{title} →</a></h3><p>{desc}</p></div>'
         for href, title, desc in purposes) + '</div></section>')
-    picks = records.highlights(data, 3)
-    if picks:
-        cards = "".join(
-            f'<div class="digest-card"><p class="cat-line">{data.gs.sport_tag(p["sport"])} '
-            f'{p["year"]}年度</p><h3><a href="records/{p["sport"]}/index.html">{escape(p["title"])}</a></h3>'
-            f'<p>{escape(p["text"])}</p></div>' for p in picks)
-        body += ('<section><div class="home-section-head"><div><p class="home-kicker">RECORDS</p>'
-                 '<h2>数字で見る名勝負</h2></div><a href="records/index.html">記録一覧 →</a></div>'
-                 f'<div class="digest">{cards}</div><p class="note">当サイト掲載分の集計で、公式記録ではありません。</p></section>')
     articles = pages._latest_articles(3)
     if articles:
         body += ('<section><div class="home-section-head"><div><p class="home-kicker">GUIDES</p>'
