@@ -42,10 +42,14 @@ REGIONS = [("北海道・東北", "北海道 青森県 岩手県 宮城県 秋�
            ("九州・沖縄", "福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県")]
 FOOTER = ("このページは、大会の主催者とは関係のないサイトが作成しています。試合結果はウィキペディアの大会記事をもとに、"
           "報道の結果一覧と照らし合わせて掲載しています。確定情報は主催者の発表でご確認ください。")
-# ツナカレメディアのページ下「お問い合わせ」と同じ行き先。用件を自由に書ける
-CONTACT_URL = "https://piecetimes.jp/contact/"
-CONTACT = (f'\n    <p>掲載内容の訂正・削除のご連絡は、<a href="{CONTACT_URL}" rel="noopener" target="_blank">お問い合わせフォーム</a>から'
-           "お送りください。お問い合わせ内容の欄に、ページのURLと直したい箇所をお書きください。</p>")
+
+
+def contact_html(path):
+    """ページの下に出す、訂正・削除の連絡先。窓口に、見ていたページのパスを渡す。"""
+    rel = "../" * len([x for x in path.split("/") if x])
+    return (f'\n    <p>掲載内容の訂正・削除のご連絡は、<a href="{rel}contact/index.html?page=/{path}">お問い合わせフォーム</a>から'
+            "お送りください。</p>")
+
 
 STYLE = """
 /* 高校スポーツ */
@@ -267,7 +271,7 @@ class Builder:
             path, f"{title} | {gs.SITE_NAME}", body, sport=c.sport if c else None, desc=desc, subnav=subnav,
             crumbs=[("index.html", "トップ")] + ([(BASE + "index.html", "高校スポーツ")] if path != BASE else []) + list(crumbs),
             sources=sources or [tuple(x) for x in c.sources], footer_text=FOOTER,
-            footer_contact=CONTACT))
+            footer_contact=contact_html(path)))
 
     # ---- ページ
     def hub(self):

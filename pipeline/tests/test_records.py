@@ -69,7 +69,7 @@ class Streaks(unittest.TestCase):
 
     def test_team_with_scheduled_match_keeps_played_results(self):
         ms = [match("A", "B", 2, 1), match("A", "C", None, None, "2027-01-01", status="scheduled")]
-        self.assertEqual(r.win_streaks(ms)[("男子", "A")], 1)
+        self.assertEqual(r.win_streaks(ms, today="2026-12-31")[("男子", "A")], 1)
 
     def test_same_day_order(self):
         ms = [match("A", "B", 2, 1), match("A", "C", 1, 2)]

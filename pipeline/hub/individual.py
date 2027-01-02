@@ -261,7 +261,7 @@ def build(data):
                 f'{prize}<section data-nav="stats_players"><h2>{"大会通算の部門別上位" if prize else "部門別の上位"}</h2>{scope}<div class="in-grid">{cards}</div></section>'
                 f'<p class="note">{escape(src)}が<a href="{url}" rel="noopener" target="_blank">公式サイト</a>で公表している成績をもとに、'
                 f'{gs.date_jp(d["fetched"])}に確認して作成しました。{escape(d["name_note"])}同じ数字の選手は同順位で、該当者が多い順位は載せていません。確定情報は公式サイトでご確認ください。</p>'
-                '<p class="note">選手ご本人や大学からの訂正・削除のご連絡は、<a href="https://piecetimes.jp/contact/" rel="noopener" target="_blank">お問い合わせフォーム</a>'
+                f'<p class="note">選手ご本人や大学からの訂正・削除のご連絡は、<a href="{rel}contact/index.html?page=/{path}">お問い合わせフォーム</a>'
                 'からお送りください。</p>'
                 f'<p class="jr-links">{to_team}'
                 f'<a href="{rel}{c.url}">順位表と試合結果</a></p>')
