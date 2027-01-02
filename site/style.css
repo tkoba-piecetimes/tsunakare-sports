@@ -404,3 +404,63 @@ section[data-c] thead th { background:var(--accent-soft); color:var(--navy); }
 .hook-next strong { font-size:1rem; line-height:1.5; }
 .hook-next svg { flex:none; }
 @media (min-width:720px) { .hook-next { max-width:32rem; } }
+
+/* 高校スポーツ */
+.hs-games { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(260px,100%),1fr)); gap:.6rem; }
+.hs-game { display:block; min-width:0; padding:.6rem .8rem; background:var(--surface); border:1px solid var(--line); border-radius:10px;
+  color:var(--ink); text-decoration:none; font-size:.9rem; line-height:1.6; }
+.hs-game:hover { background:var(--accent-soft); }
+.hs-game small { display:block; color:var(--sub); font-size:.75rem; }
+.hs-side { display:flex; justify-content:space-between; gap:.6rem; color:var(--sub); }
+.hs-side > :first-child { min-width:0; overflow-wrap:anywhere; }
+.hs-side.is-win { color:var(--navy); font-weight:700; }
+.hs-bracket { display:grid; grid-template-columns:repeat(3, minmax(230px,1fr)); gap:.6rem 1.2rem; overflow-x:auto; padding-bottom:.6rem;
+  overscroll-behavior-x:contain; }
+.hs-bracket h3 { grid-row:1; margin:0; }
+.hs-bracket .hs-game { align-self:center; }
+.hs-block { background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:.6rem 0; }
+.hs-block summary { cursor:pointer; min-height:48px; padding:.7rem 1rem; font-weight:700; color:var(--navy); }
+.hs-block summary span { font-weight:400; font-size:.8rem; color:var(--sub); margin-left:.6em; }
+.hs-block > div { padding:0 1rem 1rem; }
+.hs-block h3 { margin:.6rem 0 .4rem; font-size:.85rem; color:var(--sub); }
+.jr-card .hs-champ { margin:.2rem 0; font-size:1.25rem; font-weight:800; color:var(--navy); line-height:1.5; }
+.hs-prefs { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%),1fr)); gap:.8rem; }
+.hs-pref { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem; }
+.hs-pref h3 { margin:0 0 .3rem; }
+.hs-pref dl { display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:.2rem .6rem; margin:0; font-size:.88rem; }
+.hs-pref dt { color:var(--sub); padding:.35em 0; }
+.hs-pref dd { margin:0; display:flex; flex-wrap:wrap; gap:0 .9em; }
+.hs-pref dd a { display:inline-block; padding:.35em 0; }
+.hs-result { font-size:1.15rem; font-weight:800; color:var(--navy); margin:.1rem 0 .6rem; }
+
+/* チーム成績 */
+.ts-top { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(215px,100%),1fr)); gap:.8rem; margin:.6rem 0 1rem; }
+.ts-top > div { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem; min-width:0; }
+.ts-top h3 { margin:0 0 .4rem; font-size:.85rem; color:var(--sub); }
+.ts-top ol { list-style:none; margin:0; padding:0; }
+.ts-top li { display:grid; grid-template-columns:1.8em minmax(0,1fr) auto; gap:.3rem; align-items:baseline; padding:.25rem 0; font-size:.9rem; }
+.ts-top li > :first-child { color:var(--sub); font-size:.8rem; }
+.ts-top li strong { color:var(--navy); font-variant-numeric:tabular-nums; }
+.ts-table td, .ts-table th { font-variant-numeric:tabular-nums; }
+.ts-table td:not(:nth-child(2)), .ts-table th:not(:nth-child(2)) { text-align:right; white-space:nowrap; }
+.ts-table td:nth-child(2) { min-width:8.5em; }
+.ts-comp { background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:.6rem 0; }
+.ts-comp summary { cursor:pointer; min-height:48px; padding:.7rem 1rem; font-weight:700; color:var(--navy); }
+.ts-comp summary span { display:block; font-weight:400; font-size:.8rem; color:var(--sub); }
+.ts-comp > div { padding:0 1rem 1rem; }
+.ts-comp .ts-top > div { background:none; }
+
+/* 個人成績 */
+.in-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%),1fr)); gap:.8rem; }
+.in-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem; min-width:0; }
+.in-card h3 { margin:0 0 .3rem; }
+.in-card ol { list-style:none; margin:0; padding:0; }
+.in-card li { display:grid; grid-template-columns:2.2em minmax(0,1fr) auto; gap:.4rem; align-items:center; padding:.4rem 0; border-top:1px solid var(--line); }
+.in-card li:first-child { border-top:0; }
+.in-card li > span:first-child { color:var(--sub); font-size:.8rem; }
+.in-card li small { display:block; font-size:.78rem; color:var(--sub); }
+.in-card li b { color:var(--navy); overflow-wrap:anywhere; }
+.in-card li strong { color:var(--navy); font-size:1.1rem; font-variant-numeric:tabular-nums; text-align:right; }
+.in-card li strong small { font-weight:400; }
+.in-prize { max-width:560px; }
+.in-prize li { grid-template-columns:6.5em minmax(0,1fr) auto; }

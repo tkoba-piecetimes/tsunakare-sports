@@ -68,9 +68,9 @@
   "home": "名古屋大学",
   "away": "南山大学",
   "quarters": [],
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
+  "status": "played",
+  "home_score": 10,
+  "away_score": 3,
   "note": "",
   "mania_url": "https://lacrossemania.jp/tokai-m/matches/2026-10-24-nagoya-vs-nanzan/"
  }
