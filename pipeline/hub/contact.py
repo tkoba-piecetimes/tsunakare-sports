@@ -41,6 +41,7 @@ STYLE = """
 .ct-send .cta { min-height:48px; padding:.6rem 2rem; background:var(--navy); color:#fff; font-size:1rem; }
 .ct-send .cta:disabled { opacity:.6; cursor:default; }
 .ct-done { max-width:640px; padding:1.4rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.ct-done:focus { outline:none; }
 .ct-done h2 { margin-top:0; }
 .ct [hidden], .ct-done[hidden], form.ct[hidden] { display:none; }
 @media (max-width:600px) { .ct-two { grid-template-columns:minmax(0,1fr); } .ct-send .cta { width:100%; } }
