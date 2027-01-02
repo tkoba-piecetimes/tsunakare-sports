@@ -21,6 +21,9 @@ SHOW_CLUBS = False   # 部の自己紹介(/clubs/)のページと入口を出す
 SHOW_INDIVIDUAL = True   # 大学の個人成績（選手名つき）のページと入口を出すか。申し入れが来たら False にして push するとすべて下がる
 SHOW_HIGHSCHOOL = True   # 高校スポーツ(/highschool/)のページと入口を出すか。申し入れが来たら False にして push するとすべて下がる
 
+# ---- お問い合わせの窓口(/contact/) ----
+CONTACT_API = "https://shukatsu.tunakare.jp/api/sports-contact"   # 受け取った内容をCRMへ渡すAPI（shukatsu-media）
+
 # ---- 就活相談の帯（大学ページの末尾にだけ置く） ----
 SHUKATSU_URL_TMPL = ("https://shukatsu.tunakare.jp/register?utm_source=sports_{sport}"
                      "&utm_medium=cta&utm_campaign=shukatsu_band")

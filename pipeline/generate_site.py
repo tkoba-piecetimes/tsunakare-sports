@@ -227,7 +227,8 @@ def footer_links_html(rel):
                      if any((DATA / k).glob("*/*/meta.json")))
     entries = (f'<a href="{rel}index.html">トップ</a><a href="{rel}find/index.html">大学を探す</a>'
                + (f'<a href="{rel}highschool/index.html">高校スポーツ</a>' if SHOW_HIGHSCHOOL else "")
-               + (f'<a href="{rel}clubs/index.html">部の紹介</a>' if SHOW_CLUBS else ""))
+               + (f'<a href="{rel}clubs/index.html">部の紹介</a>' if SHOW_CLUBS else "")
+               + f'<a href="{rel}contact/index.html">お問い合わせ</a>')
     return (f'<nav class="footer-nav" aria-label="競技">{sports}</nav>'
             f'<nav class="footer-nav" aria-label="入口">{entries}</nav>')
 
@@ -1390,6 +1391,9 @@ def main():
         from hub import individual
         STYLE += individual.STYLE
         individual.build(data)
+    from hub import contact
+    STYLE += contact.STYLE
+    contact.build(data)
     build_root(data)
     write_assets_and_sitemap()
     print(f"OK: {len(_sitemap)} pages in {SITE}")

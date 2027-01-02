@@ -106,9 +106,9 @@ class HighschoolTest(unittest.TestCase):
     def test_contact_in_footer(self):
         """訂正・削除の連絡先が高校のページの下に入り、ほかのページには入らない。"""
         import generate_site as gs
-        page = gs.page("highschool/", "t", "", footer_text=build.FOOTER, footer_contact=build.CONTACT)
-        self.assertIn(build.CONTACT_URL, page.split("<footer", 1)[1])
-        self.assertNotIn(build.CONTACT_URL, gs.page("", "t", ""))
+        page = gs.page("highschool/", "t", "", footer_text=build.FOOTER, footer_contact=build.contact_html("highschool/"))
+        self.assertIn("../contact/index.html?page=/highschool/", page.split("<footer", 1)[1])
+        self.assertNotIn("?page=/highschool/", gs.page("", "t", ""))
 
     def test_short(self):
         for name, want in (("県立能代科学技術高等学校", "能代科学技術"), ("日本航空高等学校 石川", "日本航空石川"),
