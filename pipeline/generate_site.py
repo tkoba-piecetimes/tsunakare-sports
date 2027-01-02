@@ -24,6 +24,7 @@ from config import (GA_MEASUREMENT_ID, SHOW_CLUBS, SHOW_HIGHSCHOOL, SHOW_INDIVID
                     SHUKATSU_EVENT, SITE_BASE, SITE_NAME, SPORTS, today_jst)
 from icons import icon  # noqa: E402
 from mania_names import is_joint  # noqa: E402
+from search_names import league_name  # noqa: E402
 from team_slugs import slug_for  # noqa: E402
 
 # 競技のアイコン(Lucide)
@@ -736,8 +737,14 @@ def build_league(sport, lg, leagues, reg):
     g = meta["gender"]
     base = f"{sport}/{code}/"
     name = meta["name"]
+    sname = league_name(sport, name)   # 題名・見出し・説明文用。競技名を入れる
+    sname_y = sname if year_in_name(meta) else f'{sname}（{meta["season_year"]}年度）'
     yname = "" if year_in_name(meta) else f' {meta["season_year"]}年度'   # 見出し用（名前に年度があれば足さない）
     ytitle = "" if year_in_name(meta) else f' {meta["season_year"]}'      # title用
+    renamed = sname != name
+    teams_word = "チーム一覧" if renamed else "出場校"
+    title_of = (lambda what: f"{sname} {what}{ytitle}") if renamed else (lambda what: f"{name} {what}")
+    teams_title = f'{title_of("チーム一覧")}（{len(lg["teams"])}校）' if renamed else f"{name} 出場校一覧"
     Rs = "../"  # リーグトップから競技トップへ
     sub = league_subnav(lg, "")
     played = sorted((m for m in lg["matches"] if m["status"] == "played"),
@@ -761,7 +768,7 @@ def build_league(sport, lg, leagues, reg):
     # --- リーグトップ
     past = meta.get("season_year", sp["season_year"]) < sp["season_year"]
     upd = "を掲載しています。" if past else "、毎日更新しています。"
-    body = switch_html(sport, lg, leagues, "", "../") + f'<h1>{escape(name)}{yname}の試合結果・順位</h1>'
+    body = switch_html(sport, lg, leagues, "", "../") + f'<h1>{escape(sname)}{yname}の試合結果・順位</h1>'
     if year_in_name(meta):
         body += (f'<p class="lead">{escape(meta["federation"])}が公表している{escape(name)}の結果です。'
                  f'{len(lg["teams"])}校・全{len(lg["matches"])}試合{upd}</p>')
@@ -797,8 +804,8 @@ def build_league(sport, lg, leagues, reg):
         body += (f'<p class="more">試合ごとの詳しい記録は<a href="{escape(mania)}" rel="noopener" target="_blank">'
                  f'{escape(meta["mania_name"])}</a>へ。</p>')
     body += source_block(lg)
-    write_page(base, page(base, f"{name}{ytitle} 結果・順位表 | {SITE_NAME}", body, sport=sport,
-                          desc=f"{name_with_year(meta)}の試合結果・日程・順位表を毎日更新。出典: {meta['federation']}。",
+    write_page(base, page(base, f"{sname}{ytitle} 結果・順位表 | {SITE_NAME}", body, sport=sport,
+                          desc=f"{sname_y}の試合結果・日程・順位表を毎日更新。出典: {meta['federation']}。",
                           subnav=sub, crumbs=crumbs, sources=source_list(lg)[:1], canonical=canon()))
 
     # --- 日程・結果
@@ -809,7 +816,7 @@ def build_league(sport, lg, leagues, reg):
     undated = [m for m in sorted(lg["matches"], key=match_sort_key) if not m["date"]]
     guide = "" if mania else "スコアから各試合のページに進めます。"
     body = switch_html(sport, lg, leagues, "schedule/", "../../")
-    body += f'<h1>{escape(name)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。{guide}</p>'
+    body += f'<h1>{escape(sname)} 日程・結果</h1><p class="lead">全{len(lg["matches"])}試合。{guide}</p>'
     body += day_jump(lg["matches"])
     body += draw_note(lg["matches"]) + undated_note(lg["matches"])
     days = list(dated)
@@ -821,15 +828,15 @@ def build_league(sport, lg, leagues, reg):
             body += '<h3>日付の記載がない試合</h3>'
         body += match_table(lg, reg, undated, "../../", "../")
     body += source_block(lg)
-    write_page(base + "schedule/", page(base + "schedule/", f"{name} 日程・結果 | {SITE_NAME}", body,
-                                        sport=sport, desc=f"{name_with_year(meta)}の全試合の日程と結果。",
+    write_page(base + "schedule/", page(base + "schedule/", f"{title_of('日程・結果')} | {SITE_NAME}", body,
+                                        sport=sport, desc=f"{sname_y}の全試合の日程と結果。",
                                         subnav=league_subnav(lg, "../"),
                                         crumbs=crumbs + [(f"{base}index.html", name)],
                                         sources=source_list(lg)[:1], canonical=canon("schedule/")))
 
     # --- 順位表
     how = "試合結果から集計した参考値。" if meta.get("standings_computed") else "公式の表をそのまま掲載。"
-    body = switch_html(sport, lg, leagues, "standings/", "../../") + f'<h1>{escape(name)} 順位表</h1>'
+    body = switch_html(sport, lg, leagues, "standings/", "../../") + f'<h1>{escape(sname)} 順位表</h1>'
     if lg["standings"]:
         body += standings_table(lg, reg, Rs.replace("../", "../../")) + standings_notes(lg)
     else:
@@ -837,18 +844,18 @@ def build_league(sport, lg, leagues, reg):
                  '日程・結果のページをご覧ください。</p>')
     body += source_block(lg)
     if not meta.get("no_standings"):
-        write_page(base + "standings/", page(base + "standings/", f"{name} 順位表 | {SITE_NAME}", body, sport=sport,
-                                         desc=f"{name_with_year(meta)}の順位表。{how}",
+        write_page(base + "standings/", page(base + "standings/", f"{title_of('順位表')} | {SITE_NAME}", body, sport=sport,
+                                         desc=f"{sname_y}の順位表。{how}",
                                          subnav=league_subnav(lg, "../"),
                                          crumbs=crumbs + [(f"{base}index.html", name)],
                                          sources=source_list(lg)[:1], canonical=canon("standings/")))
 
     # --- 大学一覧
     items = "".join(f'<li>{team_link(reg, "../../", g, t)}</li>' for t in lg["teams"])
-    body = (f'<h1>{escape(name)} 出場校</h1><p class="lead">{len(lg["teams"])}校。大学名から戦績のページに進めます。</p>'
+    body = (f'<h1>{escape(sname)} {teams_word}</h1><p class="lead">{len(lg["teams"])}校。大学名から戦績のページに進めます。</p>'
             f'<ul class="team-list">{items}</ul>' + source_block(lg))
-    write_page(base + "teams/", page(base + "teams/", f"{name} 出場校一覧 | {SITE_NAME}", body, sport=sport,
-                                     desc=f"{name_with_year(meta)}に出場している{len(lg['teams'])}校の一覧。",
+    write_page(base + "teams/", page(base + "teams/", f"{teams_title} | {SITE_NAME}", body, sport=sport,
+                                     desc=f"{sname_y}に出場している{len(lg['teams'])}校の一覧。",
                                      subnav=league_subnav(lg, "../"),
                                      crumbs=crumbs + [(f"{base}index.html", name)],
                                      sources=source_list(lg)[:1], canonical=canon()))
@@ -860,11 +867,11 @@ def build_league(sport, lg, leagues, reg):
         if m["status"] == "played":
             hs, as_ = m["home_score"], m["away_score"]
             if hs == as_:
-                title = f'{name} {head} 結果 {hs}-{as_}（引き分け）'
+                title = f'{sname} {head} 結果 {hs}-{as_}（引き分け）'
                 outcome = f'{hs}-{as_}の引き分けでした。'
             else:
                 winner = m["home"] if hs > as_ else m["away"]
-                title = f'{name} {head} 結果 {hs}-{as_}'
+                title = f'{sname} {head} 結果 {hs}-{as_}'
                 outcome = f'{winner}が{max(hs, as_)}-{min(hs, as_)}で勝ちました。'
             if m["date"]:
                 where = f'{date_jp(m["date"])}、{m["venue"] or "会場の記載なし"}で行われた'
@@ -872,16 +879,16 @@ def build_league(sport, lg, leagues, reg):
                 where = f'{m["venue"]}で行われた'
             else:
                 where = ""
-            summary = f'{where}{name}の{m["home"]}対{m["away"]}は、{outcome}'
+            summary = f'{where}{sname}の{m["home"]}対{m["away"]}は、{outcome}'
         else:
-            title = f'{name} {head} 試合情報'
-            summary = (f'{date_jp(m["date"])}の{name} {m["home"]}対{m["away"]}の試合情報です。' if m["date"]
-                       else f'{name} {m["home"]}対{m["away"]}の試合情報です。')
+            title = f'{sname} {head} 試合情報'
+            summary = (f'{date_jp(m["date"])}の{sname} {m["home"]}対{m["away"]}の試合情報です。' if m["date"]
+                       else f'{sname} {m["home"]}対{m["away"]}の試合情報です。')
         lead_date = f' ／ {escape(date_jp(m["date"]))}' if m["date"] else ""
         body = f'<h1>{escape(head)}</h1>'
         if m["status"] == "played":
             body += f'<p class="match-score">{m["home_score"]} - {m["away_score"]}{pk_text(m)}</p>'
-        body += f'<p class="lead">{escape(name)}{lead_date}</p>'
+        body += f'<p class="lead">{escape(sname)}{lead_date}</p>'
         # 目印の間は hub/journey.py が見どころに置き換える（対象外の大会は説明文のまま）
         body += f'<!--journey:hook--><section class="report"><p>{escape(summary)}</p></section><!--/journey:hook-->'
         periods = m["quarters"] or m.get("halves") or []
