@@ -559,6 +559,12 @@ def shukatsu_band(sport, rel):
             % (ev, pos, escape(url), ev, pos, img, img, escape(SHUKATSU_BANNER_ALT[sport])))
 
 
+def club_contact(path, rel):
+    """部の人への案内。大学の部のページの末尾(出所の下)に置く。押すと、このページを対象にした窓口が開く。"""
+    return (f'<p class="club-contact" data-nav="club_contact"><a href="{rel}contact/index.html?page=/{path}">'
+            'この部の部員・スタッフの方へ（掲載内容の訂正・活動のご相談）</a></p>')
+
+
 def jsonld_event(sp, lg, m):
     g = lg["meta"]["gender"]
     data = {
@@ -1004,6 +1010,7 @@ def build_teams(sport, leagues, reg):
             periods = {period_text(lg["meta"]) for lg in e["leagues"]}
             body += source_block(home, period=None if len(periods) == 1 else f"{years[0]}年度",
                                  also=() if len(periods) == 1 else [l for l in e["leagues"] if l is not home])
+        body += club_contact(path, "../../../../")
         body += shukatsu_band(sport, "../../../../")  # 大学ページの末尾にだけ置く
         if multi:
             desc = f"{label}の{ytxt}の戦績。年度ごとの出場大会の順位と全{total_n}試合の結果。"
@@ -1096,6 +1103,8 @@ table.detail td { white-space:normal; }
 .lead { color:var(--sub); }
 .note { color:var(--sub); font-size:.8rem; }
 .more { margin:.9rem 0 0; }
+.club-contact { margin:1.2rem 0 0; font-size:.85rem; }
+.club-contact a { display:inline-block; padding:.6rem 0; }
 .cta { display:inline-block; background:var(--accent); color:var(--navy); font-weight:700;
   font-size:.85rem; text-decoration:none; padding:.5em 1.1em; border-radius:8px; }
 .cta:hover { background:var(--accent-dark); color:#fff; }

@@ -31,6 +31,12 @@ class Contact(unittest.TestCase):
     def test_footer_entry(self):
         self.assertIn('href="../contact/index.html"', gs.page("find/", "t", "").split("<footer", 1)[1])
 
+    def test_club_contact(self):
+        """部の方への案内は、そのページを対象にした窓口へ進み、計測の名前が付く。"""
+        html = gs.club_contact("rugby/kanto-taiko-a/teams/x/", "../../../../")
+        self.assertIn('href="../../../../contact/index.html?page=/rugby/kanto-taiko-a/teams/x/"', html)
+        self.assertIn('data-nav="club_contact"', html)
+
 
 if __name__ == "__main__":
     unittest.main()
